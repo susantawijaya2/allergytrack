@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-07",
+  "scope": "Figma color and surface revision",
+  "screens": 31,
+  "prototypeLinks": 116,
+  "rootGradients": 0,
+  "visibleAmbientGlows": 0,
+  "uiGradients": [
+    {
+      "screen": "home",
+      "node": "32:1271",
+      "purpose": "Illustrative hero accent"
+    }
+  ],
+  "contrastChecks": {
+    "bodyOnBackground": 13.91,
+    "bodyOnCard": 15.5,
+    "secondaryOnBackground": 5.07,
+    "secondaryOnCard": 5.65,
+    "ctaLabel": 15.5,
+    "chartOnCard": 3.66,
+    "errorOnBackground": 5.43
+  },
+  "visualChecks": [
+    "Four-screen overview: home, journal, insights, guides",
+    "Food form",
+    "Profile menu cards after final fix",
+    "Validation form after final fix"
+  ],
+  "issues": [],
+  "limitations": [
+    "This is an editable Figma prototype, not a functional Android build.",
+    "Illustrations are raster assets and retain their original baked shading.",
+    "Contrast figures check listed token pairs, not every pixel or all interaction states."
+  ]
+}

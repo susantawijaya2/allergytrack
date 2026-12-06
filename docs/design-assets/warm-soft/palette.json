@@ -1,0 +1,28 @@
+{
+  "palette": {
+    "background": "#FAEEE5",
+    "surface": "#FFFCF8",
+    "text": "#242220",
+    "secondaryText": "#6D645E",
+    "border": "#E6D7CC",
+    "cta": "#242220",
+    "onCta": "#FFFCF8",
+    "lilacAccent": "#EEE5F5",
+    "chart": "#9973C4",
+    "mintAccent": "#E1ECDD",
+    "butterAccent": "#F8EDCC",
+    "skyAccent": "#E6EDF2",
+    "peachAccent": "#F6E2D4",
+    "error": "#AD3836"
+  },
+  "contrast": {
+    "bodyOnBackground": 13.91,
+    "bodyOnCard": 15.5,
+    "secondaryOnBackground": 5.07,
+    "secondaryOnCard": 5.65,
+    "ctaLabel": 15.5,
+    "chartOnCard": 3.66,
+    "errorOnBackground": 5.43
+  },
+  "gradientPolicy": "Only the illustrative home hero uses a UI gradient. Backgrounds, cards, typography, navigation, fields and buttons use solid colors."
+}

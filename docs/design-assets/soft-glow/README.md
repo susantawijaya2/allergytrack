@@ -1,5 +1,7 @@
 # AllergyTrack Soft Glow
 
+Catatan versi sebelumnya. Arah visual terbaru berada di [Warm Soft](../warm-soft/README.md), berdasarkan koreksi pengguna tentang gradasi dan pemisahan kartu dari background.
+
 Revisi visual 7 Desember 2026 berdasarkan referensi pengguna: warna bercampur lembut, glow, dan permukaan berlapis.
 
 - [Desain dan preview Figma](https://www.figma.com/design/4SL0Hfvf87KChBFzvOMK10?node-id=48-1009)
