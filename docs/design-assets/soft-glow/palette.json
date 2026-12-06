@@ -1,0 +1,99 @@
+{
+  "gradientStops": {
+    "page": [
+      "#FBF4EE",
+      "#F0EBFC",
+      "#E8F2FC"
+    ],
+    "Lilac": [
+      "#F3E8FF",
+      "#DCD4F5",
+      "#DBEAFB"
+    ],
+    "Butter": [
+      "#FFF5D9",
+      "#FFE8BC",
+      "#F1DEEE"
+    ],
+    "Sky": [
+      "#EDF8FF",
+      "#DCEBFA",
+      "#E4DEFA"
+    ],
+    "Mint": [
+      "#F1FAE8",
+      "#DDF0CB",
+      "#D9EEF0"
+    ],
+    "Peach": [
+      "#FFF0E6",
+      "#F8DDCE",
+      "#EEDFF7"
+    ],
+    "White": [
+      "#FFFFFFF5",
+      "#FFFBFFF0",
+      "#F5F3FFDE"
+    ],
+    "Primary": [
+      "#403452",
+      "#6250BA",
+      "#4B69A6"
+    ],
+    "Nav": [
+      "#29263F",
+      "#41375C",
+      "#333C59"
+    ],
+    "Title": [
+      "#29213D",
+      "#6251A8",
+      "#3B557F"
+    ],
+    "Danger": [
+      "#9C453F",
+      "#B95455",
+      "#9B526B"
+    ]
+  },
+  "typography": {
+    "font": "DM Sans",
+    "body": "#302A42",
+    "secondary": "#5D566F",
+    "headings": "Title gradient"
+  },
+  "effects": {
+    "card": {
+      "color": "#7862B8",
+      "opacity": 0.13,
+      "x": 0,
+      "y": 8,
+      "blur": 28,
+      "spread": -8
+    },
+    "control": {
+      "color": "#6E5CAD",
+      "opacity": 0.08,
+      "x": 0,
+      "y": 4,
+      "blur": 18,
+      "spread": -7
+    },
+    "cta": {
+      "color": "#7054C9",
+      "opacity": 0.28,
+      "x": 0,
+      "y": 7,
+      "blur": 22,
+      "spread": -5
+    },
+    "nav": {
+      "color": "#5C4A99",
+      "opacity": 0.24,
+      "x": 0,
+      "y": 8,
+      "blur": 28,
+      "spread": -7
+    }
+  }
+}
