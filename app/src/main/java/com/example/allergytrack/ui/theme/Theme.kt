@@ -1,43 +1,56 @@
 package com.example.allergytrack.ui.theme
 
-import android.app.Activity
 import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+private val LightColorScheme = lightColorScheme(
+    primary = AllergyColors.Primary,
+    onPrimary = Color.White,
+    primaryContainer = AllergyColors.PrimaryContainer,
+    onPrimaryContainer = AllergyColors.Ink,
+    secondary = AllergyColors.Primary,
+    onSecondary = Color.White,
+    secondaryContainer = AllergyColors.PrimaryContainer,
+    onSecondaryContainer = AllergyColors.Ink,
+    background = AllergyColors.Surface,
+    onBackground = AllergyColors.Ink,
+    surface = AllergyColors.Surface,
+    onSurface = AllergyColors.Ink,
+    surfaceVariant = AllergyColors.SurfaceSoft,
+    onSurfaceVariant = AllergyColors.Muted,
+    outline = AllergyColors.Muted,
+    outlineVariant = AllergyColors.Border,
+    error = AllergyColors.Error,
+    onError = Color.White
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val DarkColorScheme = darkColorScheme(
+    primary = Color(0xFFC8BEFF),
+    onPrimary = Color(0xFF25205D),
+    primaryContainer = AllergyColors.Primary,
+    onPrimaryContainer = Color.White,
+    background = Color(0xFF17161E),
+    onBackground = Color(0xFFF4F1FA),
+    surface = Color(0xFF211F2B),
+    onSurface = Color(0xFFF4F1FA),
+    surfaceVariant = Color(0xFF302D3C),
+    onSurfaceVariant = Color(0xFFCBC6D7),
+    outline = Color(0xFF9B95AC),
+    outlineVariant = Color(0xFF484252)
 )
 
 @Composable
 fun AllergyTrackTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    // The approved Figma design uses a fixed light palette.
+    darkTheme: Boolean = false,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -45,7 +58,6 @@ fun AllergyTrackTheme(
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
-
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
     }
@@ -53,6 +65,7 @@ fun AllergyTrackTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
+        shapes = AllergyShapes,
         content = content
     )
 }
