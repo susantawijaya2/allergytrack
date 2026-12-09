@@ -1,13 +1,11 @@
 package com.example.allergytrack.ui.screens
 
-import android.app.Activity
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -18,22 +16,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.view.WindowCompat
 import com.example.allergytrack.R
 import com.example.allergytrack.model.AllergyRecord
 import com.example.allergytrack.ui.components.AllergyCard
+import com.example.allergytrack.ui.components.AllergyBottomNavigation
 import com.example.allergytrack.ui.components.AllergyScreenBackground
+import com.example.allergytrack.ui.components.AppTab
 import com.example.allergytrack.ui.theme.AllergyColors
 import com.example.allergytrack.ui.theme.AllergyTrackTheme
 import com.example.allergytrack.util.HomeWeekDay
@@ -46,33 +43,26 @@ fun HomeScreen(
     records: List<AllergyRecord>,
     onAdd: () -> Unit,
     onOpenJournal: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenDetail: (Long) -> Unit = {},
+    isLoading: Boolean = false
 ) {
     val recordSnapshot = records.toList()
     val statistics = remember(recordSnapshot) { calculateHomeStatistics(recordSnapshot) }
     val today = System.currentTimeMillis()
     val week = homeWeekDays(today, recordSnapshot)
-    val context = LocalContext.current
     val resources = LocalResources.current
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val unavailable: (String) -> Unit = { name ->
         scope.launch { snackbar.showSnackbar(resources.getString(R.string.home_unavailable, name)) }
     }
-    val activity = context as? Activity
-    DisposableEffect(activity) {
-        val controller = activity?.let { WindowCompat.getInsetsController(it.window, it.window.decorView) }
-        val previous = controller?.isAppearanceLightStatusBars
-        controller?.isAppearanceLightStatusBars = false
-        onDispose { if (previous != null) controller?.isAppearanceLightStatusBars = previous }
-    }
-
     AllergyScreenBackground(modifier) {
         Scaffold(
             containerColor = Color.Transparent,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             snackbarHost = { SnackbarHost(snackbar) },
-            bottomBar = { HomeNavigation(onOpenJournal, unavailable) }
+            bottomBar = { AllergyBottomNavigation(AppTab.HOME, onHome = {}, onJournal = onOpenJournal, onUnavailable = unavailable) }
         ) { padding ->
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState())
@@ -96,9 +86,9 @@ fun HomeScreen(
                         Text(stringResource(R.string.home_ready), style = MaterialTheme.typography.bodyMedium, color = Color.White)
                         Spacer(Modifier.height(32.dp))
                         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            HomeMetric(statistics.total.toString(), stringResource(R.string.home_metric_events), R.drawable.ic_home_book, Modifier.weight(1f))
-                            HomeMetric(statistics.categoryCount.toString(), stringResource(R.string.home_metric_categories), R.drawable.ic_home_categories, Modifier.weight(1f))
-                            HomeMetric(statistics.frequentFoodCount.toString(),
+                            HomeMetric(if (isLoading) "…" else statistics.total.toString(), stringResource(R.string.home_metric_events), R.drawable.ic_home_book, Modifier.weight(1f))
+                            HomeMetric(if (isLoading) "…" else statistics.categoryCount.toString(), stringResource(R.string.home_metric_categories), R.drawable.ic_home_categories, Modifier.weight(1f))
+                            HomeMetric(if (isLoading) "…" else statistics.frequentFoodCount.toString(),
                                 statistics.frequentFood?.let { stringResource(R.string.home_metric_food, it) }
                                     ?: stringResource(R.string.home_metric_no_food), R.drawable.ic_home_clock, Modifier.weight(1f))
                         }
@@ -111,7 +101,7 @@ fun HomeScreen(
                         Spacer(Modifier.height(16.dp))
                         Text(stringResource(R.string.home_latest), style = MaterialTheme.typography.titleSmall)
                         Spacer(Modifier.height(10.dp))
-                        LatestRecord(statistics.latest, onAdd, onOpenJournal)
+                        LatestRecord(statistics.latest, onAdd, onOpenDetail, isLoading)
                         Spacer(Modifier.height(16.dp))
                         Text(stringResource(R.string.home_safety), style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -207,48 +197,22 @@ private fun HomeWeek(days: List<HomeWeekDay>) {
 }
 
 @Composable
-private fun LatestRecord(record: AllergyRecord?, onAdd: () -> Unit, onOpenJournal: () -> Unit) {
-    Card(Modifier.fillMaxWidth().clickable(onClick = if (record == null) onAdd else onOpenJournal),
+private fun LatestRecord(record: AllergyRecord?, onAdd: () -> Unit, onOpenDetail: (Long) -> Unit, isLoading: Boolean) {
+    val click = if (record == null) onAdd else { { onOpenDetail(record.id) } }
+    Card(Modifier.fillMaxWidth().clickable(enabled = !isLoading, onClick = click),
         shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = AllergyColors.SurfaceSoft)) {
         Row(Modifier.fillMaxWidth().heightIn(min = 112.dp).padding(horizontal = 18.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.width(5.dp).height(72.dp).clip(RoundedCornerShape(3.dp)).background(AllergyColors.RecentAccent))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.home_latest_label), style = MaterialTheme.typography.bodySmall)
-                Text(record?.namaMakanan ?: stringResource(R.string.home_empty_title), style = MaterialTheme.typography.titleMedium)
-                Text(record?.let { stringResource(R.string.home_latest_meta, it.tanggalPaparan, it.jamMakan) }
-                    ?: stringResource(R.string.home_empty_body), style = MaterialTheme.typography.bodySmall)
+                Text(if (isLoading) stringResource(R.string.home_loading) else record?.namaMakanan ?: stringResource(R.string.home_empty_title),
+                    style = MaterialTheme.typography.titleMedium)
+                Text(if (isLoading) stringResource(R.string.home_loading_body) else record?.let {
+                    stringResource(R.string.home_latest_meta, it.tanggalPaparan, it.jamMakan)
+                } ?: stringResource(R.string.home_empty_body), style = MaterialTheme.typography.bodySmall)
             }
         }
-    }
-}
-
-@Composable
-private fun HomeNavigation(onOpenJournal: () -> Unit, unavailable: (String) -> Unit) {
-    val home = stringResource(R.string.home_nav_home)
-    val journal = stringResource(R.string.home_nav_journal)
-    val insights = stringResource(R.string.home_nav_insights)
-    val guide = stringResource(R.string.home_nav_guide)
-    Surface(Modifier.navigationBarsPadding().padding(horizontal = 20.dp), shape = RoundedCornerShape(28.dp),
-        color = AllergyColors.NavigationSurface, border = BorderStroke(1.dp, AllergyColors.Border)) {
-        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(horizontal = 16.dp, vertical = 7.dp)) {
-            HomeTab(home, R.drawable.ic_home_house, true, {}, Modifier.weight(1f))
-            HomeTab(journal, R.drawable.ic_home_book, false, onOpenJournal, Modifier.weight(1f))
-            HomeTab(insights, R.drawable.ic_home_insights, false, { unavailable(insights) }, Modifier.weight(1f))
-            HomeTab(guide, R.drawable.ic_home_guide, false, { unavailable(guide) }, Modifier.weight(1f))
-        }
-    }
-}
-
-@Composable
-private fun HomeTab(label: String, @DrawableRes icon: Int, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
-    Column(modifier.fillMaxHeight().heightIn(min = 64.dp).selectable(selected = selected, role = Role.Tab, onClick = onClick),
-        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Box(Modifier.size(44.dp).clip(CircleShape).background(if (selected) AllergyColors.NavigationSelected else Color.Transparent), contentAlignment = Alignment.Center) {
-            HomeIcon(icon)
-        }
-        Text(label, style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-            color = if (selected) AllergyColors.Ink else AllergyColors.Muted)
     }
 }
 

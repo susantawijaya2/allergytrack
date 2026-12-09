@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Jurnal alergi</string>
+    <string name="journal_subtitle">Catatan makanan dan keluhanmu</string>
+    <string name="journal_search">Cari makanan</string>
+    <string name="journal_open_filter">Buka filter</string>
+    <plurals name="journal_filter_active">
+        <item quantity="one">Buka filter, %d aktif</item>
+        <item quantity="other">Buka filter, %d aktif</item>
+    </plurals>
+    <string name="journal_add">Tambah catatan</string>
+    <string name="journal_list_title">Daftar catatan</string>
+    <plurals name="journal_count">
+        <item quantity="one">%d catatan</item>
+        <item quantity="other">%d catatan</item>
+    </plurals>
+    <string name="journal_empty_title">Jurnal masih kosong</string>
+    <string name="journal_empty_body">Catat makanan dan keluhan yang kamu rasakan untuk melihat polanya.</string>
+    <string name="journal_no_results">Tidak ada hasil</string>
+    <string name="journal_no_results_body">Coba ubah pencarian atau filter jurnal.</string>
+    <string name="journal_filter_title">Filter jurnal</string>
+    <string name="journal_filter_period">Periode</string>
+    <string name="journal_filter_category">Kategori keluhan</string>
+    <string name="journal_filter_sort">Urutkan</string>
+    <string name="journal_filter_all">Semua</string>
+    <string name="journal_period_week">7 hari terakhir</string>
+    <string name="journal_period_month">Bulan ini</string>
+    <string name="journal_sort_newest">Terbaru</string>
+    <string name="journal_sort_oldest">Terlama</string>
+    <string name="journal_filter_apply">Terapkan</string>
+    <string name="journal_filter_reset">Atur ulang</string>
+    <string name="journal_card_time">Makan %1$s · Keluhan %2$s</string>
+    <string name="form_back">Kembali</string>
+</resources>

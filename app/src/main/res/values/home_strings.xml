@@ -14,6 +14,8 @@
     <string name="home_latest_meta">%1$s · %2$s</string>
     <string name="home_empty_title">Belum ada catatan.</string>
     <string name="home_empty_body">Mulai dari makanan dan keluhan pertamamu.</string>
+    <string name="home_loading">Memuat catatan…</string>
+    <string name="home_loading_body">Menyiapkan jurnalmu.</string>
     <string name="home_safety">Catatan bukan diagnosis alergi. Jika darurat, segera cari pertolongan medis.</string>
     <string name="home_nav_home">Beranda</string>
     <string name="home_nav_journal">Jurnal</string>
@@ -23,7 +25,6 @@
     <string name="home_unavailable">%1$s belum tersedia.</string>
     <string name="home_day_recorded">, ada catatan</string>
     <string name="home_day_today">, hari ini</string>
-    <string name="home_back">Kembali ke beranda</string>
     <string name="home_saved">Catatan berhasil ditambahkan</string>
     <string name="home_save_failed">Catatan belum tersimpan. Isian tetap tersedia; silakan coba lagi.</string>
 </resources>

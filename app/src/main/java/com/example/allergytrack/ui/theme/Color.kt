@@ -19,4 +19,8 @@ object AllergyColors {
     val ControlBorder = Color(0xFFE5DFEC)
     val MetricIconBackground = Color(0xFFEEE9FC)
     val RecentAccent = Color(0xFFF78C43)
+    val JournalPeach = Color(0xFFFFE9D5)
+    val JournalPink = Color(0xFFFFE5EF)
+    val JournalLavender = Color(0xFFEDE8FF)
+    val JournalMint = Color(0xFFE1F4EC)
 }

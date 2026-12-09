@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detail_back">Kembali</string>
+    <string name="detail_title">Detail kejadian</string>
+    <string name="detail_subtitle">Lihat catatan yang tersimpan</string>
+    <string name="detail_loading">Memuat catatan…</string>
+    <string name="detail_missing_title">Catatan tidak ditemukan</string>
+    <string name="detail_missing_body">Catatan ini tidak tersedia di perangkat. Kembali untuk memilih catatan lain.</string>
+    <string name="detail_food_label">CATATAN MAKANAN</string>
+    <string name="detail_timeline">Urutan kejadian</string>
+    <string name="detail_eating">Makan</string>
+    <string name="detail_complaint">Keluhan muncul</string>
+    <string name="detail_notes_title">Tindakan &amp; catatan</string>
+    <string name="detail_action">Tindakan yang dicatat</string>
+    <string name="detail_notes">Catatan tambahan</string>
+    <string name="detail_not_recorded">Belum dicatat</string>
+</resources>
