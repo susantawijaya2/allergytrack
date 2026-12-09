@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_subtitle">Food &amp; symptom diary</string>
+    <string name="welcome_title">Setiap makanan\npunya cerita.</string>
+    <string name="welcome_description">Catat makanan dan keluhanmu. Simpan detailnya untuk dibaca kembali saat konsultasi.</string>
+    <string name="welcome_start">Mulai mencatat</string>
+    <string name="welcome_footer">HT-08 · Diary pribadi · Data simulasi</string>
+</resources>
