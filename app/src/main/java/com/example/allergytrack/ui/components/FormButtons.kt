@@ -17,7 +17,8 @@ import androidx.compose.ui.unit.dp
 fun FormButtons(
     onAddClick: () -> Unit,
     onResetClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -26,6 +27,7 @@ fun FormButtons(
     ) {
         Button(
             onClick = onAddClick,
+            enabled = enabled,
             modifier = Modifier.weight(1f)
         ) {
             Text("Tambah Catatan")
@@ -35,6 +37,7 @@ fun FormButtons(
 
         OutlinedButton(
             onClick = onResetClick,
+            enabled = enabled,
             modifier = Modifier.weight(1f)
         ) {
             Text("Reset")

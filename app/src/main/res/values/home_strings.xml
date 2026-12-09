@@ -25,4 +25,5 @@
     <string name="home_day_today">, hari ini</string>
     <string name="home_back">Kembali ke beranda</string>
     <string name="home_saved">Catatan berhasil ditambahkan</string>
+    <string name="home_save_failed">Catatan belum tersimpan. Isian tetap tersedia; silakan coba lagi.</string>
 </resources>

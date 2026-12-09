@@ -5,6 +5,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -20,5 +21,12 @@ class HomeNavigationTest {
         compose.onNodeWithText("Nama/jenis makanan").assertExists()
         pressBack()
         compose.onNodeWithText(compose.activity.getString(R.string.home_ready)).assertIsDisplayed()
+    }
+
+    @Test fun formInputSurvivesActivityRecreation() {
+        compose.onNodeWithText(compose.activity.getString(R.string.home_add)).performScrollTo().performClick()
+        compose.onNodeWithText("Nama/jenis makanan").performTextInput("Roti telur")
+        compose.activityRule.scenario.recreate()
+        compose.onNodeWithText("Roti telur").assertExists()
     }
 }

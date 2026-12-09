@@ -42,10 +42,12 @@ Sumber font: [Google Fonts — Nunito Sans](https://github.com/google/fonts/tree
 
 2. Layar awal dan kerangka navigasi sesuai Figma.
 3. Beranda yang terhubung dengan catatan lokal.
-4. Jurnal dan detail.
-5. Form tambah/ubah serta validasi.
-6. Login Google dan sinkronisasi, dengan konfigurasi akun pengguna.
-7. Wawasan, panduan, pengingat, dan pengujian akhir.
+4. Penyimpanan lokal Room dari form UTS ke beranda/jurnal.
+5. Jurnal dan detail.
+6. Form tambah/ubah serta validasi.
+7. Login Google melalui Firebase Authentication, dengan konfigurasi akun pengguna.
+8. Sinkronisasi Cloud Firestore dan pemulihan catatan antar-HP, tetap mendukung pencatatan offline melalui Room.
+9. Wawasan, panduan, pengingat, dan pengujian akhir.
 
 Setiap tahap dibatasi ulang sesuai kondisi kode saat mulai, diverifikasi, di-commit, dan di-push secara terpisah.
 

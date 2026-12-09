@@ -12,16 +12,17 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.allergytrack.model.AllergyRecord
-import java.util.Locale
 
 @Composable
 fun AllergyRecordCard(
     record: AllergyRecord,
     modifier: Modifier = Modifier
 ) {
+    val locale = LocalConfiguration.current.locales[0]
     OutlinedCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
@@ -48,7 +49,7 @@ fun AllergyRecordCard(
             Spacer(modifier = Modifier.height(4.dp))
 
             Text(
-                text = "Keluhan ${record.kategoriKeluhan.lowercase(Locale.getDefault())} • Muncul ${record.jamKeluhan}",
+                text = "Keluhan ${record.kategoriKeluhan.lowercase(locale)} • Muncul ${record.jamKeluhan}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface
             )

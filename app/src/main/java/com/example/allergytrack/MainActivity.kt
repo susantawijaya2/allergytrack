@@ -23,20 +23,24 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.example.allergytrack.model.AllergyCategories
-import com.example.allergytrack.model.AllergyFormState
-import com.example.allergytrack.model.AllergyRecord
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.allergytrack.data.AllergyDatabase
+import com.example.allergytrack.data.toRecord
+import com.example.allergytrack.ui.DiaryViewModel
+import com.example.allergytrack.ui.SaveResult
 import com.example.allergytrack.ui.components.FormButtons
 import com.example.allergytrack.ui.components.FormSection
 import com.example.allergytrack.ui.components.HistorySection
@@ -44,7 +48,6 @@ import com.example.allergytrack.ui.components.SummarySection
 import com.example.allergytrack.ui.screens.HomeScreen
 import com.example.allergytrack.ui.theme.AllergyTrackTheme
 import com.example.allergytrack.util.AllergySummaryCalculator
-import com.example.allergytrack.util.AllergyValidator
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -67,15 +70,29 @@ private object Destinations {
 @Composable
 fun AllergyTrackApp(modifier: Modifier = Modifier) {
     val savedMessage = stringResource(R.string.home_saved)
-    // shortcut: catatan hanya bertahan selama sesi; persistensi masuk pada tahap data.
-    val allergyRecords = remember { mutableStateListOf<AllergyRecord>() }
-    var formState by remember { mutableStateOf(AllergyFormState()) }
+    val saveFailedMessage = stringResource(R.string.home_save_failed)
+    val context = LocalContext.current
+    val dao = remember(context) { AllergyDatabase.getInstance(context).allergyRecordDao() }
+    val recordsFlow = remember(dao) { dao.observeAll() }
+    val entities by recordsFlow.collectAsState(initial = emptyList())
+    val allergyRecords = remember(entities) { entities.map { it.toRecord() } }
+    val diary: DiaryViewModel = viewModel { DiaryViewModel(dao) }
+    val isSaving = diary.isSaving
     var destination by rememberSaveable { mutableStateOf(Destinations.HOME) }
     val snackbarHostState = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
+    val noticeScope = rememberCoroutineScope()
     val isHome = destination == Destinations.HOME
 
-    BackHandler(enabled = !isHome) { destination = Destinations.HOME }
+    LaunchedEffect(diary.saveResult) {
+        val result = diary.saveResult ?: return@LaunchedEffect
+        if (result == SaveResult.SAVED) destination = Destinations.HOME
+        diary.consumeSaveResult()
+        noticeScope.launch {
+            snackbarHostState.showSnackbar(if (result == SaveResult.SAVED) savedMessage else saveFailedMessage)
+        }
+    }
+
+    BackHandler(enabled = !isHome) { if (!isSaving) destination = Destinations.HOME }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -96,43 +113,15 @@ fun AllergyTrackApp(modifier: Modifier = Modifier) {
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp)
             ) {
-                TextButton(onClick = { destination = Destinations.HOME }) { Text(stringResource(R.string.home_back)) }
+                TextButton(onClick = { destination = Destinations.HOME }, enabled = !isSaving) { Text(stringResource(R.string.home_back)) }
                 Text("Tambah catatan", style = MaterialTheme.typography.headlineSmall)
                 Spacer(Modifier.height(16.dp))
-                FormSection(formState = formState, onFormStateChange = { formState = it })
+                FormSection(formState = diary.formState, onFormStateChange = diary::updateForm)
                 Spacer(Modifier.height(16.dp))
                 FormButtons(
-                    onAddClick = {
-                        val (validatedState, isValid) = AllergyValidator.validate(formState)
-                        formState = validatedState
-                        if (isValid) {
-                            val kategoriFinal = if (
-                                validatedState.kategoriKeluhan == AllergyCategories.LAINNYA &&
-                                validatedState.keluhanLainnya.isNotBlank()
-                            ) {
-                                "Lainnya (${validatedState.keluhanLainnya.trim()})"
-                            } else {
-                                validatedState.kategoriKeluhan.trim()
-                            }
-                            allergyRecords.add(
-                                0,
-                                AllergyRecord(
-                                    id = (allergyRecords.maxOfOrNull { it.id } ?: 0L) + 1L,
-                                    tanggalPaparan = validatedState.tanggalPaparan.trim(),
-                                    jamMakan = validatedState.jamMakan.trim(),
-                                    namaMakanan = validatedState.namaMakanan.trim(),
-                                    kategoriKeluhan = kategoriFinal,
-                                    jamKeluhan = validatedState.jamKeluhan.trim(),
-                                    tindakan = validatedState.tindakan.trim(),
-                                    catatanTambahan = validatedState.catatanTambahan.trim()
-                                )
-                            )
-                            formState = AllergyFormState()
-                            destination = Destinations.HOME
-                            scope.launch { snackbarHostState.showSnackbar(savedMessage) }
-                        }
-                    },
-                    onResetClick = { formState = AllergyFormState() }
+                    onAddClick = diary::save,
+                    onResetClick = diary::resetForm,
+                    enabled = !isSaving
                 )
             }
             Destinations.JOURNAL -> Column(
