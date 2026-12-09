@@ -47,7 +47,7 @@ fun HistorySection(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Isi formulir di atas untuk menambahkan catatan.",
+                        text = "Tambahkan catatan makanan untuk memulai jurnal.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )

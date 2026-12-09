@@ -14,4 +14,9 @@ object AllergyColors {
     val GradientTop = Color(0xFF6152B8)
     val GradientUpper = Color(0xFF7562BE)
     val GradientFade = Color(0xFFDED8F1)
+    val NavigationSurface = Color(0xFFF6F6F9)
+    val NavigationSelected = Color(0xFF20202A)
+    val ControlBorder = Color(0xFFE5DFEC)
+    val MetricIconBackground = Color(0xFFEEE9FC)
+    val RecentAccent = Color(0xFFF78C43)
 }
