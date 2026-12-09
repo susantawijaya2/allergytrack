@@ -11,6 +11,30 @@ data class AllergyRecord(
     val catatanTambahan: String = ""
 )
 
+fun AllergyRecord.toFormState(): AllergyFormState {
+    val category = kategoriKeluhan.trim()
+    val isOtherWithDetail = category.startsWith("${AllergyCategories.LAINNYA} (") && category.endsWith(")")
+    val standard = category in AllergyCategories.list
+    return AllergyFormState(
+        tanggalPaparan = tanggalPaparan,
+        jamMakan = jamMakan,
+        namaMakanan = namaMakanan,
+        kategoriKeluhan = when {
+            isOtherWithDetail -> AllergyCategories.LAINNYA
+            standard -> category
+            else -> AllergyCategories.LAINNYA
+        },
+        keluhanLainnya = when {
+            isOtherWithDetail -> category.removePrefix("${AllergyCategories.LAINNYA} (").removeSuffix(")")
+            standard -> ""
+            else -> category
+        },
+        jamKeluhan = jamKeluhan,
+        tindakan = tindakan,
+        catatanTambahan = catatanTambahan
+    )
+}
+
 object AllergyCategories {
     const val KULIT = "Kulit"
     const val PENCERNAAN = "Pencernaan"

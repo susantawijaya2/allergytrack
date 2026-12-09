@@ -28,9 +28,18 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -38,6 +47,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -54,9 +64,36 @@ fun RecordDetailScreen(
     record: AllergyRecord?,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    isLoading: Boolean = false
+    isLoading: Boolean = false,
+    isDeleting: Boolean = false,
+    onEdit: (() -> Unit)? = null,
+    onDelete: (() -> Unit)? = null
 ) {
     val backLabel = stringResource(R.string.detail_back)
+    var showDeleteConfirmation by rememberSaveable { mutableStateOf(false) }
+    if (showDeleteConfirmation && record != null && onDelete != null) {
+        AlertDialog(
+            onDismissRequest = { if (!isDeleting) showDeleteConfirmation = false },
+            title = { Text(stringResource(R.string.detail_delete_title)) },
+            text = { Text(stringResource(R.string.detail_delete_body, record.namaMakanan, record.tanggalPaparan)) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showDeleteConfirmation = false
+                        onDelete()
+                    },
+                    enabled = !isDeleting,
+                    modifier = Modifier.testTag("detail-confirm-delete"),
+                    colors = ButtonDefaults.buttonColors(containerColor = AllergyColors.Error)
+                ) { Text(stringResource(R.string.detail_delete)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteConfirmation = false }, enabled = !isDeleting) {
+                    Text(stringResource(R.string.detail_delete_cancel))
+                }
+            }
+        )
+    }
     AllergyScreenBackground(modifier) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState())
@@ -68,6 +105,7 @@ fun RecordDetailScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(
                         onClick = onBack,
+                        enabled = !isDeleting,
                         modifier = Modifier.size(48.dp).clip(CircleShape).background(Color.White)
                             .semantics { contentDescription = backLabel }
                     ) {
@@ -96,7 +134,8 @@ fun RecordDetailScreen(
                             color = AllergyColors.Muted
                         )
                         Spacer(Modifier.height(20.dp))
-                        AllergyPrimaryButton(stringResource(R.string.detail_back), onBack, Modifier.fillMaxWidth())
+                        AllergyPrimaryButton(stringResource(R.string.detail_back), onBack,
+                            Modifier.fillMaxWidth(), enabled = !isDeleting)
                     }
                 } else {
                     DetailCard {
@@ -138,6 +177,22 @@ fun RecordDetailScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = AllergyColors.Muted
                     )
+                    if (onEdit != null && onDelete != null) {
+                        Spacer(Modifier.height(24.dp))
+                        AllergyPrimaryButton(
+                            stringResource(R.string.detail_edit),
+                            onClick = onEdit,
+                            modifier = Modifier.fillMaxWidth(),
+                            enabled = !isDeleting
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        OutlinedButton(
+                            onClick = { showDeleteConfirmation = true },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
+                            enabled = !isDeleting,
+                            shape = RoundedCornerShape(20.dp)
+                        ) { Text(stringResource(R.string.detail_delete), color = AllergyColors.Error) }
+                    }
                 }
             }
         }

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diary_form_add_title">Catat kejadian</string>
+    <string name="diary_form_edit_title">Ubah kejadian</string>
+    <string name="diary_form_step_one">Langkah 1 dari 2 · Makanan</string>
+    <string name="diary_form_step_two">Langkah 2 dari 2 · Keluhan</string>
+    <string name="diary_form_food_heading">Apa yang kamu makan?</string>
+    <string name="diary_form_food_hint">Mulai dari makanan dan waktu paparannya.</string>
+    <string name="diary_form_food_name">Nama makanan *</string>
+    <string name="diary_form_food_placeholder">Contoh: roti isi telur</string>
+    <string name="diary_form_exposure_date">Tanggal paparan *</string>
+    <string name="diary_form_exposure_time">Jam makan *</string>
+    <string name="diary_form_symptom_heading">Ceritakan keluhanmu</string>
+    <string name="diary_form_symptom_hint">Pilih kategori dan waktu keluhan muncul.</string>
+    <string name="diary_form_category">Kategori keluhan *</string>
+    <string name="diary_form_other">Rincian kategori lainnya</string>
+    <string name="diary_form_symptom_time">Jam keluhan muncul *</string>
+    <string name="diary_form_action">Tindakan yang dilakukan (opsional)</string>
+    <string name="diary_form_notes">Catatan tambahan (opsional)</string>
+    <string name="diary_form_next">Lanjut ke keluhan</string>
+    <string name="diary_form_save_new">Simpan kejadian</string>
+    <string name="diary_form_save_edit">Simpan perubahan</string>
+    <string name="diary_form_cancel">Batal</string>
+    <string name="diary_form_choose_date">Pilih tanggal paparan</string>
+    <string name="diary_form_choose_meal_time">Pilih jam makan</string>
+    <string name="diary_form_choose_symptom_time">Pilih jam keluhan muncul</string>
+    <string name="diary_form_confirm">Pilih</string>
+    <string name="diary_form_food_required">Nama makanan wajib diisi</string>
+    <string name="diary_form_food_short">Nama makanan minimal 2 karakter</string>
+    <string name="diary_form_date_required">Tanggal paparan wajib diisi</string>
+    <string name="diary_form_meal_time_required">Jam makan wajib diisi</string>
+</resources>

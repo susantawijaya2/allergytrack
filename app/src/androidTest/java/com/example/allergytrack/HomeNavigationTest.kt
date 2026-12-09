@@ -18,14 +18,14 @@ class HomeNavigationTest {
 
     @Test fun addOpensExistingFormAndSystemBackReturnsHome() {
         compose.onNodeWithText(compose.activity.getString(R.string.home_add)).performScrollTo().performClick()
-        compose.onNodeWithText("Nama/jenis makanan").assertExists()
+        compose.onNodeWithText(compose.activity.getString(R.string.diary_form_food_name)).assertExists()
         pressBack()
         compose.onNodeWithText(compose.activity.getString(R.string.home_ready)).assertIsDisplayed()
     }
 
     @Test fun formInputSurvivesActivityRecreation() {
         compose.onNodeWithText(compose.activity.getString(R.string.home_add)).performScrollTo().performClick()
-        compose.onNodeWithText("Nama/jenis makanan").performTextInput("Roti telur")
+        compose.onNodeWithText(compose.activity.getString(R.string.diary_form_food_name)).performTextInput("Roti telur")
         compose.activityRule.scenario.recreate()
         compose.onNodeWithText("Roti telur").assertExists()
     }

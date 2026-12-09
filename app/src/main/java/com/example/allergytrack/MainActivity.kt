@@ -2,39 +2,27 @@ package com.example.allergytrack
 
 import android.graphics.Color as AndroidColor
 import android.os.Bundle
-import android.app.Activity
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.core.view.WindowCompat
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -46,8 +34,7 @@ import com.example.allergytrack.data.AllergyDatabase
 import com.example.allergytrack.data.toRecord
 import com.example.allergytrack.ui.DiaryViewModel
 import com.example.allergytrack.ui.SaveResult
-import com.example.allergytrack.ui.components.FormButtons
-import com.example.allergytrack.ui.components.FormSection
+import com.example.allergytrack.ui.screens.DiaryFormScreen
 import com.example.allergytrack.ui.screens.HomeScreen
 import com.example.allergytrack.ui.screens.JournalScreen
 import com.example.allergytrack.ui.screens.RecordDetailScreen
@@ -58,7 +45,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
+            statusBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
         )
         setContent { AllergyTrackTheme { AllergyTrackApp() } }
@@ -71,13 +58,20 @@ private object Destinations {
     const val JOURNAL = "journal"
     const val RECORD_ID = "recordId"
     const val DETAIL = "detail/{$RECORD_ID}"
+    const val EDIT = "edit/{$RECORD_ID}"
     fun detail(id: Long) = "detail/$id"
+    fun edit(id: Long) = "edit/$id"
 }
 
 @Composable
 fun AllergyTrackApp(modifier: Modifier = Modifier) {
     val savedMessage = stringResource(R.string.home_saved)
     val saveFailedMessage = stringResource(R.string.home_save_failed)
+    val updatedMessage = stringResource(R.string.detail_updated)
+    val deletedMessage = stringResource(R.string.detail_deleted)
+    val updateFailedMessage = stringResource(R.string.detail_update_failed)
+    val deleteFailedMessage = stringResource(R.string.detail_delete_failed)
+    val missingMessage = stringResource(R.string.detail_record_missing)
     val context = LocalContext.current
     val dao = remember(context) { AllergyDatabase.getInstance(context).allergyRecordDao() }
     val recordsFlow = remember(dao) { dao.observeAll() }
@@ -88,64 +82,63 @@ fun AllergyTrackApp(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
-    val activity = context as? Activity
-    SideEffect {
-        activity?.let {
-            WindowCompat.getInsetsController(it.window, it.window.decorView).isAppearanceLightStatusBars =
-                currentRoute == Destinations.FORM
-        }
-    }
     val snackbarHostState = remember { SnackbarHostState() }
     val noticeScope = rememberCoroutineScope()
 
     LaunchedEffect(diary.saveResult) {
         val result = diary.saveResult ?: return@LaunchedEffect
-        if (result == SaveResult.SAVED) {
-            navController.navigate(Destinations.HOME) {
+        when (result) {
+            SaveResult.SAVED -> navController.navigate(Destinations.HOME) {
                 popUpTo(Destinations.HOME) { inclusive = false }
                 launchSingleTop = true
             }
+            SaveResult.UPDATED, SaveResult.DELETED -> navController.popBackStack()
+            else -> Unit
         }
         diary.consumeSaveResult()
         noticeScope.launch {
-            snackbarHostState.showSnackbar(if (result == SaveResult.SAVED) savedMessage else saveFailedMessage)
+            val message = when (result) {
+                SaveResult.SAVED -> savedMessage
+                SaveResult.UPDATED -> updatedMessage
+                SaveResult.DELETED -> deletedMessage
+                SaveResult.FAILED -> saveFailedMessage
+                SaveResult.UPDATE_FAILED -> updateFailedMessage
+                SaveResult.DELETE_FAILED -> deleteFailedMessage
+                SaveResult.NOT_FOUND -> missingMessage
+            }
+            snackbarHostState.showSnackbar(message)
         }
     }
 
-    BackHandler(enabled = isSaving && currentRoute == Destinations.FORM) { }
+    BackHandler(enabled = isSaving && currentRoute in setOf(Destinations.FORM, Destinations.EDIT, Destinations.DETAIL)) { }
+    BackHandler(enabled = !isSaving && currentRoute == Destinations.EDIT) {
+        diary.cancelEdit()
+        navController.popBackStack()
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        containerColor = if (currentRoute == Destinations.FORM) MaterialTheme.colorScheme.background else Color.Transparent,
+        containerColor = Color.Transparent,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
-        NavHost(navController = navController, startDestination = Destinations.HOME) {
+        NavHost(navController = navController, startDestination = Destinations.HOME,
+            modifier = Modifier.padding(innerPadding)) {
             composable(Destinations.HOME) { HomeScreen(
                 records = allergyRecords,
                 isLoading = entities == null,
-                onAdd = { navController.navigate(Destinations.FORM) },
+                onAdd = { diary.beginCreate(); navController.navigate(Destinations.FORM) },
                 onOpenJournal = { navController.navigate(Destinations.JOURNAL) },
                 onOpenDetail = { navController.navigate(Destinations.detail(it)) }
             ) }
-            composable(Destinations.FORM) { Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-                    .imePadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp)
-            ) {
-                TextButton(onClick = { navController.popBackStack() }, enabled = !isSaving) { Text(stringResource(R.string.form_back)) }
-                Text("Tambah catatan", style = MaterialTheme.typography.headlineSmall)
-                Spacer(Modifier.height(16.dp))
-                FormSection(formState = diary.formState, onFormStateChange = diary::updateForm)
-                Spacer(Modifier.height(16.dp))
-                FormButtons(
-                    onAddClick = diary::save,
-                    onResetClick = diary::resetForm,
-                    enabled = !isSaving
-                )
-            } }
+            composable(Destinations.FORM) { DiaryFormScreen(
+                formState = diary.formState,
+                onFormStateChange = diary::updateForm,
+                isEditing = false,
+                isSaving = isSaving,
+                onSave = diary::save,
+                onBack = { navController.popBackStack() }
+            ) }
             composable(Destinations.JOURNAL) { JournalScreen(
                 records = allergyRecords,
                 isLoading = entities == null,
@@ -155,7 +148,7 @@ fun AllergyTrackApp(modifier: Modifier = Modifier) {
                         launchSingleTop = true
                     }
                 },
-                onAdd = { navController.navigate(Destinations.FORM) },
+                onAdd = { diary.beginCreate(); navController.navigate(Destinations.FORM) },
                 onOpenDetail = { navController.navigate(Destinations.detail(it)) }
             ) }
             composable(
@@ -163,11 +156,39 @@ fun AllergyTrackApp(modifier: Modifier = Modifier) {
                 arguments = listOf(navArgument(Destinations.RECORD_ID) { type = NavType.LongType })
             ) { entry ->
                 val id = entry.arguments?.getLong(Destinations.RECORD_ID)
+                val record = allergyRecords.firstOrNull { it.id == id }
                 RecordDetailScreen(
-                    record = allergyRecords.firstOrNull { it.id == id },
+                    record = record,
                     onBack = { navController.popBackStack() },
-                    isLoading = entities == null
+                    isLoading = entities == null,
+                    isDeleting = isSaving,
+                    onEdit = record?.let { { diary.beginEdit(it); navController.navigate(Destinations.edit(it.id)) } },
+                    onDelete = record?.let { { diary.delete(it.id) } }
                 )
+            }
+            composable(
+                Destinations.EDIT,
+                arguments = listOf(navArgument(Destinations.RECORD_ID) { type = NavType.LongType })
+            ) { entry ->
+                val id = entry.arguments?.getLong(Destinations.RECORD_ID)
+                val record = allergyRecords.firstOrNull { it.id == id }
+                LaunchedEffect(id, record?.id) { if (record != null) diary.beginEdit(record) }
+                if (record != null && diary.editingId == id) {
+                    DiaryFormScreen(
+                        formState = diary.formState,
+                        onFormStateChange = diary::updateForm,
+                        isEditing = true,
+                        isSaving = isSaving,
+                        onSave = diary::saveEdit,
+                        onBack = { diary.cancelEdit(); navController.popBackStack() }
+                    )
+                } else {
+                    RecordDetailScreen(
+                        record = null,
+                        onBack = { diary.cancelEdit(); navController.popBackStack() },
+                        isLoading = entities == null || record != null
+                    )
+                }
             }
         }
     }

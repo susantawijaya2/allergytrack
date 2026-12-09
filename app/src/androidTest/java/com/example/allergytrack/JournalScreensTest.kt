@@ -5,6 +5,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.allergytrack.model.AllergyRecord
@@ -52,5 +53,21 @@ class JournalScreensTest {
     @Test fun missingRecordHasRecoveryAction() {
         compose.setContent { AllergyTrackTheme { RecordDetailScreen(null, onBack = {}) } }
         compose.onNodeWithText("Catatan tidak ditemukan").assertExists()
+    }
+
+    @Test fun deleteRequiresConfirmationAndCancelKeepsTheRecord() {
+        var deleteCalls = 0
+        compose.setContent {
+            AllergyTrackTheme {
+                RecordDetailScreen(records.first(), onBack = {}, onEdit = {}, onDelete = { deleteCalls++ })
+            }
+        }
+        compose.onNodeWithText("Hapus catatan").performScrollTo().performClick()
+        compose.onNodeWithText("Hapus catatan ini?").assertExists()
+        compose.onNodeWithText("Batal").performClick()
+        compose.runOnIdle { assertEquals(0, deleteCalls) }
+        compose.onNodeWithText("Hapus catatan").performScrollTo().performClick()
+        compose.onNodeWithTag("detail-confirm-delete").performClick()
+        compose.runOnIdle { assertEquals(1, deleteCalls) }
     }
 }

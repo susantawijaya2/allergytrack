@@ -3,6 +3,8 @@ package com.example.allergytrack
 import com.example.allergytrack.data.toEntity
 import com.example.allergytrack.data.toRecord
 import com.example.allergytrack.model.AllergyFormState
+import com.example.allergytrack.model.AllergyRecord
+import com.example.allergytrack.model.toFormState
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -29,5 +31,14 @@ class AllergyPersistenceMappingTest {
     @Test fun changingCategoryDoesNotSaveTheHiddenOtherComplaint() {
         val record = AllergyFormState(kategoriKeluhan = "Kulit", keluhanLainnya = "Pusing").toEntity().toRecord()
         assertEquals("Kulit", record.kategoriKeluhan)
+    }
+
+    @Test fun existingOtherCategoryCanBeEditedAndSavedToTheSameId() {
+        val original = AllergyRecord(42, "09 Des 2026", "08:00", "Mi udang", "Lainnya (Pusing)", "08:30", "Istirahat", "Simulasi")
+        val form = original.toFormState()
+        assertEquals("Lainnya", form.kategoriKeluhan)
+        assertEquals("Pusing", form.keluhanLainnya)
+        assertEquals("Mi udang", form.namaMakanan)
+        assertEquals(original, form.toEntity().copy(id = original.id).toRecord())
     }
 }

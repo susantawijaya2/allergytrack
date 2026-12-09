@@ -14,4 +14,14 @@
     <string name="detail_action">Tindakan yang dicatat</string>
     <string name="detail_notes">Catatan tambahan</string>
     <string name="detail_not_recorded">Belum dicatat</string>
+    <string name="detail_edit">Ubah catatan</string>
+    <string name="detail_delete">Hapus catatan</string>
+    <string name="detail_delete_title">Hapus catatan ini?</string>
+    <string name="detail_delete_body">Catatan %1$s pada %2$s akan dihapus. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="detail_delete_cancel">Batal</string>
+    <string name="detail_deleted">Catatan berhasil dihapus</string>
+    <string name="detail_updated">Perubahan berhasil disimpan</string>
+    <string name="detail_update_failed">Perubahan belum tersimpan. Isian tetap tersedia; silakan coba lagi.</string>
+    <string name="detail_delete_failed">Catatan belum terhapus. Silakan coba lagi.</string>
+    <string name="detail_record_missing">Catatan tidak ditemukan. Muat ulang jurnal untuk memilih catatan lain.</string>
 </resources>

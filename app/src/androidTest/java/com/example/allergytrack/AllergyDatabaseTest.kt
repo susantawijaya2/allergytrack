@@ -66,4 +66,16 @@ class AllergyDatabaseTest {
         assertEquals(7L, stored.id)
         assertEquals("Draf lama", stored.catatanTambahan)
     }
+
+    @Test fun updateAndDeleteKeepTheSameIdAndReportMissingRows() = runBlocking {
+        val dao = database.allergyRecordDao()
+        val id = dao.insert(record())
+        assertEquals(1, dao.update(record().copy(id = id, namaMakanan = "Roti tanpa telur")))
+        assertEquals("Roti tanpa telur", dao.observeAll().first().single().namaMakanan)
+        assertEquals(id, dao.observeAll().first().single().id)
+        assertEquals(0, dao.update(record().copy(id = id + 999)))
+        assertEquals(1, dao.deleteById(id))
+        assertTrue(dao.observeAll().first().isEmpty())
+        assertEquals(0, dao.deleteById(id))
+    }
 }

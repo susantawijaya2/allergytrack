@@ -7,6 +7,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.allergytrack.data.AllergyRecordDao
 import com.example.allergytrack.data.AllergyRecordEntity
 import com.example.allergytrack.model.AllergyFormState
+import com.example.allergytrack.model.AllergyRecord
 import com.example.allergytrack.ui.DiaryViewModel
 import com.example.allergytrack.ui.SaveResult
 import kotlinx.coroutines.CancellationException
@@ -90,10 +91,112 @@ class DiaryViewModelTest {
         assertNull(model.saveResult)
     }
 
+    @Test fun editKeepsDraftAcrossRecreationAndUpdatesTheOriginalIdOnce() = runTest {
+        val first = model()
+        val existing = AllergyRecord(73, "09 Des 2026", "08:00", "Mi udang", "Lainnya (Pusing)", "08:30")
+        first.beginEdit(existing)
+        first.updateForm(first.formState.copy(namaMakanan = "Mi tanpa udang"))
+        val retained = model()
+        retained.beginEdit(existing)
+        assertEquals("Mi tanpa udang", retained.formState.namaMakanan)
+        retained.saveEdit()
+        runCurrent()
+        retained.saveEdit()
+        runCurrent()
+        assertEquals(1, dao.updateCalls)
+        assertEquals(73L, dao.updated?.id)
+        assertEquals("Mi tanpa udang", dao.updated?.namaMakanan)
+        dao.updateReply.complete(1)
+        runCurrent()
+        assertEquals(SaveResult.UPDATED, retained.saveResult)
+        assertNull(retained.editingId)
+        assertEquals(AllergyFormState(), retained.formState)
+    }
+
+    @Test fun failedOrMissingUpdatePreservesEditDraft() = runTest {
+        val vm = model()
+        vm.beginEdit(AllergyRecord(73, "09 Des 2026", "08:00", "Roti", "Kulit", "08:30"))
+        vm.saveEdit()
+        runCurrent()
+        dao.updateReply.complete(0)
+        runCurrent()
+        assertEquals(SaveResult.NOT_FOUND, vm.saveResult)
+        assertEquals(73L, vm.editingId)
+        assertEquals("Roti", vm.formState.namaMakanan)
+    }
+
+    @Test fun editDatabaseFailureKeepsDraftForRetry() = runTest {
+        val vm = model()
+        vm.beginEdit(AllergyRecord(73, "09 Des 2026", "08:00", "Roti", "Kulit", "08:30"))
+        vm.updateForm(vm.formState.copy(namaMakanan = "Roti gandum"))
+        vm.saveEdit()
+        runCurrent()
+        dao.updateReply.completeExceptionally(java.io.IOException("Disk unavailable"))
+        runCurrent()
+        assertEquals(SaveResult.UPDATE_FAILED, vm.saveResult)
+        assertEquals(73L, vm.editingId)
+        assertEquals("Roti gandum", vm.formState.namaMakanan)
+        assertFalse(vm.isSaving)
+    }
+
+    @Test fun cancelEditAndBeginCreateCannotAccidentallyOverwriteRecord() = runTest {
+        val vm = model()
+        val existing = AllergyRecord(73, "09 Des 2026", "08:00", "Roti", "Kulit", "08:30")
+        vm.beginEdit(existing)
+        vm.cancelEdit()
+        assertNull(vm.editingId)
+        assertEquals(AllergyFormState(), vm.formState)
+        vm.beginEdit(existing)
+        vm.beginCreate()
+        assertNull(vm.editingId)
+        assertEquals(AllergyFormState(), vm.formState)
+    }
+
+    @Test fun deleteNeedsOneAffectedRowAndIgnoresRepeatedTapWhilePending() = runTest {
+        val vm = model()
+        vm.delete(73)
+        runCurrent()
+        vm.delete(73)
+        runCurrent()
+        assertEquals(1, dao.deleteCalls)
+        assertEquals(73L, dao.deletedId)
+        dao.deleteReply.complete(1)
+        runCurrent()
+        assertEquals(SaveResult.DELETED, vm.saveResult)
+        assertFalse(vm.isSaving)
+    }
+
+    @Test fun missingDeleteDoesNotReportSuccess() = runTest {
+        val vm = model()
+        vm.delete(999)
+        runCurrent()
+        dao.deleteReply.complete(0)
+        runCurrent()
+        assertEquals(SaveResult.NOT_FOUND, vm.saveResult)
+    }
+
+    @Test fun deleteDatabaseFailureDoesNotReportSuccess() = runTest {
+        val vm = model()
+        vm.delete(73)
+        runCurrent()
+        dao.deleteReply.completeExceptionally(java.io.IOException("Disk unavailable"))
+        runCurrent()
+        assertEquals(SaveResult.DELETE_FAILED, vm.saveResult)
+        assertFalse(vm.isSaving)
+    }
+
     private class DelayedDao : AllergyRecordDao {
         var calls = 0
         val reply = CompletableDeferred<Long>()
+        var updateCalls = 0
+        var updated: AllergyRecordEntity? = null
+        val updateReply = CompletableDeferred<Int>()
+        var deleteCalls = 0
+        var deletedId: Long? = null
+        val deleteReply = CompletableDeferred<Int>()
         override fun observeAll() = flowOf(emptyList<AllergyRecordEntity>())
         override suspend fun insert(record: AllergyRecordEntity): Long { calls++; return reply.await() }
+        override suspend fun update(record: AllergyRecordEntity): Int { updateCalls++; updated = record; return updateReply.await() }
+        override suspend fun deleteById(id: Long): Int { deleteCalls++; deletedId = id; return deleteReply.await() }
     }
 }
