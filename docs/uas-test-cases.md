@@ -28,6 +28,7 @@ Status awal semua skenario: **belum diuji pada perangkat**. Isi kolom hasil sete
 | 22 | Pilih tanggal setelah hari ini pada kalender dan form | Tanggal ditampilkan nonaktif serta tidak dapat disimpan | Belum diuji |
 | 23 | Atur pengingat, izinkan notifikasi, tunggu jadwal | Notifikasi diary muncul pada hari pilihan; waktu dapat bergeser | Belum diuji |
 | 24 | Matikan pengingat | Notifikasi berikutnya tidak dijadwalkan | Belum diuji |
+| 25 | Hapus catatan di HP A saat edit pada HP B masih offline, lalu sinkronkan HP B | Catatan asli tetap terhapus; edit HP B muncul sekali sebagai salinan konflik | Belum diuji |
 
 Skenario input numerik dan nilai negatif pada panduan umum tidak berlaku untuk HT-08 karena form studi kasus ini tidak memiliki kolom angka. Jelaskan alasan tersebut saat defense.
 

@@ -1,14 +1,14 @@
 # Verifikasi komputer UAS AllergyTrack
 
-Tanggal: 13 Desember 2026 (WIB). Seluruh hasil di bawah berasal dari komputer pengembangan, memakai data simulasi. Tidak ada pengujian pada HP.
+Tanggal pemeriksaan: 13–14 Desember 2026 (WIB). Seluruh hasil di bawah berasal dari komputer pengembangan, memakai data simulasi. Tidak ada pengujian pada HP.
 
 | Pemeriksaan | Hasil | Batas hasil |
 | --- | --- | --- |
-| `:app:assembleDebug` | Lulus | APK debug terbangun; bukan bukti aplikasi berjalan di perangkat. |
-| `:app:testDebugUnitTest` | 68 tes lulus | Mencakup validasi, tanggal, kalender, ringkasan, Room/migrasi, sinkronisasi, dan jadwal pengingat. |
-| `:app:assembleDebugAndroidTest` | Lulus | APK tes UI/instrumentasi hanya dikompilasi, belum dijalankan. |
-| `:app:lintDebug` | 0 error, 24 warning | Warning yang tersisa tidak memblokir build; perlu ditinjau sebelum rilis. |
-| `npm test` di `tools/firestore-tests` | 8 tes aturan Firestore emulator lulus | Emulator lokal; tidak memverifikasi aturan produksi atau sinkronisasi dua HP. |
+| `:app:assembleDebug` | Lulus, 14 Desember | APK debug terbangun; bukan bukti aplikasi berjalan di perangkat. |
+| `:app:testDebugUnitTest` | 69 tes lulus, 14 Desember | Mencakup validasi, tanggal, kalender, ringkasan, Room/migrasi, sinkronisasi termasuk penghapusan cloud bersamaan dengan edit lokal, dan jadwal pengingat. |
+| `:app:assembleDebugAndroidTest` | Lulus, 13 Desember | APK tes UI/instrumentasi hanya dikompilasi, belum dijalankan. |
+| `:app:lintDebug` | 0 error, 24 warning, 13 Desember | Warning yang tersisa tidak memblokir build; perlu ditinjau sebelum rilis. |
+| `npm test` di `tools/firestore-tests` | 8 tes aturan Firestore emulator lulus, 13 Desember | Emulator lokal; tidak memverifikasi aturan produksi atau sinkronisasi dua HP. |
 
 APK debug terbaru disalin ke `deliverables/UAS_PemrogramanBergerak_HT-08_AllergyTrack.apk`. Folder tersebut diabaikan Git. Pemeriksaan terakhir dilakukan dengan konfigurasi Firebase lokal yang juga diabaikan Git.
 

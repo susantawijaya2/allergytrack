@@ -64,9 +64,15 @@ interface AllergyRecordDao {
         require(sent.cloudId == remote.cloudId)
         val current = findByCloudId(sent.cloudId) ?: return false
         if (remote.deleted) {
+            val preserveLocalEdit = current.dirty && !current.deleted && current.mutationId != remote.mutationId
+            if (preserveLocalEdit) {
+                insert(current.copy(id = 0, cloudId = UUID.randomUUID().toString(),
+                    mutationId = UUID.randomUUID().toString(), remoteRevision = 0, dirty = true,
+                    namaMakanan = "${current.namaMakanan} (salinan konflik)"))
+            }
             writeEntity(remote.withoutContent().copy(id = current.id, dirty = false,
                 remoteRevision = maxOf(current.remoteRevision, remote.remoteRevision)))
-            return false
+            return preserveLocalEdit
         }
         if (current.deleted || current.mutationId != sent.mutationId) {
             if (!conflict && remote.remoteRevision > current.remoteRevision) {
@@ -92,8 +98,15 @@ interface AllergyRecordDao {
             val clean = (if (remote.deleted) remote.withoutContent() else remote).copy(dirty = false)
             when {
                 current == null -> insert(clean.copy(id = 0))
-                remote.deleted -> writeEntity(clean.copy(id = current.id,
-                    remoteRevision = maxOf(current.remoteRevision, remote.remoteRevision)))
+                remote.deleted -> {
+                    if (current.dirty && !current.deleted && current.mutationId != remote.mutationId) {
+                        insert(current.copy(id = 0, cloudId = UUID.randomUUID().toString(),
+                            mutationId = UUID.randomUUID().toString(), remoteRevision = 0, dirty = true,
+                            namaMakanan = "${current.namaMakanan} (salinan konflik)"))
+                    }
+                    writeEntity(clean.copy(id = current.id,
+                        remoteRevision = maxOf(current.remoteRevision, remote.remoteRevision)))
+                }
                 current.deleted || current.dirty -> Unit
                 remote.remoteRevision > current.remoteRevision -> writeEntity(clean.copy(id = current.id))
             }

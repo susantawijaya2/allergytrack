@@ -116,16 +116,37 @@ class AllergySyncDaoTest {
 
     @Test fun remoteTombstoneWinsOverDirtyEditAndCannotBeResurrected() = runTest {
         val dao = MemoryDao()
-        val id = dao.insert(record())
+        val id = dao.insert(record().copy(namaMakanan = "Edit belum terkirim"))
         val current = dao.findById(id)!!
         val tombstone = current.copy(deleted = true, remoteRevision = 7, mutationId = "remote-delete")
         dao.mergeRemote(listOf(tombstone))
         assertTrue(dao.findById(id)!!.deleted)
         assertFalse(dao.findById(id)!!.dirty)
         assertEquals("", dao.findById(id)!!.namaMakanan)
+        val copy = dao.pending().single()
+        assertEquals("Edit belum terkirim (salinan konflik)", copy.namaMakanan)
+        assertNotEquals(current.cloudId, copy.cloudId)
         dao.mergeRemote(listOf(current.copy(remoteRevision = 8, dirty = false)))
-        assertTrue(dao.observeAll().first().isEmpty())
+        assertEquals(listOf(copy), dao.observeAll().first())
         assertEquals(0, dao.update(current.copy(namaMakanan = "Tidak boleh hidup kembali")))
+        dao.mergeRemote(listOf(tombstone))
+        assertEquals(1, dao.pending().size)
+    }
+
+    @Test fun remoteDeleteDuringUploadPreservesLatestLocalEditOnlyOnce() = runTest {
+        val dao = MemoryDao()
+        val id = dao.insert(record().copy(remoteRevision = 3, dirty = false))
+        dao.update(record().copy(id = id, namaMakanan = "Edit lokal"))
+        val sent = dao.findById(id)!!
+        val tombstone = sent.copy(deleted = true, mutationId = "remote-delete", remoteRevision = 4, dirty = false)
+        assertTrue(dao.finishUpload(sent, tombstone, conflict = false))
+        assertTrue(dao.findById(id)!!.deleted)
+        val preserved = dao.pending().single()
+        assertEquals("Edit lokal (salinan konflik)", preserved.namaMakanan)
+        assertEquals(0L, preserved.remoteRevision)
+        assertFalse(preserved.deleted)
+        assertFalse(dao.finishUpload(sent, tombstone, conflict = false))
+        assertEquals(listOf(preserved), dao.pending())
     }
 
     @Test fun remoteRestoreUsesLocalIdsAndDoesNotReplaceDirtyOrNewerRows() = runTest {

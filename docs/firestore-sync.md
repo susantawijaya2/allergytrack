@@ -25,7 +25,7 @@ Jalankan dari folder root `AllergyTrack`. Penerapan aturan produksi tidak dilaku
 - Catatan di HP lain dipulihkan saat masuk akun Google yang sama dan sinkronisasi berjalan. Perubahan di HP lain diambil pada sinkronisasi berikutnya; tidak ada listener cloud yang terus aktif sepanjang sesi.
 - Server menerima perubahan memakai transaksi revision dan mutation ID. Retry mutation yang sama tidak menggandakan penulisan. Acknowledgement lama tidak membersihkan edit lokal yang lebih baru.
 - Jika dua perangkat mengubah versi yang sama, perubahan lokal yang tertinggal disimpan sebagai catatan baru berlabel **(salinan konflik)**. Versi server tetap tersedia sebagai catatan asli.
-- Penghapusan menang atas edit lama dari perangkat lain. Tombstone mengosongkan isi makanan/keluhan/catatan tetapi mempertahankan identitas dan revision agar perangkat offline tidak menghidupkan data itu kembali.
+- Penghapusan menang atas edit lama dari perangkat lain. Jika edit lokal yang belum terkirim bertemu tombstone cloud, isinya disimpan sebagai catatan baru berlabel **(salinan konflik)**; catatan asli tetap terhapus. Tombstone mengosongkan isi makanan/keluhan/catatan tetapi mempertahankan identitas dan revision agar perangkat offline tidak menghidupkan data itu kembali.
 - Worker berhenti menerapkan hasil ketika akun aktif berubah. Database setiap UID tetap terpisah seperti tahap 7.
 
 ## Verifikasi komputer
@@ -56,6 +56,7 @@ Hasil komputer tahap 8 pada 13 Desember 2026: build APK, 54 unit test, kompilasi
 - Ubah satu catatan bersamaan saat offline di dua HP. Kedua isian harus tersedia melalui versi cloud dan salinan konflik.
 - Buka form edit di HP A, ubah catatan yang sama di HP B lalu sinkronkan HP A. Simpan form lama di HP A; perubahan HP B tidak boleh tertimpa diam-diam.
 - Hapus di HP A, lalu sinkronkan edit lama dari HP B. Catatan yang dihapus tidak boleh muncul lagi.
+- Pada HP B, pastikan edit yang belum terkirim tetap dapat ditemukan sebagai **salinan konflik** dan tidak menggandakan salinan saat sinkronisasi diulang.
 - Logout lalu masuk akun berbeda. Catatan/draf akun sebelumnya tidak boleh terlihat.
 
 ## Kalender Figma

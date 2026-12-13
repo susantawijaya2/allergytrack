@@ -30,3 +30,9 @@ Pengujian build dan uji pada perangkat dicatat terpisah. Kode ini adalah draf im
 
 - Menyiapkan PowerPoint 10 slide yang dapat diedit dengan catatan pembicara, alur demo, arsitektur, dan batas hasil verifikasi.
 - Memisahkan fakta hasil tes komputer dari skenario yang masih perlu diuji pada HP.
+
+## UAS - perlindungan edit saat konflik hapus (14 Desember 2026)
+
+- Menyimpan edit lokal yang belum tersinkron sebagai salinan konflik bila catatan asli sudah dihapus di cloud.
+- Menjaga tombstone pada catatan asli agar penghapusan tidak dibatalkan, dan mencegah salinan ganda saat retry.
+- Build APK dan 69 tes JVM lulus di komputer; alur dua HP tetap perlu diuji pada perangkat.
