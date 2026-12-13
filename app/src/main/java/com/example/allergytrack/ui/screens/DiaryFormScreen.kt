@@ -35,6 +35,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -64,6 +65,9 @@ import com.example.allergytrack.ui.components.AllergyPrimaryButton
 import com.example.allergytrack.ui.components.AllergyScreenBackground
 import com.example.allergytrack.ui.theme.AllergyColors
 import com.example.allergytrack.ui.theme.AllergyTrackTheme
+import com.example.allergytrack.util.AllergyValidator
+import com.example.allergytrack.util.latestExposureDateUtc
+import java.util.Calendar
 import java.text.ParsePosition
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -101,19 +105,34 @@ fun DiaryFormScreen(
     }
 
     if (showDatePicker) {
-        val dateState = rememberDatePickerState(initialSelectedDateMillis = parseExposureDateUtc(formState.tanggalPaparan))
+        val now = System.currentTimeMillis()
+        val latestDateUtc = latestExposureDateUtc(now)
+        val latestYear = Calendar.getInstance().apply { timeInMillis = now }.get(Calendar.YEAR)
+        val selectableDates = remember(latestDateUtc, latestYear) {
+            object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis <= latestDateUtc
+                override fun isSelectableYear(year: Int) = year <= latestYear
+            }
+        }
+        val dateState = rememberDatePickerState(
+            initialSelectedDateMillis = parseExposureDateUtc(formState.tanggalPaparan)?.takeIf { it <= latestDateUtc },
+            selectableDates = selectableDates
+        )
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
-                TextButton(onClick = {
-                    dateState.selectedDateMillis?.let { selected ->
-                        val format = SimpleDateFormat("dd MMM yyyy", Locale.forLanguageTag("id-ID")).apply {
-                            timeZone = TimeZone.getTimeZone("UTC")
+                TextButton(
+                    enabled = dateState.selectedDateMillis?.let { it <= latestDateUtc } == true,
+                    onClick = {
+                        dateState.selectedDateMillis?.takeIf { it <= latestDateUtc }?.let { selected ->
+                            val format = SimpleDateFormat("dd MMM yyyy", Locale.forLanguageTag("id-ID")).apply {
+                                timeZone = TimeZone.getTimeZone("UTC")
+                            }
+                            onFormStateChange(formState.copy(tanggalPaparan = format.format(Date(selected)), tanggalError = null))
+                            showDatePicker = false
                         }
-                        onFormStateChange(formState.copy(tanggalPaparan = format.format(Date(selected)), tanggalError = null))
                     }
-                    showDatePicker = false
-                }) { Text(stringResource(R.string.diary_form_confirm)) }
+                ) { Text(stringResource(R.string.diary_form_confirm)) }
             },
             dismissButton = {
                 TextButton(onClick = { showDatePicker = false }) { Text(stringResource(R.string.diary_form_cancel)) }
@@ -312,7 +331,8 @@ fun DiaryFormScreen(
                                     formState.namaMakanan.trim().length < 2 -> foodShort
                                     else -> null
                                 }
-                                val dateError = if (formState.tanggalPaparan.isBlank()) dateRequired else null
+                                val dateError = if (formState.tanggalPaparan.isBlank()) dateRequired
+                                    else AllergyValidator.validate(formState).first.tanggalError
                                 val timeError = if (formState.jamMakan.isBlank()) mealTimeRequired else null
                                 onFormStateChange(formState.copy(
                                     namaMakananError = nameError,
