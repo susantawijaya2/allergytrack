@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_title">Pengingat diary</string>
+    <string name="reminder_subtitle">Sisihkan waktu untuk catatan kecilmu.</string>
+    <string name="reminder_profile_link">Atur pengingat mencatat</string>
+    <string name="reminder_profile_body">Pilih jam dan hari sesuai kebiasaanmu.</string>
+    <string name="reminder_enable">Aktifkan pengingat</string>
+    <string name="reminder_enable_body">Notifikasi singkat di perangkat ini.</string>
+    <string name="reminder_time">Waktu pengingat</string>
+    <string name="reminder_days">Hari pengingat</string>
+    <string name="reminder_monday">Sen</string>
+    <string name="reminder_tuesday">Sel</string>
+    <string name="reminder_wednesday">Rab</string>
+    <string name="reminder_thursday">Kam</string>
+    <string name="reminder_friday">Jum</string>
+    <string name="reminder_saturday">Sab</string>
+    <string name="reminder_sunday">Min</string>
+    <string name="reminder_choose_day">Pilih setidaknya satu hari.</string>
+    <string name="reminder_timing_note">Pengingat berjalan di perangkat ini dan dapat tiba sedikit setelah jam pilihan karena pengaturan baterai Android.</string>
+    <string name="reminder_save">Simpan pengingat</string>
+    <string name="reminder_saved">Pengingat tersimpan.</string>
+    <string name="reminder_permission_missing">Tersimpan, tetapi izin notifikasi belum aktif. Izinkan notifikasi AllergyTrack melalui pengaturan perangkat.</string>
+    <string name="reminder_channel">Pengingat diary</string>
+    <string name="reminder_notification_title">Waktunya mencatat</string>
+    <string name="reminder_notification_body">Luangkan sebentar untuk menulis di jurnalmu.</string>
+</resources>

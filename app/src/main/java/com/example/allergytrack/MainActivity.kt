@@ -36,6 +36,7 @@ import com.example.allergytrack.data.AllergyDatabase
 import com.example.allergytrack.data.AllergyRecordDao
 import com.example.allergytrack.auth.AuthUser
 import com.example.allergytrack.auth.FirebaseSession
+import com.example.allergytrack.reminder.ReminderScheduler
 import com.example.allergytrack.ui.AccountDataGate
 import com.example.allergytrack.sync.SyncedDiary
 import com.example.allergytrack.data.toRecord
@@ -48,6 +49,7 @@ import com.example.allergytrack.ui.screens.InsightsScreen
 import com.example.allergytrack.ui.screens.GuideScreen
 import com.example.allergytrack.ui.screens.RecordDetailScreen
 import com.example.allergytrack.ui.screens.AccountScreen
+import com.example.allergytrack.ui.screens.ReminderScreen
 import com.example.allergytrack.ui.theme.AllergyTrackTheme
 import kotlinx.coroutines.launch
 
@@ -72,12 +74,18 @@ class MainActivity : ComponentActivity() {
                         finish()
                     }
                 } else {
+                    LaunchedEffect(account.uid) { ReminderScheduler.activate(this@MainActivity, account.uid) }
                     var signingOut by remember { mutableStateOf(false) }
                     val scope = rememberCoroutineScope()
                     val signOut: () -> Unit = {
                         if (!signingOut) {
                             signingOut = true
-                            scope.launch { try { session.signOut() } finally { signingOut = false } }
+                            scope.launch {
+                                try {
+                                    ReminderScheduler.deactivate(this@MainActivity)
+                                    session.signOut()
+                                } finally { signingOut = false }
+                            }
                         }
                     }
                     AccountDataGate(account, signOut) { databaseName ->
@@ -97,6 +105,7 @@ private object Destinations {
     const val INSIGHTS = "insights"
     const val GUIDE = "guide"
     const val ACCOUNT = "account"
+    const val REMINDER = "reminder"
     const val RECORD_ID = "recordId"
     const val DETAIL = "detail/{$RECORD_ID}"
     const val EDIT = "edit/{$RECORD_ID}"
@@ -191,7 +200,11 @@ fun AllergyTrackApp(
                     onBack = { navController.popBackStack() },
                     onSignOut = { if (!isSaving && !isSigningOut) onSignOut() },
                     isSigningOut = isSigningOut || isSaving,
-                    syncStatus = syncStatus, onSync = onSync, isSyncing = isSyncing)
+                    syncStatus = syncStatus, onSync = onSync, isSyncing = isSyncing,
+                    onOpenReminder = { navController.navigate(Destinations.REMINDER) })
+            }
+            composable(Destinations.REMINDER) {
+                ReminderScreen(uid = user.uid, onBack = { navController.popBackStack() })
             }
             composable(Destinations.FORM) { DiaryFormScreen(
                 formState = diary.formState,

@@ -55,7 +55,8 @@ fun AccountScreen(
     isSigningOut: Boolean = false,
     syncStatus: String? = null,
     onSync: (() -> Unit)? = null,
-    isSyncing: Boolean = false
+    isSyncing: Boolean = false,
+    onOpenReminder: () -> Unit = {}
 ) {
     var confirmSignOut by rememberSaveable { mutableStateOf(false) }
     if (confirmSignOut) {
@@ -114,6 +115,17 @@ fun AccountScreen(
                         }
                         Text(stringResource(R.string.account_google_connected),
                             style = MaterialTheme.typography.labelLarge, color = AllergyColors.Primary)
+                    }
+                }
+                Spacer(Modifier.height(24.dp))
+                AllergyCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(stringResource(R.string.reminder_title), style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.reminder_profile_body), style = MaterialTheme.typography.bodyMedium,
+                            color = AllergyColors.Muted)
+                        OutlinedButton(onClick = onOpenReminder, enabled = !isSigningOut) {
+                            Text(stringResource(R.string.reminder_profile_link))
+                        }
                     }
                 }
                 Spacer(Modifier.height(24.dp))
