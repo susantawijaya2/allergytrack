@@ -36,3 +36,8 @@ Pengujian build dan uji pada perangkat dicatat terpisah. Kode ini adalah draf im
 - Menyimpan edit lokal yang belum tersinkron sebagai salinan konflik bila catatan asli sudah dihapus di cloud.
 - Menjaga tombstone pada catatan asli agar penghapusan tidak dibatalkan, dan mencegah salinan ganda saat retry.
 - Build APK dan 69 tes JVM lulus di komputer; alur dua HP tetap perlu diuji pada perangkat.
+
+## UAS - aturan backup Android (14 Desember 2026)
+
+- Menonaktifkan backup sistem dan mengecualikan data aplikasi dari cloud backup serta transfer perangkat Android.
+- Mendokumentasikan bahwa pemulihan antar-HP bergantung pada sinkronisasi Firestore; catatan offline yang belum terkirim tetap hanya ada di perangkat asal.

@@ -23,6 +23,8 @@ AllergyTrack adalah diary paparan makanan dan keluhan yang dapat dibawa saat ber
 
 Prototipe UTS memakai satu layar dan data sementara. UAS menambahkan navigasi beberapa layar, Room v2, operasi CRUD, pencarian, ringkasan, dan antrean sinkronisasi. Room menjadi sumber data layar. Setelah akun berhasil masuk, catatan dapat dibaca dan diubah tanpa internet; perubahan menunggu koneksi untuk dikirim. **Login Google pertama kali dan pemulihan catatan di HP lain memerlukan internet.**
 
+Backup data aplikasi oleh Android dinonaktifkan. Pemulihan catatan di HP lain bergantung pada catatan yang sudah berhasil tersinkron ke Firestore. Catatan offline yang belum terkirim tidak dapat dipulihkan jika perangkat asal hilang atau datanya terhapus.
+
 ## Model data
 
 `AllergyRecordEntity` menyimpan ID, tanggal paparan, jam makan, nama makanan, kategori dan jam keluhan, tindakan, serta catatan tambahan. Kolom `cloudId`, `mutationId`, `remoteRevision`, `dirty`, dan `deleted` mendukung sinkronisasi dan penghapusan aman. DAO menyediakan pembacaan daftar/ID, tambah, ubah, hapus, serta query antrean sinkronisasi. Database lokal dipisahkan berdasarkan UID Firebase; migrasi Room v1 ke v2 mempertahankan catatan lama.
@@ -48,6 +50,6 @@ Pengingat memerlukan izin notifikasi pada Android 13 ke atas. Waktu pengiriman d
 - [Presentasi UAS yang bisa diedit](docs/presentation/AllergyTrack_UAS_HT-08.pptx) (10 slide, dengan catatan pembicara).
 - [Kontribusi](CONTRIBUTIONS.md), [riwayat perubahan](CHANGELOG.md), dan [penggunaan AI](AI_USAGE.md).
 
-Verifikasi komputer terakhir: 69 unit test JVM lulus dan APK debug berhasil dibangun pada 14 Desember 2026. Delapan tes aturan Firestore emulator, kompilasi APK tes instrumentasi, dan lint 0 error merupakan hasil pemeriksaan 13 Desember 2026. **Tes instrumentasi, login Google, sinkronisasi antar-HP, pengingat nyata, dan minimal 15 skenario pada perangkat belum dijalankan.** Lima screenshot aplikasi dari perangkat masih harus diambil. Presentasi sudah tersedia sebagai bahan latihan, tetapi demo dan defense kedua anggota belum dilakukan. APK debug bernama sesuai ketentuan tersedia secara lokal di `deliverables/UAS_PemrogramanBergerak_HT-08_AllergyTrack.apk`; folder `deliverables` diabaikan Git, sehingga APK harus diunggah terpisah saat pengumpulan.
+Verifikasi komputer terakhir: 69 unit test JVM lulus, APK debug berhasil dibangun, dan lint 0 error pada 14 Desember 2026. Delapan tes aturan Firestore emulator dan kompilasi APK tes instrumentasi merupakan hasil pemeriksaan 13 Desember 2026. **Tes instrumentasi, login Google, sinkronisasi antar-HP, pengingat nyata, dan minimal 15 skenario pada perangkat belum dijalankan.** Lima screenshot aplikasi dari perangkat masih harus diambil. Presentasi sudah tersedia sebagai bahan latihan, tetapi demo dan defense kedua anggota belum dilakukan. APK debug bernama sesuai ketentuan tersedia secara lokal di `deliverables/UAS_PemrogramanBergerak_HT-08_AllergyTrack.apk`; folder `deliverables` diabaikan Git, sehingga APK harus diunggah terpisah saat pengumpulan.
 
 Gunakan hanya data simulasi. Kedua anggota perlu meninjau kode dan hasil AI serta mampu menjelaskan dan memodifikasinya saat defense.

@@ -23,6 +23,7 @@ Jalankan dari folder root `AllergyTrack`. Penerapan aturan produksi tidak dilaku
 - Room v2 menyimpan cloud ID, mutation ID, revision server, status antrean, dan tombstone. Migrasi v1 mempertahankan ID numerik serta tujuh field catatan yang sudah ada.
 - Antrean WorkManager memerlukan koneksi. Sinkronisasi dijadwalkan setelah perubahan lokal, saat aplikasi dibuka/kembali aktif, dan melalui **Profil → Sinkronkan sekarang**.
 - Catatan di HP lain dipulihkan saat masuk akun Google yang sama dan sinkronisasi berjalan. Perubahan di HP lain diambil pada sinkronisasi berikutnya; tidak ada listener cloud yang terus aktif sepanjang sesi.
+- Backup/transfer data aplikasi oleh sistem Android dinonaktifkan. Pemulihan antar-HP mengandalkan Firestore; perubahan offline yang belum terkirim hanya ada di perangkat asal.
 - Server menerima perubahan memakai transaksi revision dan mutation ID. Retry mutation yang sama tidak menggandakan penulisan. Acknowledgement lama tidak membersihkan edit lokal yang lebih baru.
 - Jika dua perangkat mengubah versi yang sama, perubahan lokal yang tertinggal disimpan sebagai catatan baru berlabel **(salinan konflik)**. Versi server tetap tersedia sebagai catatan asli.
 - Penghapusan menang atas edit lama dari perangkat lain. Jika edit lokal yang belum terkirim bertemu tombstone cloud, isinya disimpan sebagai catatan baru berlabel **(salinan konflik)**; catatan asli tetap terhapus. Tombstone mengosongkan isi makanan/keluhan/catatan tetapi mempertahankan identitas dan revision agar perangkat offline tidak menghidupkan data itu kembali.
