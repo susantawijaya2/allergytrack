@@ -17,3 +17,5 @@
 local.properties
 /deliverables/
 /app/google-services.json
+/.presentation-build/
+node_modules/

@@ -26,7 +26,7 @@ APK debug terbaru disalin ke `deliverables/UAS_PemrogramanBergerak_HT-08_Allergy
 1. Jalankan minimal 15 skenario di [test case UAS](uas-test-cases.md) pada perangkat dan isi hasil aktual dengan tanggal serta bukti.
 2. Uji login Google, pemulihan sesi saat offline, CRUD setelah aplikasi dibuka ulang, sinkronisasi dua HP, dan pengingat/notifikasi nyata.
 3. Ambil minimal lima screenshot **aplikasi yang berjalan**, bukan gambar Figma.
-4. Siapkan berkas presentasi dan latihan defense untuk kedua anggota.
+4. [Berkas presentasi 10 slide](presentation/AllergyTrack_UAS_HT-08.pptx) telah disiapkan pada 14 Desember 2026. Kedua anggota masih perlu meninjau isi, berlatih demo dan defense, lalu memperbarui slide bila hasil uji perangkat berubah.
 5. Lengkapi kontribusi Git asli masing-masing anggota. Saat audit awal, ada 17 commit UAS, seluruhnya memakai konfigurasi penulis `susantawijaya`; persyaratan 20 commit UAS dan delapan per anggota belum terpenuhi.
 6. Periksa aturan Firestore yang benar-benar terpasang di produksi. Tes emulator tidak membuktikannya.
 

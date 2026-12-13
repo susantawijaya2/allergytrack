@@ -25,3 +25,8 @@ Pengujian build dan uji pada perangkat dicatat terpisah. Kode ini adalah draf im
 
 - Memperbarui README, rancangan, skenario tes, catatan kontribusi, dan status verifikasi sesuai implementasi.
 - Menyiapkan APK debug dengan nama pengumpulan yang diminta panduan.
+
+## UAS - bahan presentasi (14 Desember 2026)
+
+- Menyiapkan PowerPoint 10 slide yang dapat diedit dengan catatan pembicara, alur demo, arsitektur, dan batas hasil verifikasi.
+- Memisahkan fakta hasil tes komputer dari skenario yang masih perlu diuji pada HP.
