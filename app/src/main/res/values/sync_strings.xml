@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_title">Penyimpanan &amp; sinkronisasi</string>
+    <string name="sync_now">Sinkronkan sekarang</string>
+    <string name="sync_running">Menyinkronkan catatan akunmu…</string>
+    <plurals name="sync_waiting">
+        <item quantity="other">Menunggu koneksi atau jadwal sinkronisasi. %1$d perubahan masih tersimpan di perangkat.</item>
+    </plurals>
+    <plurals name="sync_pending">
+        <item quantity="other">%1$d perubahan tersimpan di perangkat dan menunggu sinkronisasi.</item>
+    </plurals>
+    <string name="sync_done">Tersinkron terakhir %1$s. Catatan tetap bisa dibuka dan dicatat saat offline.</string>
+    <string name="sync_initial">Catatan tersimpan di perangkat. Sinkronisasi pertama akan mengambil catatan akunmu dari cloud.</string>
+    <string name="sync_setup_error">Sinkronisasi belum bisa mengakses cloud. Periksa pengaturan Firestore dan aturan akses proyek. Catatan lokal tetap tersimpan.</string>
+    <string name="sync_auth_error">Sesi cloud perlu diperbarui. Keluar lalu masuk kembali dengan akun yang sama; catatan lokal tetap tersimpan.</string>
+    <string name="sync_data_error">Sebagian data cloud belum dapat dibaca. Catatan lokal tetap tersimpan; periksa format data sebelum mencoba lagi.</string>
+    <plurals name="sync_conflict_copies">
+        <item quantity="other">%1$d salinan konflik dibuat agar perubahanmu tetap tersimpan. Periksa catatan berlabel “salinan konflik” di jurnal.</item>
+    </plurals>
+</resources>

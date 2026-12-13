@@ -125,6 +125,25 @@ class DiaryViewModelTest {
         assertEquals("Roti", vm.formState.namaMakanan)
     }
 
+    @Test fun editRetainsItsOriginalMutationAndReportsConflictCopyAsSaved() = runTest {
+        var syncCalls = 0
+        val vm = DiaryViewModel(dao) { syncCalls++ }
+        val opened = AllergyRecord(73, "09 Des 2026", "08:00", "Roti", "Kulit", "08:30", mutationId = "opened-mutation")
+        vm.beginEdit(opened)
+        vm.updateForm(vm.formState.copy(namaMakanan = "Draf belum selesai"))
+        vm.beginEdit(opened.copy(namaMakanan = "Versi cloud", mutationId = "new-mutation"))
+        vm.saveEdit()
+        runCurrent()
+        assertEquals("opened-mutation", dao.expectedMutationId)
+        assertEquals("Draf belum selesai", dao.updated?.namaMakanan)
+        dao.updateReply.complete(2)
+        runCurrent()
+        assertEquals(SaveResult.EDIT_COPIED, vm.saveResult)
+        assertEquals(1, syncCalls)
+        assertNull(vm.editingId)
+        assertEquals(AllergyFormState(), vm.formState)
+    }
+
     @Test fun editDatabaseFailureKeepsDraftForRetry() = runTest {
         val vm = model()
         vm.beginEdit(AllergyRecord(73, "09 Des 2026", "08:00", "Roti", "Kulit", "08:30"))
@@ -190,13 +209,23 @@ class DiaryViewModelTest {
         val reply = CompletableDeferred<Long>()
         var updateCalls = 0
         var updated: AllergyRecordEntity? = null
+        var expectedMutationId: String? = null
         val updateReply = CompletableDeferred<Int>()
         var deleteCalls = 0
         var deletedId: Long? = null
         val deleteReply = CompletableDeferred<Int>()
         override fun observeAll() = flowOf(emptyList<AllergyRecordEntity>())
+        override suspend fun pending() = emptyList<AllergyRecordEntity>()
+        override fun observePendingCount() = flowOf(0)
+        override suspend fun findById(id: Long): AllergyRecordEntity? = error("Unused by this ViewModel fake")
+        override suspend fun findByCloudId(cloudId: String): AllergyRecordEntity? = error("Unused by this ViewModel fake")
+        override suspend fun writeEntity(record: AllergyRecordEntity): Int = error("Unused by this ViewModel fake")
         override suspend fun insert(record: AllergyRecordEntity): Long { calls++; return reply.await() }
         override suspend fun update(record: AllergyRecordEntity): Int { updateCalls++; updated = record; return updateReply.await() }
+        override suspend fun updateFromDraft(record: AllergyRecordEntity, expectedMutationId: String): Int {
+            this.expectedMutationId = expectedMutationId
+            return update(record)
+        }
         override suspend fun deleteById(id: Long): Int { deleteCalls++; deletedId = id; return deleteReply.await() }
     }
 }

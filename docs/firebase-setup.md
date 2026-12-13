@@ -2,6 +2,8 @@
 
 Login memakai Firebase Authentication + Credential Manager. Sinkronisasi Cloud Firestore dikerjakan pada tahap 8; catatan tahap 7 tetap lokal dan dipisahkan berdasarkan Firebase UID.
 
+Kode tahap 8 kini tersedia dengan antrean offline Room dan pemulihan Firestore. Pengaktifan database/rules dan panduan verifikasi ada di [firestore-sync.md](firestore-sync.md). Catatan hasil tahap 7 di bawah dipertahankan sebagai riwayat verifikasi.
+
 ## Pengaturan console
 
 1. Buka [Firebase Console](https://console.firebase.google.com/), buat proyek **AllergyTrack HT08**. Google Analytics tidak diperlukan untuk login.

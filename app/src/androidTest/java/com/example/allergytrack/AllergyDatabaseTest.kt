@@ -24,18 +24,20 @@ class AllergyDatabaseTest {
 
     @Before fun openDatabase() { database = open() }
     @After fun closeDatabase() { database.close(); context.deleteDatabase(name) }
-    private fun open() = Room.databaseBuilder(context, AllergyDatabase::class.java, name).build()
+    private fun open() = Room.databaseBuilder(context, AllergyDatabase::class.java, name)
+        .addMigrations(AllergyDatabase.MIGRATION_1_2).build()
     private fun record() = AllergyRecordEntity(
         tanggalPaparan = "09 Des 2026", jamMakan = "08:00", namaMakanan = "Roti telur",
         kategoriKeluhan = "Kulit", jamKeluhan = "08:30", tindakan = "Istirahat", catatanTambahan = "Simulasi"
     )
 
     @Test fun recordsSurviveClosingAndReopeningTheDatabaseFile() = runBlocking {
-        val id = database.allergyRecordDao().insert(record())
+        val input = record()
+        val id = database.allergyRecordDao().insert(input)
         database.close()
         database = open()
         val stored = database.allergyRecordDao().observeAll().first().single()
-        assertEquals(record().copy(id = id), stored)
+        assertEquals(input.copy(id = id), stored)
     }
 
     @Test fun generatedIdsAndObservedRowsReflectEachSuccessfulInsert() = runBlocking {
@@ -65,6 +67,10 @@ class AllergyDatabaseTest {
         val stored = database.allergyRecordDao().observeAll().first().single()
         assertEquals(7L, stored.id)
         assertEquals("Draf lama", stored.catatanTambahan)
+        assertTrue(stored.cloudId.isNotBlank())
+        assertTrue(stored.mutationId.isNotBlank())
+        assertTrue(stored.dirty)
+        assertFalse(stored.deleted)
     }
 
     @Test fun updateAndDeleteKeepTheSameIdAndReportMissingRows() = runBlocking {
@@ -76,6 +82,10 @@ class AllergyDatabaseTest {
         assertEquals(0, dao.update(record().copy(id = id + 999)))
         assertEquals(1, dao.deleteById(id))
         assertTrue(dao.observeAll().first().isEmpty())
+        val deleted = dao.pending().single()
+        assertTrue(deleted.deleted)
+        assertEquals("", deleted.namaMakanan)
+        assertEquals("", deleted.catatanTambahan)
         assertEquals(0, dao.deleteById(id))
     }
 }

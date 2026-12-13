@@ -8,7 +8,8 @@ data class AllergyRecord(
     val kategoriKeluhan: String,
     val jamKeluhan: String,
     val tindakan: String = "",
-    val catatanTambahan: String = ""
+    val catatanTambahan: String = "",
+    val mutationId: String? = null
 )
 
 fun AllergyRecord.toFormState(): AllergyFormState {

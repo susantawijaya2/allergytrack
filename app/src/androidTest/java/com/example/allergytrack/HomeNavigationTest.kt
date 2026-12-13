@@ -26,6 +26,11 @@ class HomeNavigationTest {
     @Before fun openDiary() {
         val dao = object : AllergyRecordDao {
             override fun observeAll() = flowOf(emptyList<AllergyRecordEntity>())
+            override suspend fun pending() = emptyList<AllergyRecordEntity>()
+            override fun observePendingCount() = flowOf(0)
+            override suspend fun findById(id: Long): AllergyRecordEntity? = error("Unused by navigation fake")
+            override suspend fun findByCloudId(cloudId: String): AllergyRecordEntity? = error("Unused by navigation fake")
+            override suspend fun writeEntity(record: AllergyRecordEntity): Int = error("Unused by navigation fake")
             override suspend fun insert(record: AllergyRecordEntity) = 1L
             override suspend fun update(record: AllergyRecordEntity) = 1
             override suspend fun deleteById(id: Long) = 1

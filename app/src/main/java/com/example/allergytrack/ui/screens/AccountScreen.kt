@@ -52,7 +52,10 @@ fun AccountScreen(
     onBack: () -> Unit,
     onSignOut: () -> Unit,
     modifier: Modifier = Modifier,
-    isSigningOut: Boolean = false
+    isSigningOut: Boolean = false,
+    syncStatus: String? = null,
+    onSync: (() -> Unit)? = null,
+    isSyncing: Boolean = false
 ) {
     var confirmSignOut by rememberSaveable { mutableStateOf(false) }
     if (confirmSignOut) {
@@ -116,9 +119,14 @@ fun AccountScreen(
                 Spacer(Modifier.height(24.dp))
                 AllergyCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(stringResource(R.string.account_local_title), style = MaterialTheme.typography.titleMedium)
-                        Text(stringResource(R.string.account_local_description),
+                        Text(stringResource(if (onSync != null) R.string.sync_title else R.string.account_local_title), style = MaterialTheme.typography.titleMedium)
+                        Text(syncStatus ?: stringResource(R.string.account_local_description),
                             style = MaterialTheme.typography.bodyMedium, color = AllergyColors.Muted)
+                        if (onSync != null) {
+                            OutlinedButton(onClick = onSync, enabled = !isSigningOut && !isSyncing) {
+                                Text(stringResource(R.string.sync_now))
+                            }
+                        }
                     }
                 }
                 Spacer(Modifier.height(32.dp))

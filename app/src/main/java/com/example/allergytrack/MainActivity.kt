@@ -37,6 +37,7 @@ import com.example.allergytrack.data.AllergyRecordDao
 import com.example.allergytrack.auth.AuthUser
 import com.example.allergytrack.auth.FirebaseSession
 import com.example.allergytrack.ui.AccountDataGate
+import com.example.allergytrack.sync.SyncedDiary
 import com.example.allergytrack.data.toRecord
 import com.example.allergytrack.ui.DiaryViewModel
 import com.example.allergytrack.ui.SaveResult
@@ -79,7 +80,7 @@ class MainActivity : ComponentActivity() {
                     }
                     AccountDataGate(account, signOut) { databaseName ->
                         val dao = remember(databaseName) { AllergyDatabase.getInstance(this@MainActivity, databaseName).allergyRecordDao() }
-                        AllergyTrackApp(dao, account, signOut, isSigningOut = signingOut)
+                        SyncedDiary(dao, account, signOut, signingOut)
                     }
                 }
             }
@@ -105,11 +106,16 @@ fun AllergyTrackApp(
     user: AuthUser,
     onSignOut: () -> Unit,
     modifier: Modifier = Modifier,
-    isSigningOut: Boolean = false
+    isSigningOut: Boolean = false,
+    onLocalCommit: () -> Unit = {},
+    onSync: (() -> Unit)? = null,
+    syncStatus: String? = null,
+    isSyncing: Boolean = false
 ) {
     val savedMessage = stringResource(R.string.home_saved)
     val saveFailedMessage = stringResource(R.string.home_save_failed)
     val updatedMessage = stringResource(R.string.detail_updated)
+    val editCopiedMessage = stringResource(R.string.detail_edit_copied)
     val deletedMessage = stringResource(R.string.detail_deleted)
     val updateFailedMessage = stringResource(R.string.detail_update_failed)
     val deleteFailedMessage = stringResource(R.string.detail_delete_failed)
@@ -117,7 +123,7 @@ fun AllergyTrackApp(
     val recordsFlow = remember(dao) { dao.observeAll() }
     val entities by recordsFlow.collectAsState(initial = null)
     val allergyRecords = remember(entities) { entities?.map { it.toRecord() } ?: emptyList() }
-    val diary: DiaryViewModel = viewModel(key = "diary-${user.uid}") { DiaryViewModel(dao) }
+    val diary: DiaryViewModel = viewModel(key = "diary-${user.uid}") { DiaryViewModel(dao, onLocalCommit) }
     val isSaving = diary.isSaving
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -132,7 +138,7 @@ fun AllergyTrackApp(
                 popUpTo(Destinations.HOME) { inclusive = false }
                 launchSingleTop = true
             }
-            SaveResult.UPDATED, SaveResult.DELETED -> navController.popBackStack()
+            SaveResult.UPDATED, SaveResult.EDIT_COPIED, SaveResult.DELETED -> navController.popBackStack()
             else -> Unit
         }
         diary.consumeSaveResult()
@@ -140,6 +146,7 @@ fun AllergyTrackApp(
             val message = when (result) {
                 SaveResult.SAVED -> savedMessage
                 SaveResult.UPDATED -> updatedMessage
+                SaveResult.EDIT_COPIED -> editCopiedMessage
                 SaveResult.DELETED -> deletedMessage
                 SaveResult.FAILED -> saveFailedMessage
                 SaveResult.UPDATE_FAILED -> updateFailedMessage
@@ -177,7 +184,8 @@ fun AllergyTrackApp(
                 AccountScreen(user.displayName, user.email,
                     onBack = { navController.popBackStack() },
                     onSignOut = { if (!isSaving && !isSigningOut) onSignOut() },
-                    isSigningOut = isSigningOut || isSaving)
+                    isSigningOut = isSigningOut || isSaving,
+                    syncStatus = syncStatus, onSync = onSync, isSyncing = isSyncing)
             }
             composable(Destinations.FORM) { DiaryFormScreen(
                 formState = diary.formState,

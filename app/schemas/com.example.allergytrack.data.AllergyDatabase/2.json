@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "7c33c2fce8893afe1ba7047a69d28153",
+    "entities": [
+      {
+        "tableName": "allergy_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `tanggalPaparan` TEXT NOT NULL, `jamMakan` TEXT NOT NULL, `namaMakanan` TEXT NOT NULL, `kategoriKeluhan` TEXT NOT NULL, `jamKeluhan` TEXT NOT NULL, `tindakan` TEXT NOT NULL, `catatanTambahan` TEXT NOT NULL, `cloudId` TEXT NOT NULL DEFAULT '', `mutationId` TEXT NOT NULL DEFAULT '', `remoteRevision` INTEGER NOT NULL DEFAULT 0, `dirty` INTEGER NOT NULL DEFAULT 1, `deleted` INTEGER NOT NULL DEFAULT 0)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tanggalPaparan",
+            "columnName": "tanggalPaparan",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jamMakan",
+            "columnName": "jamMakan",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "namaMakanan",
+            "columnName": "namaMakanan",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kategoriKeluhan",
+            "columnName": "kategoriKeluhan",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jamKeluhan",
+            "columnName": "jamKeluhan",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tindakan",
+            "columnName": "tindakan",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "catatanTambahan",
+            "columnName": "catatanTambahan",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cloudId",
+            "columnName": "cloudId",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "mutationId",
+            "columnName": "mutationId",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "remoteRevision",
+            "columnName": "remoteRevision",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "dirty",
+            "columnName": "dirty",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "1"
+          },
+          {
+            "fieldPath": "deleted",
+            "columnName": "deleted",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_allergy_records_cloudId",
+            "unique": true,
+            "columnNames": [
+              "cloudId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_allergy_records_cloudId` ON `${TABLE_NAME}` (`cloudId`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '7c33c2fce8893afe1ba7047a69d28153')"
+    ]
+  }
+}

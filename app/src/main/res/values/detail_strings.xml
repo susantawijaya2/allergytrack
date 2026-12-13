@@ -21,6 +21,7 @@
     <string name="detail_delete_cancel">Batal</string>
     <string name="detail_deleted">Catatan berhasil dihapus</string>
     <string name="detail_updated">Perubahan berhasil disimpan</string>
+    <string name="detail_edit_copied">Catatan telah berubah di perangkat lain. Isianmu disimpan sebagai “salinan konflik” di jurnal.</string>
     <string name="detail_update_failed">Perubahan belum tersimpan. Isian tetap tersedia; silakan coba lagi.</string>
     <string name="detail_delete_failed">Catatan belum terhapus. Silakan coba lagi.</string>
     <string name="detail_record_missing">Catatan tidak ditemukan. Muat ulang jurnal untuk memilih catatan lain.</string>

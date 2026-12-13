@@ -26,6 +26,7 @@ class AllergyPersistenceMappingTest {
         assertEquals("08:30", record.jamKeluhan)
         assertEquals("Istirahat", record.tindakan)
         assertEquals("Catatan pertama\nCatatan kedua", record.catatanTambahan)
+        assertEquals(entity.mutationId, record.mutationId)
     }
 
     @Test fun changingCategoryDoesNotSaveTheHiddenOtherComplaint() {
@@ -39,6 +40,7 @@ class AllergyPersistenceMappingTest {
         assertEquals("Lainnya", form.kategoriKeluhan)
         assertEquals("Pusing", form.keluhanLainnya)
         assertEquals("Mi udang", form.namaMakanan)
-        assertEquals(original, form.toEntity().copy(id = original.id).toRecord())
+        val saved = form.toEntity().copy(id = original.id).toRecord()
+        assertEquals(original, saved.copy(mutationId = original.mutationId))
     }
 }

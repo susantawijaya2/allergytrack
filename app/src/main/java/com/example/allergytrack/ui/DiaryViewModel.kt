@@ -14,9 +14,9 @@ import com.example.allergytrack.util.AllergyValidator
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-enum class SaveResult { SAVED, UPDATED, DELETED, FAILED, UPDATE_FAILED, DELETE_FAILED, NOT_FOUND }
+enum class SaveResult { SAVED, UPDATED, EDIT_COPIED, DELETED, FAILED, UPDATE_FAILED, DELETE_FAILED, NOT_FOUND }
 
-class DiaryViewModel(private val dao: AllergyRecordDao) : ViewModel() {
+class DiaryViewModel(private val dao: AllergyRecordDao, private val onLocalCommit: () -> Unit = {}) : ViewModel() {
     var formState by mutableStateOf(AllergyFormState())
         private set
     var isSaving by mutableStateOf(false)
@@ -25,6 +25,7 @@ class DiaryViewModel(private val dao: AllergyRecordDao) : ViewModel() {
         private set
     var editingId by mutableStateOf<Long?>(null)
         private set
+    private var editingMutationId: String? = null
 
     fun updateForm(state: AllergyFormState) { if (!isSaving) formState = state }
     fun resetForm() { if (!isSaving) formState = AllergyFormState() }
@@ -34,6 +35,7 @@ class DiaryViewModel(private val dao: AllergyRecordDao) : ViewModel() {
         if (isSaving) return
         if (editingId != null) {
             editingId = null
+            editingMutationId = null
             formState = AllergyFormState()
         }
     }
@@ -41,12 +43,14 @@ class DiaryViewModel(private val dao: AllergyRecordDao) : ViewModel() {
     fun beginEdit(record: AllergyRecord) {
         if (isSaving || editingId == record.id) return
         editingId = record.id
+        editingMutationId = record.mutationId
         formState = record.toFormState()
     }
 
     fun cancelEdit() {
         if (isSaving) return
         editingId = null
+        editingMutationId = null
         formState = AllergyFormState()
     }
 
@@ -60,6 +64,7 @@ class DiaryViewModel(private val dao: AllergyRecordDao) : ViewModel() {
         viewModelScope.launch {
             try {
                 dao.insert(validated.toEntity())
+                runCatching(onLocalCommit)
                 formState = AllergyFormState()
                 saveResult = SaveResult.SAVED
             } catch (cancelled: CancellationException) {
@@ -74,6 +79,7 @@ class DiaryViewModel(private val dao: AllergyRecordDao) : ViewModel() {
 
     fun saveEdit() {
         val id = editingId ?: return
+        val expectedMutationId = editingMutationId
         if (isSaving) return
         val (validated, valid) = AllergyValidator.validate(formState)
         formState = validated
@@ -82,11 +88,14 @@ class DiaryViewModel(private val dao: AllergyRecordDao) : ViewModel() {
         saveResult = null
         viewModelScope.launch {
             try {
-                val affected = dao.update(validated.toEntity().copy(id = id))
-                if (affected == 1) {
+                val draft = validated.toEntity().copy(id = id)
+                val affected = if (expectedMutationId != null) dao.updateFromDraft(draft, expectedMutationId) else dao.update(draft)
+                if (affected == 1 || affected == 2) {
+                    runCatching(onLocalCommit)
                     editingId = null
+                    editingMutationId = null
                     formState = AllergyFormState()
-                    saveResult = SaveResult.UPDATED
+                    saveResult = if (affected == 2) SaveResult.EDIT_COPIED else SaveResult.UPDATED
                 } else {
                     saveResult = SaveResult.NOT_FOUND
                 }
@@ -108,8 +117,10 @@ class DiaryViewModel(private val dao: AllergyRecordDao) : ViewModel() {
             try {
                 val affected = dao.deleteById(id)
                 if (affected == 1) {
+                    runCatching(onLocalCommit)
                     if (editingId == id) {
                         editingId = null
+                        editingMutationId = null
                         formState = AllergyFormState()
                     }
                     saveResult = SaveResult.DELETED

@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validId(value) {
+      return value is string
+        && value.matches('^([a-f0-9]{32}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$');
+    }
+
+    function validRecord(data, cloudId) {
+      return validId(cloudId)
+        && data.keys().hasAll(['tanggalPaparan', 'jamMakan', 'namaMakanan',
+          'kategoriKeluhan', 'jamKeluhan', 'tindakan', 'catatanTambahan',
+          'mutationId', 'remoteRevision', 'deleted', 'updatedAt'])
+        && data.keys().hasOnly(['tanggalPaparan', 'jamMakan', 'namaMakanan',
+          'kategoriKeluhan', 'jamKeluhan', 'tindakan', 'catatanTambahan',
+          'mutationId', 'remoteRevision', 'deleted', 'updatedAt'])
+        && data.tanggalPaparan is string && data.jamMakan is string
+        && data.namaMakanan is string && data.kategoriKeluhan is string
+        && data.jamKeluhan is string && data.tindakan is string
+        && data.catatanTambahan is string
+        && validId(data.mutationId)
+        && data.remoteRevision is int && data.remoteRevision > 0
+        && data.deleted is bool
+        && data.updatedAt is timestamp && data.updatedAt == request.time
+        && (!data.deleted || (data.tanggalPaparan == '' && data.jamMakan == ''
+          && data.namaMakanan == '' && data.kategoriKeluhan == ''
+          && data.jamKeluhan == '' && data.tindakan == ''
+          && data.catatanTambahan == ''));
+    }
+
+    match /users/{uid}/records/{cloudId} {
+      allow read: if owns(uid);
+      allow create: if owns(uid) && validRecord(request.resource.data, cloudId)
+        && request.resource.data.remoteRevision == 1;
+      allow update: if owns(uid) && !resource.data.deleted
+        && validRecord(request.resource.data, cloudId)
+        && request.resource.data.remoteRevision == resource.data.remoteRevision + 1;
+      // A permanent tombstone prevents an old offline device from recreating the record.
+      allow delete: if false;
+    }
+  }
+}
