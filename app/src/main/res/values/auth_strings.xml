@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_sign_in_failed">Belum berhasil masuk. Periksa koneksi internet lalu coba lagi.</string>
+    <string name="auth_no_google_account">Akun Google belum tersedia. Tambahkan akun Google di pengaturan perangkat lalu coba lagi.</string>
+    <string name="auth_opening_notes">Membuka catatan akunmu…</string>
+    <string name="auth_local_data_failed">Catatan belum dapat dibuka. Coba lagi; catatanmu tetap tersimpan.</string>
+    <string name="auth_retry">Coba lagi</string>
+    <string name="auth_legacy_title">Ada catatan di perangkat ini</string>
+    <string name="auth_legacy_body">Hubungkan catatan lama ke %1$s? Catatan ini hanya dapat dihubungkan ke satu akun. Jika memilih mulai kosong, catatan lama tetap disimpan terpisah di perangkat.</string>
+    <string name="auth_legacy_use">Hubungkan catatan lama</string>
+    <string name="auth_legacy_empty">Mulai dengan catatan kosong</string>
+    <string name="auth_login_header">Cerita kecilmu,</string>
+    <string name="auth_login_subtitle">tersimpan dalam satu diary.</string>
+    <string name="auth_login_title">Lanjutkan\nceritamu.</string>
+    <string name="auth_login_description">Masuk dengan Google untuk melanjutkan diary. Catatanmu tetap tersedia offline setelah kamu masuk.</string>
+    <string name="auth_google_sign_in">Lanjut dengan Google</string>
+    <string name="auth_connecting">Menghubungkan…</string>
+    <string name="auth_setup_pending">Login Google sedang disiapkan. Kamu dapat masuk setelah pengaturan akun selesai.</string>
+    <string name="auth_login_footer">Pilih akun Google milikmu untuk melanjutkan.</string>
+    <string name="account_title">Profilmu</string>
+    <string name="account_subtitle">Ruang kecil untuk akun pribadimu.</string>
+    <string name="account_name_fallback">Pengguna AllergyTrack</string>
+    <string name="account_email_unavailable">Alamat email tidak tersedia</string>
+    <string name="account_google_connected">Terhubung dengan Google</string>
+    <string name="account_local_title">Catatan di perangkatmu</string>
+    <string name="account_local_description">Catatan tersimpan di perangkat ini. Sinkronisasi antarperangkat belum aktif.</string>
+    <string name="account_sign_out">Keluar dari akun</string>
+    <string name="account_signing_out">Sedang keluar…</string>
+    <string name="account_sign_out_title">Keluar dari akun ini?</string>
+    <string name="account_sign_out_body">Catatan di perangkat tetap tersimpan pada akun ini. Masuk kembali dengan akun yang sama untuk membukanya.</string>
+    <string name="account_sign_out_confirm">Keluar</string>
+    <string name="account_sign_out_cancel">Batal</string>
+</resources>

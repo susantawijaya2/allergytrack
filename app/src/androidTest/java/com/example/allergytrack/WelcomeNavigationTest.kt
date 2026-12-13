@@ -18,17 +18,17 @@ class WelcomeNavigationTest {
     val compose = createAndroidComposeRule<WelcomeActivity>()
 
     @Test
-    fun startOpensMainActivityAndRemovesWelcomeFromBackStack() {
+    fun startOpensLoginActivityAndRemovesWelcomeFromBackStack() {
         val welcome = compose.activity
         val instrumentation = InstrumentationRegistry.getInstrumentation()
-        val monitor = instrumentation.addMonitor(MainActivity::class.java.name, null, false)
+        val monitor = instrumentation.addMonitor(LoginActivity::class.java.name, null, false)
         try {
             compose.onNodeWithText(welcome.getString(R.string.welcome_start))
                 .performScrollTo()
                 .performClick()
             val destination = instrumentation.waitForMonitorWithTimeout(monitor, 5_000)
             try {
-                assertNotNull("Tombol harus membuka MainActivity", destination)
+                assertNotNull("Tombol harus membuka LoginActivity", destination)
                 instrumentation.waitForIdleSync()
                 assertTrue("Back tidak boleh membuka welcome lagi", welcome.isFinishing || welcome.isDestroyed)
             } finally {

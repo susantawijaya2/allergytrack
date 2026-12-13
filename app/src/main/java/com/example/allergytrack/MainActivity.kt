@@ -2,6 +2,7 @@ package com.example.allergytrack
 
 import android.graphics.Color as AndroidColor
 import android.os.Bundle
+import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
@@ -19,8 +20,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -31,6 +33,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.allergytrack.data.AllergyDatabase
+import com.example.allergytrack.data.AllergyRecordDao
+import com.example.allergytrack.auth.AuthUser
+import com.example.allergytrack.auth.FirebaseSession
+import com.example.allergytrack.ui.AccountDataGate
 import com.example.allergytrack.data.toRecord
 import com.example.allergytrack.ui.DiaryViewModel
 import com.example.allergytrack.ui.SaveResult
@@ -38,6 +44,7 @@ import com.example.allergytrack.ui.screens.DiaryFormScreen
 import com.example.allergytrack.ui.screens.HomeScreen
 import com.example.allergytrack.ui.screens.JournalScreen
 import com.example.allergytrack.ui.screens.RecordDetailScreen
+import com.example.allergytrack.ui.screens.AccountScreen
 import com.example.allergytrack.ui.theme.AllergyTrackTheme
 import kotlinx.coroutines.launch
 
@@ -48,7 +55,35 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
         )
-        setContent { AllergyTrackTheme { AllergyTrackApp() } }
+        val session = FirebaseSession.getInstance(this)
+        val expectedUid = session.user.value?.uid
+        setContent {
+            AllergyTrackTheme {
+                val user by session.user.collectAsState()
+                val account = user
+                if (account == null || account.uid != expectedUid) {
+                    LaunchedEffect(account?.uid) {
+                        startActivity(Intent(this@MainActivity, LoginActivity::class.java).addFlags(
+                            Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        ))
+                        finish()
+                    }
+                } else {
+                    var signingOut by remember { mutableStateOf(false) }
+                    val scope = rememberCoroutineScope()
+                    val signOut: () -> Unit = {
+                        if (!signingOut) {
+                            signingOut = true
+                            scope.launch { try { session.signOut() } finally { signingOut = false } }
+                        }
+                    }
+                    AccountDataGate(account, signOut) { databaseName ->
+                        val dao = remember(databaseName) { AllergyDatabase.getInstance(this@MainActivity, databaseName).allergyRecordDao() }
+                        AllergyTrackApp(dao, account, signOut, isSigningOut = signingOut)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -56,6 +91,7 @@ private object Destinations {
     const val HOME = "home"
     const val FORM = "form"
     const val JOURNAL = "journal"
+    const val ACCOUNT = "account"
     const val RECORD_ID = "recordId"
     const val DETAIL = "detail/{$RECORD_ID}"
     const val EDIT = "edit/{$RECORD_ID}"
@@ -64,7 +100,13 @@ private object Destinations {
 }
 
 @Composable
-fun AllergyTrackApp(modifier: Modifier = Modifier) {
+fun AllergyTrackApp(
+    dao: AllergyRecordDao,
+    user: AuthUser,
+    onSignOut: () -> Unit,
+    modifier: Modifier = Modifier,
+    isSigningOut: Boolean = false
+) {
     val savedMessage = stringResource(R.string.home_saved)
     val saveFailedMessage = stringResource(R.string.home_save_failed)
     val updatedMessage = stringResource(R.string.detail_updated)
@@ -72,12 +114,10 @@ fun AllergyTrackApp(modifier: Modifier = Modifier) {
     val updateFailedMessage = stringResource(R.string.detail_update_failed)
     val deleteFailedMessage = stringResource(R.string.detail_delete_failed)
     val missingMessage = stringResource(R.string.detail_record_missing)
-    val context = LocalContext.current
-    val dao = remember(context) { AllergyDatabase.getInstance(context).allergyRecordDao() }
     val recordsFlow = remember(dao) { dao.observeAll() }
     val entities by recordsFlow.collectAsState(initial = null)
     val allergyRecords = remember(entities) { entities?.map { it.toRecord() } ?: emptyList() }
-    val diary: DiaryViewModel = viewModel { DiaryViewModel(dao) }
+    val diary: DiaryViewModel = viewModel(key = "diary-${user.uid}") { DiaryViewModel(dao) }
     val isSaving = diary.isSaving
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -115,6 +155,7 @@ fun AllergyTrackApp(modifier: Modifier = Modifier) {
         diary.cancelEdit()
         navController.popBackStack()
     }
+    BackHandler(enabled = isSigningOut) { }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -129,8 +170,15 @@ fun AllergyTrackApp(modifier: Modifier = Modifier) {
                 isLoading = entities == null,
                 onAdd = { diary.beginCreate(); navController.navigate(Destinations.FORM) },
                 onOpenJournal = { navController.navigate(Destinations.JOURNAL) },
-                onOpenDetail = { navController.navigate(Destinations.detail(it)) }
+                onOpenDetail = { navController.navigate(Destinations.detail(it)) },
+                onOpenAccount = { navController.navigate(Destinations.ACCOUNT) }
             ) }
+            composable(Destinations.ACCOUNT) {
+                AccountScreen(user.displayName, user.email,
+                    onBack = { navController.popBackStack() },
+                    onSignOut = { if (!isSaving && !isSigningOut) onSignOut() },
+                    isSigningOut = isSigningOut || isSaving)
+            }
             composable(Destinations.FORM) { DiaryFormScreen(
                 formState = diary.formState,
                 onFormStateChange = diary::updateForm,

@@ -4,6 +4,9 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+val hasFirebaseConfig = file("google-services.json").isFile
+if (hasFirebaseConfig) apply(plugin = "com.google.gms.google-services")
+
 android {
     namespace = "com.example.allergytrack"
     compileSdk {
@@ -34,6 +37,7 @@ android {
     buildFeatures {
         compose = true
     }
+    if (!hasFirebaseConfig) sourceSets["main"].res.srcDir("src/unconfigured/res")
 }
 
 ksp {
@@ -41,6 +45,12 @@ ksp {
 }
 
 dependencies {
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services)
+    implementation(libs.googleid)
+    implementation(libs.kotlinx.coroutines.play.services)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

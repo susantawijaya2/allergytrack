@@ -10,12 +10,12 @@ abstract class AllergyDatabase : RoomDatabase() {
     abstract fun allergyRecordDao(): AllergyRecordDao
 
     companion object {
-        @Volatile private var instance: AllergyDatabase? = null
+        private val instances = mutableMapOf<String, AllergyDatabase>()
 
-        fun getInstance(context: Context): AllergyDatabase = instance ?: synchronized(this) {
-            instance ?: Room.databaseBuilder(
-                context.applicationContext, AllergyDatabase::class.java, "allergytrack.db"
-            ).build().also { instance = it }
+        fun getInstance(context: Context, name: String = "allergytrack.db"): AllergyDatabase = synchronized(this) {
+            instances.getOrPut(name) {
+                Room.databaseBuilder(context.applicationContext, AllergyDatabase::class.java, name).build()
+            }
         }
     }
 }

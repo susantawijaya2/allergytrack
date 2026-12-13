@@ -45,7 +45,8 @@ fun HomeScreen(
     onOpenJournal: () -> Unit,
     modifier: Modifier = Modifier,
     onOpenDetail: (Long) -> Unit = {},
-    isLoading: Boolean = false
+    isLoading: Boolean = false,
+    onOpenAccount: () -> Unit = {}
 ) {
     val recordSnapshot = records.toList()
     val statistics = remember(recordSnapshot) { calculateHomeStatistics(recordSnapshot) }
@@ -78,7 +79,7 @@ fun HomeScreen(
                                 style = MaterialTheme.typography.titleLarge, color = Color.White)
                             val profile = stringResource(R.string.home_profile)
                             IconButton(
-                                onClick = { unavailable(profile) },
+                                onClick = onOpenAccount,
                                 modifier = Modifier.size(48.dp).clip(CircleShape).background(Color.White)
                             ) { HomeIcon(R.drawable.ic_home_profile, description = profile) }
                         }

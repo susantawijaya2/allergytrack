@@ -9,10 +9,16 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.example.allergytrack.ui.screens.WelcomeScreen
 import com.example.allergytrack.ui.theme.AllergyTrackTheme
+import com.example.allergytrack.auth.FirebaseSession
 
 class WelcomeActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (FirebaseSession.getInstance(this).user.value != null) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+            return
+        }
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
@@ -21,7 +27,7 @@ class WelcomeActivity : ComponentActivity() {
             AllergyTrackTheme {
                 WelcomeScreen(onStart = {
                     startActivity(
-                        Intent(this, MainActivity::class.java).addFlags(
+                        Intent(this, LoginActivity::class.java).addFlags(
                             Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
                         )
                     )
