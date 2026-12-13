@@ -1,11 +1,32 @@
+import groovy.json.JsonSlurper
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
 }
 
-val hasFirebaseConfig = file("google-services.json").isFile
-if (hasFirebaseConfig) apply(plugin = "com.google.gms.google-services")
+val appPackageName = "com.example.allergytrack"
+val firebaseConfigFile = file("google-services.json")
+val hasFirebaseConfig = firebaseConfigFile.isFile
+if (hasFirebaseConfig) {
+    val config = JsonSlurper().parse(firebaseConfigFile) as Map<*, *>
+    val clients = (config["client"] as? List<*>)?.filterIsInstance<Map<*, *>>().orEmpty()
+    val androidClient = clients.firstOrNull { client ->
+        val clientInfo = client["client_info"] as? Map<*, *>
+        val androidInfo = clientInfo?.get("android_client_info") as? Map<*, *>
+        androidInfo?.get("package_name") == appPackageName
+    }
+    val oauthClients = (androidClient?.get("oauth_client") as? List<*>)?.filterIsInstance<Map<*, *>>().orEmpty()
+    if (oauthClients.none { it["client_type"] == 3 && (it["client_id"] as? String)?.isNotBlank() == true }) {
+        throw GradleException(
+            "google-services.json belum memiliki Web OAuth client untuk $appPackageName. " +
+                "Di Firebase Console: simpan SHA-1 aplikasi, aktifkan Authentication > Google, " +
+                "lalu unduh ulang google-services.json dan timpa file di folder app."
+        )
+    }
+    apply(plugin = "com.google.gms.google-services")
+}
 
 android {
     namespace = "com.example.allergytrack"
@@ -14,7 +35,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.allergytrack"
+        applicationId = appPackageName
         minSdk = 24
         targetSdk = 37
         versionCode = 1

@@ -24,6 +24,14 @@ $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
 
 Tanpa konfigurasi, build tetap dapat dibuat dan layar login menjelaskan bahwa login belum siap. Tidak ada akun demo atau keberhasilan login palsu. Setelah konfigurasi tersedia, verifikasi komputer perlu diulang.
 
+Jika file sudah ada tetapi belum memiliki Web OAuth client untuk package aplikasi, Gradle menghentikan build dengan petunjuk mengaktifkan Google dan mengunduh ulang file. API key saja tidak cukup untuk Google Sign-In.
+
+## Status konfigurasi 13 Desember 2026
+
+Pengguna membuat proyek Firebase `allergytrack-10cdb` dan memasukkan konfigurasi Android sendiri. File lokal terbaru memiliki satu Android OAuth client dengan SHA-1 debug yang sesuai serta satu Web OAuth client. Resource `default_web_client_id` dan `project_id` hasil Google Services telah dibandingkan dengan file konfigurasi dan cocok.
+
+Build APK debug, 36 unit test, kompilasi tes UI dan lint lulus dengan konfigurasi nyata. APK lokal: `deliverables/AllergyTrack-stage7-debug.apk`. File `google-services.json` tetap lokal dan tidak masuk commit. Login Google nyata, logout, dan pemulihan sesi offline masih menunggu pengujian perangkat saat pengguna mengizinkan; sinkronisasi Firestore masuk tahap 8.
+
 ## Pengujian perangkat setelah pengguna mengizinkan
 
 - Login pertama lewat akun Google, batal memilih akun, gagal internet, lalu coba lagi.

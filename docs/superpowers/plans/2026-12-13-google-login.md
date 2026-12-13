@@ -33,8 +33,8 @@
 - [x] Buat pemisahan nama DB per UID, pilihan satu kali catatan lama dan tes kebijakan nama/pemilik. Skema v1 tetap.
 - [x] Hubungkan welcome → login → diary, profil/logout dan guard sesi Activity. Login/profil mengikuti Figma dan tidak mengklaim sinkronisasi tersedia.
 - [x] Sesuaikan host tes diary agar pengujian UI lokal tidak memerlukan akun Firebase; kompilasi tes UI saja.
-- [ ] Jalankan build, unit test, lint dan kompilasi AndroidTest; review independen; salin APK; catat penggunaan AI, commit/push dan cocokkan hash remote.
-- [ ] Buat/aktifkan proyek Firebase jika console dapat diakses. Jika membutuhkan login/verifikasi pengguna, jelaskan langkah yang benar dan status aktivasi tanpa mengklaim login telah diuji.
+- [x] Jalankan build, unit test, lint dan kompilasi AndroidTest; review independen; salin APK; catat penggunaan AI, commit/push dan cocokkan hash remote. Kode inti dikirim melalui `ee768f9`; verifikasi ulang dengan konfigurasi nyata dicatat di bawah.
+- [x] Konfigurasi Firebase dibuat pengguna sendiri setelah panduan. Periksa file Android/Web OAuth dan build nyata; login di perangkat tetap belum diuji.
 
 ## Ledger
 
@@ -47,3 +47,6 @@
 - Review: perbaiki rollback preferensi ketika `commit()` gagal karena SharedPreferences telah memperbarui memori sebelum menulis disk. Dua tes regresi menyimulasikan kegagalan write dan rollback write agar retry tetap meminta pilihan pemilik.
 - Room v1 SHA-256 tetap `E348A36AF3F430FE2158402098CED5E2C7635DD78EE2C2A05605C7CAB9F36420`; tidak ada perubahan skema.
 - Firebase console terbuka pada pemilihan akun Google dalam keadaan signed out. Tidak ada proyek, provider, atau kredensial cloud yang dibuat pada tahap kode ini. Konfigurasi nyata dan verifikasi build dengan konfigurasi menunggu login pengguna.
+- Follow-up 13 Des 2026: pengguna membuat proyek `allergytrack-10cdb` sendiri. File pertama tidak memiliki OAuth client. Validasi Gradle baru menolak konfigurasi tersebut dengan petunjuk yang jelas, sebelum kode mengacu pada resource Web client yang belum tersedia.
+- File terbaru memiliki package `com.example.allergytrack`, satu Android OAuth client dengan SHA-1 debug yang cocok dan satu Web OAuth client. Google Services menghasilkan `default_web_client_id` serta `project_id` yang cocok dengan JSON. File konfigurasi tidak masuk Git.
+- Verified dengan konfigurasi nyata: `:app:assembleDebug :app:testDebugUnitTest :app:assembleDebugAndroidTest :app:lintDebug --offline` lulus; 36 unit test, 0 gagal, lint 0 error. Review independen tidak menemukan masalah yang menghalangi penyelesaian. APK tahap 7 diperbarui. Tidak ada tes HP atau klaim login nyata berhasil.
