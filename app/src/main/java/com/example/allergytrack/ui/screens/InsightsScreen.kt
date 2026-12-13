@@ -21,16 +21,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -45,7 +40,6 @@ import com.example.allergytrack.ui.theme.AllergyColors
 import com.example.allergytrack.ui.theme.AllergyTrackTheme
 import com.example.allergytrack.util.InsightsStatistics
 import com.example.allergytrack.util.calculateInsights
-import kotlinx.coroutines.launch
 
 private val barColors = listOf(
     Color(0xFF735ECF), Color(0xFFEC8D7E), Color(0xFF69BFAA), Color(0xFFE8AA53)
@@ -56,24 +50,18 @@ fun InsightsScreen(
     records: List<AllergyRecord>,
     onHome: () -> Unit,
     onJournal: () -> Unit,
-    isLoading: Boolean = false
+    isLoading: Boolean = false,
+    onGuide: () -> Unit = {}
 ) {
     val stats = calculateInsights(records)
-    val snackbar = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
-    val resources = LocalResources.current
-    val unavailable: (String) -> Unit = { name ->
-        scope.launch { snackbar.showSnackbar(resources.getString(R.string.home_unavailable, name)) }
-    }
     AllergyScreenBackground {
         Scaffold(
             containerColor = Color.Transparent,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
-            snackbarHost = { SnackbarHost(snackbar) },
             bottomBar = {
                 AllergyBottomNavigation(
-                    AppTab.INSIGHTS, onHome, onJournal, unavailable,
-                    onInsights = {}
+                    AppTab.INSIGHTS, onHome, onJournal,
+                    onInsights = {}, onGuide = onGuide
                 )
             }
         ) { padding ->

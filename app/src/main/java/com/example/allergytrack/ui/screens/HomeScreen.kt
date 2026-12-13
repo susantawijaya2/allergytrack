@@ -17,7 +17,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -36,7 +35,6 @@ import com.example.allergytrack.ui.theme.AllergyTrackTheme
 import com.example.allergytrack.util.HomeWeekDay
 import com.example.allergytrack.util.calculateHomeStatistics
 import com.example.allergytrack.util.homeWeekDays
-import kotlinx.coroutines.launch
 
 @Composable
 fun HomeScreen(
@@ -47,25 +45,19 @@ fun HomeScreen(
     onOpenDetail: (Long) -> Unit = {},
     isLoading: Boolean = false,
     onOpenAccount: () -> Unit = {},
-    onOpenInsights: () -> Unit = {}
+    onOpenInsights: () -> Unit = {},
+    onOpenGuide: () -> Unit = {}
 ) {
     val recordSnapshot = records.toList()
     val statistics = remember(recordSnapshot) { calculateHomeStatistics(recordSnapshot) }
     val today = System.currentTimeMillis()
     val week = homeWeekDays(today, recordSnapshot)
-    val resources = LocalResources.current
-    val snackbar = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
-    val unavailable: (String) -> Unit = { name ->
-        scope.launch { snackbar.showSnackbar(resources.getString(R.string.home_unavailable, name)) }
-    }
     AllergyScreenBackground(modifier) {
         Scaffold(
             containerColor = Color.Transparent,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
-            snackbarHost = { SnackbarHost(snackbar) },
             bottomBar = { AllergyBottomNavigation(AppTab.HOME, onHome = {}, onJournal = onOpenJournal,
-                onUnavailable = unavailable, onInsights = onOpenInsights) }
+                onInsights = onOpenInsights, onGuide = onOpenGuide) }
         ) { padding ->
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState())

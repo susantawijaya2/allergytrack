@@ -22,7 +22,6 @@
     <string name="home_nav_insights">Wawasan</string>
     <string name="home_nav_guide">Panduan</string>
     <string name="home_profile">Profil</string>
-    <string name="home_unavailable">%1$s belum tersedia.</string>
     <string name="home_day_recorded">, ada catatan</string>
     <string name="home_day_today">, hari ini</string>
     <string name="home_saved">Catatan berhasil ditambahkan</string>

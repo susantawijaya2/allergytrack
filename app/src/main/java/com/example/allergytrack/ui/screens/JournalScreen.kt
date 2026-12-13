@@ -40,8 +40,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Surface
@@ -52,14 +50,12 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -88,7 +84,6 @@ import com.example.allergytrack.util.journalRecordDayKey
 import com.example.allergytrack.util.queryJournalRecords
 import java.util.Calendar
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 @Composable
 fun JournalScreen(
@@ -99,7 +94,8 @@ fun JournalScreen(
     modifier: Modifier = Modifier,
     isLoading: Boolean = false,
     todayMillis: Long? = null,
-    onInsights: () -> Unit = {}
+    onInsights: () -> Unit = {},
+    onGuide: () -> Unit = {}
 ) {
     var search by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf<String?>(null) }
@@ -146,25 +142,17 @@ fun JournalScreen(
     }
     val activeFilterCount = (if (category == null) 0 else 1) +
         (if (period == JournalPeriod.ALL) 0 else 1) + (if (sort == JournalSort.NEWEST) 0 else 1)
-    val snackbar = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
-    val resources = LocalResources.current
-    val unavailable: (String) -> Unit = { name ->
-        scope.launch { snackbar.showSnackbar(resources.getString(R.string.home_unavailable, name)) }
-    }
-
     AllergyScreenBackground(modifier) {
         Scaffold(
             containerColor = Color.Transparent,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
-            snackbarHost = { SnackbarHost(snackbar) },
             bottomBar = {
                 AllergyBottomNavigation(
                     selected = AppTab.JOURNAL,
                     onHome = onHome,
                     onJournal = {},
-                    onUnavailable = unavailable,
-                    onInsights = onInsights
+                    onInsights = onInsights,
+                    onGuide = onGuide
                 )
             }
         ) { padding ->

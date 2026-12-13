@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_title">Panduan</string>
+    <string name="guide_subtitle">Langkah sederhana untuk mencatat dan memahami informasi alergi.</string>
+    <string name="guide_diary_title">Mulai dari catatanmu</string>
+    <string name="guide_diary_body">Catat makanan, waktu, keluhan, dan tindakan yang kamu lakukan. Lihat kembali riwayatmu melalui Jurnal.</string>
+    <string name="guide_open_journal">Buka Jurnal</string>
+    <string name="guide_label_title">Saat membaca label makanan</string>
+    <string name="guide_label_step_one">Periksa daftar bahan dan keterangan alergen setiap kali membeli, meski produk pernah dibeli.</string>
+    <string name="guide_label_step_two">Cocokkan bahan dengan alergen yang perlu kamu hindari menurut tenaga kesehatan.</string>
+    <string name="guide_label_step_three">Jika bahan atau informasi alergen tidak jelas, tanyakan kepada produsen sebelum mengonsumsi.</string>
+    <string name="guide_label_source">Baca sumber: Food Allergy Research &amp; Education</string>
+    <string name="guide_emergency_title">Kenali reaksi berat</string>
+    <string name="guide_emergency_body">Sesak napas, pembengkakan lidah atau tenggorokan, dan pingsan dapat menjadi tanda reaksi alergi berat.</string>
+    <string name="guide_emergency_action">Segera cari pertolongan medis darurat setempat. Ikuti rencana tindakan yang diberikan tenaga kesehatan untukmu.</string>
+    <string name="guide_emergency_source">Baca sumber: NHS Anaphylaxis</string>
+    <string name="guide_disclaimer">Panduan ini untuk informasi umum. AllergyTrack tidak mendiagnosis alergi atau menggantikan nasihat tenaga kesehatan.</string>
+</resources>

@@ -45,6 +45,7 @@ import com.example.allergytrack.ui.screens.DiaryFormScreen
 import com.example.allergytrack.ui.screens.HomeScreen
 import com.example.allergytrack.ui.screens.JournalScreen
 import com.example.allergytrack.ui.screens.InsightsScreen
+import com.example.allergytrack.ui.screens.GuideScreen
 import com.example.allergytrack.ui.screens.RecordDetailScreen
 import com.example.allergytrack.ui.screens.AccountScreen
 import com.example.allergytrack.ui.theme.AllergyTrackTheme
@@ -94,6 +95,7 @@ private object Destinations {
     const val FORM = "form"
     const val JOURNAL = "journal"
     const val INSIGHTS = "insights"
+    const val GUIDE = "guide"
     const val ACCOUNT = "account"
     const val RECORD_ID = "recordId"
     const val DETAIL = "detail/{$RECORD_ID}"
@@ -181,7 +183,8 @@ fun AllergyTrackApp(
                 onOpenJournal = { navController.navigate(Destinations.JOURNAL) },
                 onOpenDetail = { navController.navigate(Destinations.detail(it)) },
                 onOpenAccount = { navController.navigate(Destinations.ACCOUNT) },
-                onOpenInsights = { navController.navigate(Destinations.INSIGHTS) { launchSingleTop = true } }
+                onOpenInsights = { navController.navigate(Destinations.INSIGHTS) { launchSingleTop = true } },
+                onOpenGuide = { navController.navigate(Destinations.GUIDE) { launchSingleTop = true } }
             ) }
             composable(Destinations.ACCOUNT) {
                 AccountScreen(user.displayName, user.email,
@@ -209,7 +212,8 @@ fun AllergyTrackApp(
                 },
                 onAdd = { diary.beginCreate(); navController.navigate(Destinations.FORM) },
                 onOpenDetail = { navController.navigate(Destinations.detail(it)) },
-                onInsights = { navController.navigate(Destinations.INSIGHTS) { launchSingleTop = true } }
+                onInsights = { navController.navigate(Destinations.INSIGHTS) { launchSingleTop = true } },
+                onGuide = { navController.navigate(Destinations.GUIDE) { launchSingleTop = true } }
             ) }
             composable(Destinations.INSIGHTS) { InsightsScreen(
                 records = allergyRecords,
@@ -218,7 +222,16 @@ fun AllergyTrackApp(
                     popUpTo(Destinations.HOME) { inclusive = false }
                     launchSingleTop = true
                 } },
-                onJournal = { navController.navigate(Destinations.JOURNAL) { launchSingleTop = true } }
+                onJournal = { navController.navigate(Destinations.JOURNAL) { launchSingleTop = true } },
+                onGuide = { navController.navigate(Destinations.GUIDE) { launchSingleTop = true } }
+            ) }
+            composable(Destinations.GUIDE) { GuideScreen(
+                onHome = { navController.navigate(Destinations.HOME) {
+                    popUpTo(Destinations.HOME) { inclusive = false }
+                    launchSingleTop = true
+                } },
+                onJournal = { navController.navigate(Destinations.JOURNAL) { launchSingleTop = true } },
+                onInsights = { navController.navigate(Destinations.INSIGHTS) { launchSingleTop = true } }
             ) }
             composable(
                 Destinations.DETAIL,
