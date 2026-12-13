@@ -49,7 +49,7 @@ npm test
 
 ## Uji perangkat yang masih diperlukan
 
-Hasil komputer 13 Desember 2026: build APK, 54 unit test, kompilasi AndroidTest dan lint lulus (0 error); delapan tes rules emulator lulus. Rules produksi belum dipasang karena akun CLI yang tersedia tidak memiliki izin proyek. File APK lokal adalah `deliverables/AllergyTrack-stage8-debug.apk`.
+Hasil komputer tahap 8 pada 13 Desember 2026: build APK, 54 unit test, kompilasi AndroidTest dan lint lulus (0 error); delapan tes rules emulator lulus. Setelah itu pengguna memperlihatkan notifikasi **Publish** berhasil pada tab Firestore Rules di Firebase Console. Akun CLI lokal masih tidak memiliki izin untuk membaca aturan produksi, sehingga isi lengkap rules yang terpasang dan alur sinkronisasi produksi belum diverifikasi secara mandiri. File APK lokal tahap tersebut adalah `deliverables/AllergyTrack-stage8-debug.apk`.
 
 - HP A masuk akun yang sama, mencatat saat offline, menutup aplikasi lalu membuka kembali. Data dan antrean harus tetap ada.
 - Sambungkan internet, sinkronkan, lalu HP B masuk akun yang sama. Catatan HP A harus pulih.
@@ -60,4 +60,4 @@ Hasil komputer 13 Desember 2026: build APK, 54 unit test, kompilasi AndroidTest 
 
 ## Kalender Figma
 
-Sesuai koreksi pengguna, desain **Jurnal kalender** `6:331` menampilkan tanggal **14–31 Desember 2026** abu-abu dan tanpa interaksi prototype (patokan hari ini: 13 Desember 2026). Ini perubahan desain; kalender jurnal Android lengkap belum diimplementasikan pada tahap sinkronisasi.
+Sesuai koreksi pengguna, desain **Jurnal kalender** `6:331` menampilkan tanggal **14–31 Desember 2026** abu-abu dan tanpa interaksi prototype (patokan hari itu: 13 Desember 2026). Kalender bulanan Android ditambahkan pada tahap 9; batas tanggal di aplikasi dihitung dari tanggal setempat saat layar digunakan, bukan angka tetap di Figma.

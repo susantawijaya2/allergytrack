@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -45,8 +46,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -61,6 +65,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.allergytrack.R
@@ -76,7 +81,13 @@ import com.example.allergytrack.ui.theme.AllergyTrackTheme
 import com.example.allergytrack.util.JournalCriteria
 import com.example.allergytrack.util.JournalPeriod
 import com.example.allergytrack.util.JournalSort
+import com.example.allergytrack.util.buildJournalCalendarMonth
+import com.example.allergytrack.util.calendarDayKey
+import com.example.allergytrack.util.calendarMonthIndex
+import com.example.allergytrack.util.journalRecordDayKey
 import com.example.allergytrack.util.queryJournalRecords
+import java.util.Calendar
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
@@ -86,7 +97,8 @@ fun JournalScreen(
     onAdd: () -> Unit,
     onOpenDetail: (Long) -> Unit,
     modifier: Modifier = Modifier,
-    isLoading: Boolean = false
+    isLoading: Boolean = false,
+    todayMillis: Long? = null
 ) {
     var search by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf<String?>(null) }
@@ -96,9 +108,41 @@ fun JournalScreen(
     var draftCategory by rememberSaveable { mutableStateOf<String?>(null) }
     var draftPeriodName by rememberSaveable { mutableStateOf(JournalPeriod.ALL.name) }
     var draftSortName by rememberSaveable { mutableStateOf(JournalSort.NEWEST.name) }
+    var showCalendar by rememberSaveable { mutableStateOf(false) }
+    val clockNow by produceState(initialValue = System.currentTimeMillis()) {
+        while (true) {
+            val current = System.currentTimeMillis()
+            value = current
+            val nextMidnight = Calendar.getInstance().apply {
+                timeInMillis = current
+                add(Calendar.DAY_OF_MONTH, 1)
+                set(Calendar.HOUR_OF_DAY, 0)
+                set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            }.timeInMillis
+            delay((nextMidnight - current).coerceAtLeast(1_000L))
+        }
+    }
+    val todayNow = todayMillis ?: clockNow
+    val currentMonthIndex = calendarMonthIndex(todayNow)
+    var viewedMonthIndex by rememberSaveable { mutableIntStateOf(currentMonthIndex) }
+    var selectedDateKey by rememberSaveable { mutableStateOf<String?>(calendarDayKey(todayNow)) }
+    LaunchedEffect(currentMonthIndex) {
+        if (viewedMonthIndex > currentMonthIndex) {
+            viewedMonthIndex = currentMonthIndex
+            selectedDateKey = calendarDayKey(todayNow)
+        }
+    }
     val period = JournalPeriod.valueOf(periodName)
     val sort = JournalSort.valueOf(sortName)
-    val shown = queryJournalRecords(records, JournalCriteria(search, category, period, sort))
+    val shown = queryJournalRecords(records, JournalCriteria(search, category, period, sort), now = todayNow)
+    val calendarSource = queryJournalRecords(records, now = todayNow)
+    val month = buildJournalCalendarMonth(viewedMonthIndex, calendarSource, todayMillis = todayNow)
+    val selectedDay = month.weeks.flatten().firstOrNull { it.dateKey == selectedDateKey && !it.isFuture }
+    val calendarRecords = if (selectedDay == null) emptyList() else calendarSource.filter {
+        journalRecordDayKey(it.tanggalPaparan) == selectedDateKey
+    }
     val activeFilterCount = (if (category == null) 0 else 1) +
         (if (period == JournalPeriod.ALL) 0 else 1) + (if (sort == JournalSort.NEWEST) 0 else 1)
     val snackbar = remember { SnackbarHostState() }
@@ -123,15 +167,17 @@ fun JournalScreen(
             }
         ) { padding ->
             LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(padding).statusBarsPadding(),
+                modifier = Modifier.fillMaxSize().padding(padding).statusBarsPadding().testTag("journal-list"),
                 contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 item(key = "header") {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(stringResource(R.string.journal_title), style = MaterialTheme.typography.headlineSmall, color = Color.White)
-                            Text(stringResource(R.string.journal_subtitle), style = MaterialTheme.typography.bodyMedium, color = Color.White)
+                            Text(stringResource(if (showCalendar) R.string.journal_calendar_title else R.string.journal_title),
+                                style = MaterialTheme.typography.headlineSmall, color = Color.White)
+                            Text(stringResource(if (showCalendar) R.string.journal_calendar_subtitle else R.string.journal_subtitle),
+                                style = MaterialTheme.typography.bodyMedium, color = Color.White)
                         }
                         IconButton(onClick = onAdd,
                             modifier = Modifier.size(48.dp).clip(CircleShape).background(Color.White)) {
@@ -140,7 +186,7 @@ fun JournalScreen(
                         }
                     }
                 }
-                item(key = "search") {
+                if (!showCalendar) item(key = "search") {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         OutlinedTextField(
                             value = search,
@@ -189,12 +235,49 @@ fun JournalScreen(
                         }
                     }
                 }
+                item(key = "view-tabs") {
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
+                            .background(Color.White).padding(4.dp)
+                    ) {
+                        JournalViewTab(stringResource(R.string.journal_view_list), !showCalendar,
+                            Modifier.weight(1f).testTag("journal-tab-list")) { showCalendar = false }
+                        JournalViewTab(stringResource(R.string.journal_view_calendar), showCalendar,
+                            Modifier.weight(1f).testTag("journal-tab-calendar")) { showCalendar = true }
+                    }
+                }
+                if (showCalendar) {
+                    item(key = "calendar") {
+                        JournalCalendarSection(
+                            month = month,
+                            selectedDateKey = selectedDay?.dateKey,
+                            onPrevious = { viewedMonthIndex--; selectedDateKey = null },
+                            onNext = {
+                                if (viewedMonthIndex < currentMonthIndex) {
+                                    viewedMonthIndex++
+                                    selectedDateKey = if (viewedMonthIndex == currentMonthIndex) calendarDayKey(todayNow) else null
+                                }
+                            },
+                            onSelectDate = { selectedDateKey = it }
+                        )
+                    }
+                }
                 item(key = "list-heading") {
                     Row(Modifier.fillMaxWidth().padding(top = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(R.string.journal_list_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                        Text(
+                            if (showCalendar) {
+                                selectedDay?.let { stringResource(R.string.journal_calendar_date_heading, it.dayOfMonth ?: 0, month.title) }
+                                    ?: stringResource(R.string.journal_calendar_pick_day)
+                            } else stringResource(R.string.journal_list_title),
+                            style = MaterialTheme.typography.titleLarge,
+                            modifier = Modifier.weight(1f)
+                        )
                         Text(
                             if (isLoading) stringResource(R.string.home_loading)
-                            else pluralStringResource(R.plurals.journal_count, shown.size, shown.size),
+                            else {
+                                val count = if (showCalendar) calendarRecords.size else shown.size
+                                pluralStringResource(R.plurals.journal_count, count, count)
+                            },
                             style = MaterialTheme.typography.bodySmall,
                             color = AllergyColors.Muted
                         )
@@ -202,6 +285,26 @@ fun JournalScreen(
                 }
                 if (isLoading) {
                     item(key = "loading") { JournalLoading() }
+                } else if (showCalendar) {
+                    if (selectedDay == null || calendarRecords.isEmpty()) {
+                        item(key = "calendar-empty") {
+                            AllergyCard(Modifier.fillMaxWidth()) {
+                                Text(
+                                    stringResource(
+                                        if (selectedDay == null) R.string.journal_calendar_pick_hint
+                                        else R.string.journal_calendar_empty_day
+                                    ),
+                                    modifier = Modifier.padding(24.dp),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = AllergyColors.Muted
+                                )
+                            }
+                        }
+                    } else {
+                        items(calendarRecords, key = { it.id }) { record ->
+                            JournalRecordCard(record) { onOpenDetail(record.id) }
+                        }
+                    }
                 } else if (shown.isEmpty()) {
                     item(key = "empty") { JournalEmpty(records.isEmpty(), onAdd) }
                 } else {
@@ -241,6 +344,22 @@ fun JournalScreen(
                 showFilters = false
             },
             onDismiss = { showFilters = false }
+        )
+    }
+}
+
+@Composable
+private fun JournalViewTab(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Box(
+        modifier.height(44.dp).clip(RoundedCornerShape(16.dp))
+            .background(if (selected) AllergyColors.Primary else Color.Transparent)
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.labelLarge,
+            color = if (selected) Color.White else AllergyColors.Muted
         )
     }
 }
