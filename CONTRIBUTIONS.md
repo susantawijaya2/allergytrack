@@ -27,4 +27,10 @@ Dokumen ini menjelaskan pembagian tugas dan bukti kontribusi individual dalam pe
   - Gede Susanta Wijaya: 11 Commit
   - Timothy Nathaniel Christopher: 6 Commit
   - Setiap anggota telah memenuhi syarat minimal 5 commit individual yang terverifikasi di GitHub.
-- **Tanggung Jawab Bersama:** Kedua anggota kelompok memahami keseluruhan arsitektur kode dan siap mengikuti sesi *Defense Individual & Live Modification*.
+- **Tanggung Jawab Bersama:** Kedua anggota perlu meninjau seluruh arsitektur kode dan mempersiapkan *Defense Individual & Live Modification*.
+
+## Status kontribusi UAS per 13 Desember 2026
+
+Tag `uts-v1.0` memisahkan riwayat UTS dari UAS. Metadata Git dari tag itu sampai commit tahap pengingat menunjukkan 17 commit UAS dengan konfigurasi penulis `susantawijaya` dan belum ada commit UAS dengan konfigurasi `timothynathaniel1608`. Sebagian draf kode dan dokumentasi pada tahap UAS dibantu Codex, sebagaimana dicatat di `AI_USAGE.md`; nama penulis Git saja tidak membuktikan bahwa seluruh kode ditulis atau dipahami manusia tersebut.
+
+Panduan UAS meminta minimal 20 commit bermakna selama pengembangan UAS dan minimal delapan commit terverifikasi per anggota. Jumlah dan pembagian kontribusi tersebut belum terpenuhi pada tanggal catatan ini. Kedua anggota perlu membuat kontribusi nyata, meninjau dan memahami implementasi, lalu mencatat tugas serta bukti commit mereka sendiri sebelum pengumpulan. Jangan mengubah identitas penulis commit untuk menggantikan pekerjaan yang belum dilakukan.

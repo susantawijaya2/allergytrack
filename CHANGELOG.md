@@ -1,0 +1,27 @@
+# Changelog AllergyTrack
+
+## UAS - pengembangan awal (3 Desember 2026)
+
+- Memisahkan prototipe UTS satu layar menjadi dashboard, daftar kejadian, formulir tambah/ubah, dan detail.
+- Menambahkan Navigation Compose untuk perpindahan antarlayar.
+- Menambahkan Room Database dengan entity catatan alergi, DAO, dan penyimpanan lokal.
+- Menambahkan operasi tambah, baca, ubah, dan hapus dengan konfirmasi.
+- Menambahkan pencarian nama makanan di daftar kejadian.
+- Menampilkan ringkasan dari catatan yang dibaca dari Room.
+- Mempertahankan form, validasi dasar, dan pesan keselamatan dari UTS.
+
+Pengujian build dan uji pada perangkat dicatat terpisah. Kode ini adalah draf implementasi berbantuan AI yang wajib dipahami dan ditinjau kedua anggota.
+
+## UAS - pengembangan bertahap (9–13 Desember 2026)
+
+- Menerapkan desain beranda, Room v2, jurnal, detail, CRUD, pencarian, filter, dan kalender.
+- Menambahkan login Google Firebase dengan pemisahan database lokal per akun.
+- Menambahkan antrean sinkronisasi offline Room–Firestore, pemulihan catatan, serta aturan akses per UID.
+- Menolak tanggal paparan mendatang dan membuat tanggal mendatang pada kalender tidak dapat dipilih.
+- Menambahkan Wawasan, Panduan, dan pengingat diary lokal pada hari/jam pilihan.
+- Menjalankan build, 68 unit test JVM, kompilasi APK tes instrumentasi, lint, serta delapan tes aturan Firestore emulator. Pengujian pada HP tetap menunggu pelaksanaan.
+
+## UAS - verifikasi dan berkas (13 Desember 2026)
+
+- Memperbarui README, rancangan, skenario tes, catatan kontribusi, dan status verifikasi sesuai implementasi.
+- Menyiapkan APK debug dengan nama pengumpulan yang diminta panduan.

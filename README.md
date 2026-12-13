@@ -1,77 +1,52 @@
-# AllergyTrack (HT-08) - HealthTrack Mobile Suite
+# AllergyTrack (HT-08) - Proyek UAS Pemrograman Bergerak
 
-Prototipe aplikasi kesehatan preventif berbasis Android untuk mencatat paparan makanan dan keluhan alergi. Aplikasi ini berfungsi sebagai *food allergy diary* berbasis edukasi dan self-monitoring menggunakan data simulasi, bukan sebagai alat diagnosis medis.
+AllergyTrack adalah diary paparan makanan dan keluhan yang dapat dibawa saat berbicara dengan tenaga kesehatan. Aplikasi memakai data simulasi untuk proyek kuliah. Aplikasi tidak mendiagnosis alergi, menentukan terapi, atau menggantikan pertolongan medis darurat.
 
----
+## Identitas
 
-## 📌 Deskripsi Proyek
-- **Modul:** HT-08 AllergyTrack
-- **Mata Kuliah:** Pemrograman Bergerak (SSI3140)
-- **Program Studi:** Sistem Informasi — Universitas Ma Chung
-- **Dosen Pengampu:** Muhammad Nurwegiono, S.Kom., M.Kom.
-- **Platform:** Android Studio, Kotlin, Jetpack Compose, Material 3 (Single Screen / Satu Layar)
+- Mata kuliah: Pemrograman Bergerak (SSI3140), Universitas Ma Chung.
+- Anggota: Gede Susanta Wijaya (322410006) dan Timothy Nathaniel Christopher (322410016).
+- Platform: Android, Kotlin, Jetpack Compose, Material 3, Navigation Compose, Room.
+- Pengembangan berlanjut dari source UTS pada tag `uts-v1.0` di repository yang sama.
 
----
+## Fitur UAS
 
-## 🚀 Fitur Utama UTS
-1. **Header & Disclaimer Medis:**  
-   Menampilkan judul aplikasi, deskripsi, kode modul `HT-08`, dan banner peringatan darurat/disclaimer etika kesehatan.
-2. **Formulir "Catatan Baru" dengan Interactive Picker:**  
-   - Tanggal paparan menggunakan **DatePicker (Kalender)** dialog.
-   - Jam makan & Jam keluhan menggunakan **TimePicker (Jam Analog/Digital)** dialog.
-   - Kategori keluhan (Dropdown: Kulit, Pencernaan, Pernapasan, Lainnya).
-   - Kolom teks tambahan *"Catatan untuk kategori lainnya"* yang otomatis muncul ketika opsi "Lainnya" dipilih.
-   - Field opsional untuk Tindakan dan Catatan Tambahan.
-   - Validasi input dengan teks pesan kesalahan berwarna merah.
-3. **Tombol Aksi Tambah & Reset:**  
-   Tombol *Tambah Catatan* untuk menyimpan data valid dan tombol *Reset* untuk mengosongkan seluruh isian form.
-4. **Ringkasan Statistik Otomatis:**  
-   Secara real-time mengalkulasi Total Paparan, Keluhan Per Kategori, dan Makanan Paling Sering Dicatat.
-5. **Riwayat Catatan & Empty State:**  
-   Menampilkan *Empty State* ("Belum ada catatan.") saat data kosong, dan menampilkan daftar kartu riwayat catatan secara berurutan saat data ditambahkan.
+| Bagian | Fungsi |
+| --- | --- |
+| Beranda | Jumlah kejadian, jumlah kategori, makanan sering dicatat, kejadian terbaru, dan akses ke form/jurnal. |
+| Jurnal | Daftar dari Room, pencarian makanan, filter/urutan, kalender, dan detail kejadian. Tanggal mendatang tidak dapat dipilih. |
+| Form dan detail | Tambah, ubah, validasi input, dan hapus setelah konfirmasi. |
+| Wawasan | Ringkasan deskriptif dari catatan lokal; bukan diagnosis. |
+| Panduan | Cara menggunakan diary, membaca label, dan mengenali keadaan darurat, dengan tautan sumber. |
+| Pengingat | Pilihan jam dan hari untuk notifikasi diary di perangkat ini. |
+| Akun dan sinkronisasi | Login Google melalui Firebase; catatan Room dipisahkan per akun dan disinkronkan ke Firestore saat ada internet. |
 
----
+Prototipe UTS memakai satu layar dan data sementara. UAS menambahkan navigasi beberapa layar, Room v2, operasi CRUD, pencarian, ringkasan, dan antrean sinkronisasi. Room menjadi sumber data layar. Setelah akun berhasil masuk, catatan dapat dibaca dan diubah tanpa internet; perubahan menunggu koneksi untuk dikirim. **Login Google pertama kali dan pemulihan catatan di HP lain memerlukan internet.**
 
-## 🛠️ Arsitektur & Penulisan Kode
-Seluruh arsitektur komponen Jetpack Compose, model data, logika validasi, dan pengujian aplikasi ditulis secara mandiri oleh mahasiswa dengan struktur modular:
-```
-com.example.allergytrack/
-├── MainActivity.kt                  # Layar Utama Compose (AllergyTrackApp)
-├── model/
-│   ├── AllergyRecord.kt             # Data class model catatan alergi
-│   └── AllergyFormState.kt          # State holder input form & error
-├── util/
-│   ├── AllergyValidator.kt          # Logika validasi input form
-│   └── AllergySummaryCalculator.kt  # Logika kalkulasi statistik ringkasan
-└── ui/
-    └── components/
-        ├── HeaderSection.kt         # Komponen Header & Banner Darurat
-        ├── FormSection.kt           # Komponen Form Input, DatePicker, TimePicker, & Dropdown
-        ├── FormButtons.kt           # Komponen Tombol Tambah & Reset
-        ├── SummarySection.kt        # Komponen Kartu Ringkasan
-        ├── AllergyRecordCard.kt     # Komponen Kartu Item Catatan
-        └── HistorySection.kt        # Komponen Seksi Riwayat & Empty State
+## Model data
+
+`AllergyRecordEntity` menyimpan ID, tanggal paparan, jam makan, nama makanan, kategori dan jam keluhan, tindakan, serta catatan tambahan. Kolom `cloudId`, `mutationId`, `remoteRevision`, `dirty`, dan `deleted` mendukung sinkronisasi dan penghapusan aman. DAO menyediakan pembacaan daftar/ID, tambah, ubah, hapus, serta query antrean sinkronisasi. Database lokal dipisahkan berdasarkan UID Firebase; migrasi Room v1 ke v2 mempertahankan catatan lama.
+
+## Menjalankan
+
+1. Buka folder proyek ini di Android Studio dan tunggu Gradle Sync.
+2. Konfigurasikan Firebase Android, Google Sign-In, dan Firestore mengikuti [panduan Firebase](docs/firebase-setup.md) serta [sinkronisasi](docs/firestore-sync.md). File `app/google-services.json` disimpan lokal dan diabaikan Git.
+3. Jalankan aplikasi pada Android API 24 atau lebih baru. Masuk melalui Google, lalu gunakan data simulasi.
+4. Untuk membangun dan memeriksa di komputer:
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
+.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:assembleDebugAndroidTest :app:lintDebug --offline
 ```
 
----
+Pengingat memerlukan izin notifikasi pada Android 13 ke atas. Waktu pengiriman dapat bergeser karena kebijakan baterai. Pengaturan pengingat tersimpan di perangkat dan tidak ikut sinkronisasi Firestore.
 
-## 💻 Cara Menjalankan Aplikasi
-1. Buka folder proyek ini di **Android Studio**.
-2. Tunggu hingga **Gradle Sync** selesai sepenuhnya.
-3. Sambungkan emulator Android atau perangkat fisik (Minimum SDK API 24).
-4. Klik tombol **Run App ▶️** (`Shift + F10`).
+## Bukti dan dokumen
 
----
+- [Rancangan layar, alur, dan database](docs/uas-design.md) serta [wireframe awal](docs/uas-wireframe.svg).
+- [Skenario pengujian](docs/uas-test-cases.md) dan [verifikasi komputer](docs/uas-verification.md).
+- [Kontribusi](CONTRIBUTIONS.md), [riwayat perubahan](CHANGELOG.md), dan [penggunaan AI](AI_USAGE.md).
 
-## 📄 Berkas Pengumpulan & Dokumentasi
-- 📝 **Laporan Kontribusi:** [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md)
-- 🤖 **Catatan Penggunaan AI:** [`AI_USAGE.md`](AI_USAGE.md)
-- 🧪 **Laporan Test Cases:** [`docs/test-cases.md`](docs/test-cases.md)
+Verifikasi komputer terakhir: 68 unit test JVM lulus, delapan tes aturan Firestore emulator lulus, APK debug dan APK tes instrumentasi berhasil dibangun, lint 0 error. **Tes instrumentasi, login Google, sinkronisasi antar-HP, pengingat nyata, dan minimal 15 skenario pada perangkat belum dijalankan.** Lima screenshot aplikasi dari perangkat dan berkas presentasi juga masih harus disiapkan. APK debug bernama sesuai ketentuan tersedia secara lokal di `deliverables/UAS_PemrogramanBergerak_HT-08_AllergyTrack.apk`; folder `deliverables` diabaikan Git, sehingga APK harus diunggah terpisah saat pengumpulan.
 
----
-
-## 🔮 Rencana Kelanjutan pada UAS
-- Integrasi **Room Database** dan **SQLite** untuk penyimpanan data persisten.
-- Implementasi **CRUD Lengkap** (Create, Read, Update, Delete) pada catatan alergi.
-- Navigasi beberapa layar menggunakan **Navigation Compose**.
-- Fitur pencarian (*search*) dan *filter* riwayat berdasarkan tanggal atau kategori keluhan.
+Gunakan hanya data simulasi. Kedua anggota perlu meninjau kode dan hasil AI serta mampu menjelaskan dan memodifikasinya saat defense.

@@ -1,0 +1,33 @@
+# Verifikasi komputer UAS AllergyTrack
+
+Tanggal: 13 Desember 2026 (WIB). Seluruh hasil di bawah berasal dari komputer pengembangan, memakai data simulasi. Tidak ada pengujian pada HP.
+
+| Pemeriksaan | Hasil | Batas hasil |
+| --- | --- | --- |
+| `:app:assembleDebug` | Lulus | APK debug terbangun; bukan bukti aplikasi berjalan di perangkat. |
+| `:app:testDebugUnitTest` | 68 tes lulus | Mencakup validasi, tanggal, kalender, ringkasan, Room/migrasi, sinkronisasi, dan jadwal pengingat. |
+| `:app:assembleDebugAndroidTest` | Lulus | APK tes UI/instrumentasi hanya dikompilasi, belum dijalankan. |
+| `:app:lintDebug` | 0 error, 24 warning | Warning yang tersisa tidak memblokir build; perlu ditinjau sebelum rilis. |
+| `npm test` di `tools/firestore-tests` | 8 tes aturan Firestore emulator lulus | Emulator lokal; tidak memverifikasi aturan produksi atau sinkronisasi dua HP. |
+
+APK debug terbaru disalin ke `deliverables/UAS_PemrogramanBergerak_HT-08_AllergyTrack.apk`. Folder tersebut diabaikan Git. Pemeriksaan terakhir dilakukan dengan konfigurasi Firebase lokal yang juga diabaikan Git.
+
+## Kecocokan fitur minimum HT-08
+
+- Source UTS dilanjutkan; tag `uts-v1.0` tersedia.
+- Dashboard, daftar, form, dan detail terhubung dengan Navigation Compose.
+- Room v2 dan DAO mendukung tambah, baca, ubah, hapus, serta penyimpanan lokal.
+- Daftar memiliki pencarian/filter; dashboard dan Wawasan menampilkan ringkasan catatan.
+- Validasi input, empty state, konfirmasi hapus, dan pesan umum keadaan darurat tersedia.
+- Aplikasi memakai data simulasi dan tidak menyatakan diagnosis atau terapi.
+
+## Yang masih perlu dibuktikan sebelum pengumpulan
+
+1. Jalankan minimal 15 skenario di [test case UAS](uas-test-cases.md) pada perangkat dan isi hasil aktual dengan tanggal serta bukti.
+2. Uji login Google, pemulihan sesi saat offline, CRUD setelah aplikasi dibuka ulang, sinkronisasi dua HP, dan pengingat/notifikasi nyata.
+3. Ambil minimal lima screenshot **aplikasi yang berjalan**, bukan gambar Figma.
+4. Siapkan berkas presentasi dan latihan defense untuk kedua anggota.
+5. Lengkapi kontribusi Git asli masing-masing anggota. Saat audit awal, ada 17 commit UAS, seluruhnya memakai konfigurasi penulis `susantawijaya`; persyaratan 20 commit UAS dan delapan per anggota belum terpenuhi.
+6. Periksa aturan Firestore yang benar-benar terpasang di produksi. Tes emulator tidak membuktikannya.
+
+Login Google pertama kali memerlukan internet. Sesudah login, operasi catatan memakai Room dan dapat berjalan offline; sinkronisasi tertunda sampai jaringan tersedia. Karena login dan alur offline belum diuji di perangkat, ini masih merupakan batas verifikasi, bukan klaim hasil uji lapangan.

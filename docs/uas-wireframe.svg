@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1320" viewBox="0 0 960 1320">
+  <style>
+    text { font-family: Arial, sans-serif; fill: #1b1b1b; font-size: 17px; }
+    .title { font-size: 25px; font-weight: bold; }
+    .screen { fill: white; stroke: #222; stroke-width: 3; rx: 24; }
+    .box { fill: #f4f4f4; stroke: #777; stroke-width: 1.5; rx: 8; }
+    .button { fill: #dedede; stroke: #555; stroke-width: 1.5; rx: 8; }
+    .small { font-size: 14px; }
+  </style>
+  <rect width="960" height="1320" fill="#fafafa"/>
+  <text x="36" y="48" class="title">Wireframe UAS AllergyTrack (HT-08)</text>
+  <text x="36" y="76" class="small">Alur: Dashboard → Daftar → Detail → Ubah; Dashboard/Daftar → Tambah</text>
+
+  <g transform="translate(44 108)">
+    <rect width="400" height="550" class="screen"/>
+    <text x="24" y="42" class="title">1. Dashboard</text>
+    <text x="24" y="72">AllergyTrack</text>
+    <rect x="22" y="90" width="356" height="82" class="box"/>
+    <text x="38" y="121" class="small">Pesan keadaan darurat</text>
+    <text x="38" y="145" class="small">Bukan diagnosis alergi</text>
+    <rect x="22" y="190" width="162" height="44" class="button"/>
+    <text x="40" y="218" class="small">Tambah catatan</text>
+    <rect x="198" y="190" width="180" height="44" class="button"/>
+    <text x="233" y="218" class="small">Lihat daftar</text>
+    <text x="22" y="269">Ringkasan dari database</text>
+    <rect x="22" y="282" width="356" height="54" class="box"/>
+    <text x="38" y="315" class="small">Jumlah kejadian</text>
+    <rect x="22" y="347" width="356" height="54" class="box"/>
+    <text x="38" y="380" class="small">Jumlah per kategori</text>
+    <rect x="22" y="412" width="356" height="54" class="box"/>
+    <text x="38" y="445" class="small">Makanan paling sering</text>
+    <text x="22" y="502">Kejadian terbaru</text>
+    <rect x="22" y="513" width="356" height="24" class="box"/>
+  </g>
+
+  <g transform="translate(516 108)">
+    <rect width="400" height="550" class="screen"/>
+    <text x="24" y="42" class="title">2. Daftar kejadian</text>
+    <rect x="22" y="60" width="130" height="40" class="button"/>
+    <text x="40" y="87" class="small">Kembali</text>
+    <text x="22" y="133" class="small">Jumlah catatan tersimpan</text>
+    <rect x="22" y="154" width="356" height="50" class="box"/>
+    <text x="38" y="185" class="small">Cari nama makanan...</text>
+    <rect x="22" y="220" width="178" height="44" class="button"/>
+    <text x="40" y="248" class="small">Tambah catatan</text>
+    <rect x="22" y="285" width="356" height="94" class="box"/>
+    <text x="38" y="315" class="small">Makanan, tanggal, keluhan</text>
+    <text x="38" y="351" class="small">Ketuk untuk membuka detail</text>
+    <rect x="22" y="391" width="356" height="94" class="box"/>
+    <text x="38" y="421" class="small">Kartu kejadian berikutnya</text>
+    <text x="22" y="517" class="small">Jika kosong: pesan empty state</text>
+  </g>
+
+  <g transform="translate(44 706)">
+    <rect width="400" height="550" class="screen"/>
+    <text x="24" y="42" class="title">3. Form tambah/ubah</text>
+    <rect x="22" y="61" width="100" height="40" class="button"/>
+    <text x="44" y="88" class="small">Batal</text>
+    <rect x="22" y="122" width="356" height="44" class="box"/>
+    <text x="38" y="150" class="small">Tanggal paparan (picker)</text>
+    <rect x="22" y="176" width="356" height="44" class="box"/>
+    <text x="38" y="204" class="small">Jam makan (picker)</text>
+    <rect x="22" y="230" width="356" height="44" class="box"/>
+    <text x="38" y="258" class="small">Nama makanan *</text>
+    <rect x="22" y="284" width="356" height="44" class="box"/>
+    <text x="38" y="312" class="small">Kategori keluhan *</text>
+    <rect x="22" y="338" width="356" height="44" class="box"/>
+    <text x="38" y="366" class="small">Jam keluhan (picker)</text>
+    <rect x="22" y="392" width="356" height="44" class="box"/>
+    <text x="38" y="420" class="small">Tindakan / catatan (opsional)</text>
+    <text x="22" y="459" class="small">Pesan validasi tampil dekat input</text>
+    <rect x="22" y="480" width="120" height="44" class="button"/>
+    <text x="55" y="508" class="small">Simpan</text>
+    <rect x="154" y="480" width="120" height="44" class="button"/>
+    <text x="194" y="508" class="small">Batal</text>
+  </g>
+
+  <g transform="translate(516 706)">
+    <rect width="400" height="550" class="screen"/>
+    <text x="24" y="42" class="title">4. Detail kejadian</text>
+    <rect x="22" y="60" width="120" height="40" class="button"/>
+    <text x="42" y="87" class="small">Kembali</text>
+    <text x="22" y="133" class="small">Tanggal paparan dan jam makan</text>
+    <text x="22" y="181" class="small">Nama makanan</text>
+    <text x="22" y="229" class="small">Kategori dan jam keluhan</text>
+    <text x="22" y="277" class="small">Tindakan yang dicatat</text>
+    <text x="22" y="325" class="small">Catatan tambahan</text>
+    <rect x="22" y="377" width="130" height="44" class="button"/>
+    <text x="68" y="405" class="small">Ubah</text>
+    <rect x="164" y="377" width="130" height="44" class="button"/>
+    <text x="208" y="405" class="small">Hapus</text>
+    <rect x="22" y="446" width="356" height="76" class="box"/>
+    <text x="38" y="474" class="small">Dialog: Hapus catatan?</text>
+    <text x="38" y="501" class="small">Batal / Hapus</text>
+  </g>
+</svg>
