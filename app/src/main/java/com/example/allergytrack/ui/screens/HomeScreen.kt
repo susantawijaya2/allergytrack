@@ -46,7 +46,8 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     onOpenDetail: (Long) -> Unit = {},
     isLoading: Boolean = false,
-    onOpenAccount: () -> Unit = {}
+    onOpenAccount: () -> Unit = {},
+    onOpenInsights: () -> Unit = {}
 ) {
     val recordSnapshot = records.toList()
     val statistics = remember(recordSnapshot) { calculateHomeStatistics(recordSnapshot) }
@@ -63,7 +64,8 @@ fun HomeScreen(
             containerColor = Color.Transparent,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             snackbarHost = { SnackbarHost(snackbar) },
-            bottomBar = { AllergyBottomNavigation(AppTab.HOME, onHome = {}, onJournal = onOpenJournal, onUnavailable = unavailable) }
+            bottomBar = { AllergyBottomNavigation(AppTab.HOME, onHome = {}, onJournal = onOpenJournal,
+                onUnavailable = unavailable, onInsights = onOpenInsights) }
         ) { padding ->
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState())

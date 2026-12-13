@@ -98,7 +98,8 @@ fun JournalScreen(
     onOpenDetail: (Long) -> Unit,
     modifier: Modifier = Modifier,
     isLoading: Boolean = false,
-    todayMillis: Long? = null
+    todayMillis: Long? = null,
+    onInsights: () -> Unit = {}
 ) {
     var search by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf<String?>(null) }
@@ -162,7 +163,8 @@ fun JournalScreen(
                     selected = AppTab.JOURNAL,
                     onHome = onHome,
                     onJournal = {},
-                    onUnavailable = unavailable
+                    onUnavailable = unavailable,
+                    onInsights = onInsights
                 )
             }
         ) { padding ->

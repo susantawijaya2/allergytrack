@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="insights_title">Wawasan</string>
+    <string name="insights_subtitle">Pola dari catatan yang kamu simpan.</string>
+    <string name="insights_empty_title">Belum ada pola yang bisa ditampilkan</string>
+    <string name="insights_empty_body">Tambahkan catatan makanan dan keluhan untuk melihat ringkasanmu.</string>
+    <string name="insights_total">Seluruh catatan</string>
+    <string name="insights_week">7 hari terakhir</string>
+    <string name="insights_week_title">Catatan per hari</string>
+    <string name="insights_week_body">Jumlah catatan pada tujuh hari terakhir, termasuk hari ini.</string>
+    <string name="insights_category_title">Kategori keluhan</string>
+    <string name="insights_food_title">Makanan yang paling sering dicatat</string>
+    <string name="insights_no_food">Belum ada nama makanan</string>
+    <plurals name="insights_food_count">
+        <item quantity="one">Tercatat %d kali</item>
+        <item quantity="other">Tercatat %d kali</item>
+    </plurals>
+    <string name="insights_disclaimer">Ringkasan ini berasal dari catatanmu, bukan diagnosis atau bukti bahwa makanan tertentu menyebabkan alergi.</string>
+</resources>

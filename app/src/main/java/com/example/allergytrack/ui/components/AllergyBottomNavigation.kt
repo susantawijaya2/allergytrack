@@ -35,14 +35,15 @@ import androidx.compose.ui.unit.sp
 import com.example.allergytrack.R
 import com.example.allergytrack.ui.theme.AllergyColors
 
-enum class AppTab { HOME, JOURNAL }
+enum class AppTab { HOME, JOURNAL, INSIGHTS }
 
 @Composable
 fun AllergyBottomNavigation(
     selected: AppTab,
     onHome: () -> Unit,
     onJournal: () -> Unit,
-    onUnavailable: (String) -> Unit
+    onUnavailable: (String) -> Unit,
+    onInsights: () -> Unit = {}
 ) {
     val home = stringResource(R.string.home_nav_home)
     val journal = stringResource(R.string.home_nav_journal)
@@ -57,7 +58,7 @@ fun AllergyBottomNavigation(
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(horizontal = 16.dp, vertical = 7.dp)) {
             Tab(home, R.drawable.ic_home_house, selected == AppTab.HOME, onHome, Modifier.weight(1f))
             Tab(journal, R.drawable.ic_home_book, selected == AppTab.JOURNAL, onJournal, Modifier.weight(1f))
-            Tab(insights, R.drawable.ic_home_insights, false, { onUnavailable(insights) }, Modifier.weight(1f))
+            Tab(insights, R.drawable.ic_home_insights, selected == AppTab.INSIGHTS, onInsights, Modifier.weight(1f))
             Tab(guide, R.drawable.ic_home_guide, false, { onUnavailable(guide) }, Modifier.weight(1f))
         }
     }
