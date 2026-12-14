@@ -39,3 +39,4 @@ Pada tahap UAS, Codex membantu menyusun draf kode dan dokumentasi. Kedua anggota
 # 14 Desember 2026: AI membantu menyesuaikan layar Panduan dan dua artikel dengan Figma; ilustrasi diambil dari aset Figma yang sudah disetujui. Build, tes unit, dan lint dijalankan di komputer; HP belum diuji.
 # 14 Desember 2026: AI membantu membuat layar Pengaturan dan Data & privasi dari Figma serta menghubungkan navigasinya. Build, tes unit, dan lint lulus di komputer. Alur PDF belum tersedia.
 # 14 Desember 2026: AI membantu alur ringkasan konsultasi dan PDF lokal dari rancangan Figma 13/14/27. Pemilihan catatan diuji dengan dua tes unit; penyimpanan PDF pada HP belum diuji.
+# 14 Desember 2026: AI membantu layar profil awal, Profil, daftar perhatian, dan template makanan. Preferensi disimpan lokal per UID; belum ikut sinkronisasi Firestore. Build, 73 tes unit, dan lint lulus di komputer.

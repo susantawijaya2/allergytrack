@@ -26,6 +26,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -35,6 +36,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.allergytrack.data.AllergyDatabase
 import com.example.allergytrack.data.AllergyRecordDao
+import com.example.allergytrack.data.ProfilePreferences
 import com.example.allergytrack.auth.AuthUser
 import com.example.allergytrack.auth.FirebaseSession
 import com.example.allergytrack.reminder.ReminderScheduler
@@ -58,6 +60,9 @@ import com.example.allergytrack.ui.screens.PrivacyScreen
 import com.example.allergytrack.ui.screens.SummarySelectionScreen
 import com.example.allergytrack.ui.screens.SummaryPreviewScreen
 import com.example.allergytrack.ui.screens.SummaryReadyScreen
+import com.example.allergytrack.ui.screens.ProfileSetupScreen
+import com.example.allergytrack.ui.screens.WatchedFoodsScreen
+import com.example.allergytrack.ui.screens.SavedFoodsScreen
 import com.example.allergytrack.ui.theme.AllergyTrackTheme
 import kotlinx.coroutines.launch
 
@@ -121,6 +126,9 @@ private object Destinations {
     const val SUMMARY = "summary"
     const val SUMMARY_PREVIEW = "summary/preview"
     const val SUMMARY_READY = "summary/ready"
+    const val PROFILE_SETUP = "profile/setup"
+    const val WATCHED_FOODS = "profile/watched"
+    const val SAVED_FOODS = "profile/foods"
     const val RECORD_ID = "recordId"
     const val DETAIL = "detail/{$RECORD_ID}"
     const val EDIT = "edit/{$RECORD_ID}"
@@ -152,6 +160,12 @@ fun AllergyTrackApp(
     val entities by recordsFlow.collectAsState(initial = null)
     val allergyRecords = remember(entities) { entities?.map { it.toRecord() } ?: emptyList() }
     val diary: DiaryViewModel = viewModel(key = "diary-${user.uid}") { DiaryViewModel(dao, onLocalCommit) }
+    val context = LocalContext.current
+    val profile = remember(user.uid) { ProfilePreferences(context, user.uid) }
+    val setupDone = remember(user.uid) { profile.isSetupComplete }
+    var nickname by rememberSaveable(user.uid) { mutableStateOf(profile.nickname) }
+    var watchedFoods by rememberSaveable(user.uid) { mutableStateOf(profile.watchedFoods.toList()) }
+    var savedTemplates by remember { mutableStateOf(profile.readTemplates()) }
     val isSaving = diary.isSaving
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -201,11 +215,28 @@ fun AllergyTrackApp(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
-        NavHost(navController = navController, startDestination = Destinations.HOME,
+        NavHost(navController = navController,
+            startDestination = if (setupDone) Destinations.HOME else Destinations.PROFILE_SETUP,
             modifier = Modifier.padding(innerPadding)) {
+            composable(Destinations.PROFILE_SETUP) {
+                ProfileSetupScreen(
+                    initialName = nickname.ifBlank { user.displayName?.substringBefore(' ').orEmpty() },
+                    initialFoods = watchedFoods.toSet(),
+                    onSave = { name, foods ->
+                        profile.save(name, foods)
+                        nickname = name
+                        watchedFoods = foods.toList()
+                        navController.navigate(Destinations.HOME) {
+                            popUpTo(Destinations.PROFILE_SETUP) { inclusive = true }
+                        }
+                    },
+                    onBack = onSignOut
+                )
+            }
             composable(Destinations.HOME) { HomeScreen(
                 records = allergyRecords,
                 isLoading = entities == null,
+                displayName = nickname.ifBlank { user.displayName?.substringBefore(' ').orEmpty() },
                 onAdd = { diary.beginCreate(); navController.navigate(Destinations.FORM) },
                 onOpenJournal = { navController.navigate(Destinations.JOURNAL) },
                 onOpenDetail = { navController.navigate(Destinations.detail(it)) },
@@ -214,13 +245,38 @@ fun AllergyTrackApp(
                 onOpenGuide = { navController.navigate(Destinations.GUIDE) { launchSingleTop = true } }
             ) }
             composable(Destinations.ACCOUNT) {
-                AccountScreen(user.displayName, user.email,
+                AccountScreen(nickname.ifBlank { user.displayName.orEmpty() }, user.email,
                     onBack = { navController.popBackStack() },
-                    onSignOut = { if (!isSaving && !isSigningOut) onSignOut() },
-                    isSigningOut = isSigningOut || isSaving,
                     syncStatus = syncStatus, onSync = onSync, isSyncing = isSyncing,
-                    onOpenReminder = { navController.navigate(Destinations.REMINDER) },
-                    onOpenSettings = { navController.navigate(Destinations.SETTINGS) })
+                    onWatchedFoods = { navController.navigate(Destinations.WATCHED_FOODS) },
+                    onSavedFoods = { navController.navigate(Destinations.SAVED_FOODS) },
+                    onSettings = { navController.navigate(Destinations.SETTINGS) },
+                    onSummary = { navController.navigate(Destinations.SUMMARY) })
+            }
+            composable(Destinations.WATCHED_FOODS) {
+                WatchedFoodsScreen(watchedFoods.toSet(),
+                    onBack = { navController.popBackStack() },
+                    onSave = { foods ->
+                        profile.saveWatchedFoods(foods)
+                        watchedFoods = foods.toList()
+                        navController.popBackStack()
+                    })
+            }
+            composable(Destinations.SAVED_FOODS) {
+                SavedFoodsScreen(
+                    records = allergyRecords,
+                    savedTemplates = savedTemplates,
+                    onSaveTemplate = {
+                        profile.saveTemplate(it)
+                        savedTemplates = profile.readTemplates()
+                    },
+                    onUse = { name ->
+                        diary.beginCreate()
+                        diary.updateForm(diary.formState.copy(namaMakanan = name))
+                        navController.navigate(Destinations.FORM)
+                    },
+                    onBack = { navController.popBackStack() }
+                )
             }
             composable(Destinations.REMINDER) {
                 ReminderScreen(uid = user.uid, onBack = { navController.popBackStack() })

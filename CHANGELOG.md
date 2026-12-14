@@ -71,3 +71,9 @@ Pengujian build dan uji pada perangkat dicatat terpisah. Kode ini adalah draf im
 - Menambahkan pemilihan rentang tanggal dan kategori, pratinjau berdasarkan catatan nyata, dan layar ringkasan siap sesuai rancangan 13, 14, dan 27.
 - Menyimpan PDF melalui pemilih dokumen Android serta membagikan ringkasan teks lewat menu berbagi.
 - Menghubungkan tombol ringkasan dari Wawasan dan Data & privasi. Dua tes seleksi catatan lulus.
+
+## UAS - profil dan pilihan makanan (14 Desember 2026)
+
+- Menambahkan profil awal setelah login pertama, nama panggilan, dan daftar makanan yang diperhatikan sesuai rancangan 03 dan 21.
+- Menata ulang Profil sesuai rancangan 17 dan menghubungkan seluruh menu ke layar yang tersedia.
+- Menambahkan daftar makanan tersimpan dan template lokal per akun sesuai rancangan 18. Penggunaan template saat ini mengisi nama makanan.

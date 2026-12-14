@@ -45,6 +45,7 @@ fun HomeScreen(
     onOpenDetail: (Long) -> Unit = {},
     isLoading: Boolean = false,
     onOpenAccount: () -> Unit = {},
+    displayName: String? = null,
     onOpenInsights: () -> Unit = {},
     onOpenGuide: () -> Unit = {}
 ) {
@@ -69,7 +70,8 @@ fun HomeScreen(
                             .padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 24.dp)
                     ) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text(stringResource(R.string.home_greeting), Modifier.weight(1f),
+                            Text(displayName?.takeIf { it.isNotBlank() }?.let { "Halo, " + it }
+                                ?: stringResource(R.string.home_greeting), Modifier.weight(1f),
                                 style = MaterialTheme.typography.titleLarge, color = Color.White)
                             val profile = stringResource(R.string.home_profile)
                             IconButton(
