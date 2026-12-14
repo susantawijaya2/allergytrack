@@ -65,3 +65,9 @@ Pengujian build dan uji pada perangkat dicatat terpisah. Kode ini adalah draf im
 - Menambahkan layar Pengaturan dan Data & privasi dari rancangan 19 dan 28.
 - Menghubungkan Profil ke Pengaturan, Pengaturan ke Pengingat/Data & privasi, dan tombol keluar ke alur akun yang sudah ada.
 - Memakai dua ilustrasi yang sudah ada di Figma; alur pembuatan PDF masih tahap berikutnya.
+
+## UAS - ringkasan konsultasi (14 Desember 2026)
+
+- Menambahkan pemilihan rentang tanggal dan kategori, pratinjau berdasarkan catatan nyata, dan layar ringkasan siap sesuai rancangan 13, 14, dan 27.
+- Menyimpan PDF melalui pemilih dokumen Android serta membagikan ringkasan teks lewat menu berbagi.
+- Menghubungkan tombol ringkasan dari Wawasan dan Data & privasi. Dua tes seleksi catatan lulus.

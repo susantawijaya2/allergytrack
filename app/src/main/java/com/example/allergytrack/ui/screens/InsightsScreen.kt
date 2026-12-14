@@ -35,6 +35,7 @@ import com.example.allergytrack.model.AllergyRecord
 import com.example.allergytrack.ui.components.AllergyBottomNavigation
 import com.example.allergytrack.ui.components.AllergyCard
 import com.example.allergytrack.ui.components.AllergyScreenBackground
+import com.example.allergytrack.ui.components.AllergyPrimaryButton
 import com.example.allergytrack.ui.components.AppTab
 import com.example.allergytrack.ui.theme.AllergyColors
 import com.example.allergytrack.ui.theme.AllergyTrackTheme
@@ -51,7 +52,8 @@ fun InsightsScreen(
     onHome: () -> Unit,
     onJournal: () -> Unit,
     isLoading: Boolean = false,
-    onGuide: () -> Unit = {}
+    onGuide: () -> Unit = {},
+    onSummary: () -> Unit = {}
 ) {
     val stats = calculateInsights(records)
     AllergyScreenBackground {
@@ -131,6 +133,7 @@ fun InsightsScreen(
                             stats.frequentFoodCount, stats.frequentFoodCount),
                             style = MaterialTheme.typography.bodySmall, color = AllergyColors.Muted)
                     }
+                    AllergyPrimaryButton("Buat ringkasan konsultasi", onSummary, Modifier.fillMaxWidth())
                 }
                 Text(stringResource(R.string.insights_disclaimer), style = MaterialTheme.typography.bodySmall,
                     color = AllergyColors.Muted)

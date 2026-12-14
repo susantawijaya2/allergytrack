@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
@@ -54,6 +55,9 @@ import com.example.allergytrack.ui.screens.AccountScreen
 import com.example.allergytrack.ui.screens.ReminderScreen
 import com.example.allergytrack.ui.screens.SettingsScreen
 import com.example.allergytrack.ui.screens.PrivacyScreen
+import com.example.allergytrack.ui.screens.SummarySelectionScreen
+import com.example.allergytrack.ui.screens.SummaryPreviewScreen
+import com.example.allergytrack.ui.screens.SummaryReadyScreen
 import com.example.allergytrack.ui.theme.AllergyTrackTheme
 import kotlinx.coroutines.launch
 
@@ -114,6 +118,9 @@ private object Destinations {
     const val REMINDER = "reminder"
     const val SETTINGS = "settings"
     const val PRIVACY = "privacy"
+    const val SUMMARY = "summary"
+    const val SUMMARY_PREVIEW = "summary/preview"
+    const val SUMMARY_READY = "summary/ready"
     const val RECORD_ID = "recordId"
     const val DETAIL = "detail/{$RECORD_ID}"
     const val EDIT = "edit/{$RECORD_ID}"
@@ -151,6 +158,9 @@ fun AllergyTrackApp(
     val currentRoute = backStackEntry?.destination?.route
     val snackbarHostState = remember { SnackbarHostState() }
     val noticeScope = rememberCoroutineScope()
+    var summaryStartKey by rememberSaveable { mutableStateOf("") }
+    var summaryEndKey by rememberSaveable { mutableStateOf("") }
+    var summaryCategory by rememberSaveable { mutableStateOf<String?>(null) }
 
     LaunchedEffect(diary.saveResult) {
         val result = diary.saveResult ?: return@LaunchedEffect
@@ -226,7 +236,31 @@ fun AllergyTrackApp(
             composable(Destinations.PRIVACY) {
                 PrivacyScreen(
                     onBack = { navController.popBackStack() },
-                    onSummary = { navController.navigate(Destinations.INSIGHTS) }
+                    onSummary = { navController.navigate(Destinations.SUMMARY) }
+                )
+            }
+            composable(Destinations.SUMMARY) {
+                SummarySelectionScreen(allergyRecords,
+                    onBack = { navController.popBackStack() },
+                    onPreview = { start, end, category ->
+                        summaryStartKey = start
+                        summaryEndKey = end
+                        summaryCategory = category
+                        navController.navigate(Destinations.SUMMARY_PREVIEW)
+                    })
+            }
+            composable(Destinations.SUMMARY_PREVIEW) {
+                SummaryPreviewScreen(allergyRecords, summaryStartKey, summaryEndKey, summaryCategory,
+                    onBack = { navController.popBackStack() },
+                    onSaved = { navController.navigate(Destinations.SUMMARY_READY) })
+            }
+            composable(Destinations.SUMMARY_READY) {
+                SummaryReadyScreen(
+                    onInsights = { navController.navigate(Destinations.INSIGHTS) {
+                        popUpTo(Destinations.HOME)
+                        launchSingleTop = true
+                    } },
+                    onPreview = { navController.popBackStack() }
                 )
             }
             composable(Destinations.FORM) { DiaryFormScreen(
@@ -259,7 +293,8 @@ fun AllergyTrackApp(
                     launchSingleTop = true
                 } },
                 onJournal = { navController.navigate(Destinations.JOURNAL) { launchSingleTop = true } },
-                onGuide = { navController.navigate(Destinations.GUIDE) { launchSingleTop = true } }
+                onGuide = { navController.navigate(Destinations.GUIDE) { launchSingleTop = true } },
+                onSummary = { navController.navigate(Destinations.SUMMARY) }
             ) }
             composable(Destinations.GUIDE) { GuideScreen(
                 onHome = { navController.navigate(Destinations.HOME) {

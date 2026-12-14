@@ -5,7 +5,7 @@ Tanggal pemeriksaan: 13–14 Desember 2026 (WIB). Seluruh hasil di bawah berasal
 | Pemeriksaan | Hasil | Batas hasil |
 | --- | --- | --- |
 | `:app:assembleDebug` | Lulus, 14 Desember | APK debug terbangun; bukan bukti aplikasi berjalan di perangkat. |
-| `:app:testDebugUnitTest` | 71 tes lulus, 14 Desember | Mencakup validasi tanggal/jam, kalender dan judul tanggal, ringkasan, Room/migrasi, sinkronisasi termasuk penghapusan cloud bersamaan dengan edit lokal, dan jadwal pengingat. |
+| `:app:testDebugUnitTest` | 73 tes lulus, 14 Desember | Mencakup validasi tanggal/jam, kalender dan judul tanggal, pemilihan ringkasan konsultasi, Room/migrasi, sinkronisasi termasuk penghapusan cloud bersamaan dengan edit lokal, dan jadwal pengingat. |
 | `:app:assembleDebugAndroidTest` | Lulus, 13 Desember | APK tes UI/instrumentasi hanya dikompilasi, belum dijalankan. |
 | `:app:lintDebug` | 0 error, 24 warning, 14 Desember | Warning yang tersisa tidak memblokir build; perlu ditinjau sebelum rilis. |
 | `npm test` di `tools/firestore-tests` | 8 tes aturan Firestore emulator lulus, 13 Desember | Emulator lokal; tidak memverifikasi aturan produksi atau sinkronisasi dua HP. |
