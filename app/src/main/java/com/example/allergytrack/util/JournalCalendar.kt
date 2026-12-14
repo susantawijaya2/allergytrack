@@ -53,6 +53,20 @@ fun journalRecordDayKey(
     return calendarDayKey(parsed.time, zone)
 }
 
+/** Localized heading for a selected calendar day without a redundant year. */
+fun formatJournalCalendarDate(dateKey: String): String? {
+    val utc = TimeZone.getTimeZone("UTC")
+    val parser = SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).apply {
+        isLenient = false
+        timeZone = utc
+    }
+    val position = ParsePosition(0)
+    val date = parser.parse(dateKey, position) ?: return null
+    if (position.index != dateKey.length) return null
+    return SimpleDateFormat("EEEE, d MMMM", IndonesianCalendarLocale).apply { timeZone = utc }
+        .format(date).replaceFirstChar { it.titlecase(IndonesianCalendarLocale) }
+}
+
 /** Monday-first month grid. Blank slots are null; future dates remain present but unselectable. */
 fun buildJournalCalendarMonth(
     monthIndex: Int,

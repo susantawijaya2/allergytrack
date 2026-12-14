@@ -2,6 +2,7 @@ package com.example.allergytrack.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -80,6 +82,7 @@ import com.example.allergytrack.util.JournalSort
 import com.example.allergytrack.util.buildJournalCalendarMonth
 import com.example.allergytrack.util.calendarDayKey
 import com.example.allergytrack.util.calendarMonthIndex
+import com.example.allergytrack.util.formatJournalCalendarDate
 import com.example.allergytrack.util.journalRecordDayKey
 import com.example.allergytrack.util.queryJournalRecords
 import java.util.Calendar
@@ -227,13 +230,13 @@ fun JournalScreen(
                 }
                 item(key = "view-tabs") {
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
-                            .background(Color.White).padding(4.dp)
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(35.dp)
                     ) {
                         JournalViewTab(stringResource(R.string.journal_view_list), !showCalendar,
-                            Modifier.weight(1f).testTag("journal-tab-list")) { showCalendar = false }
+                            Modifier.widthIn(min = 75.dp).testTag("journal-tab-list")) { showCalendar = false }
                         JournalViewTab(stringResource(R.string.journal_view_calendar), showCalendar,
-                            Modifier.weight(1f).testTag("journal-tab-calendar")) { showCalendar = true }
+                            Modifier.widthIn(min = 90.dp).testTag("journal-tab-calendar")) { showCalendar = true }
                     }
                 }
                 if (showCalendar) {
@@ -256,21 +259,20 @@ fun JournalScreen(
                     Row(Modifier.fillMaxWidth().padding(top = 18.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             if (showCalendar) {
-                                selectedDay?.let { stringResource(R.string.journal_calendar_date_heading, it.dayOfMonth ?: 0, month.title) }
+                                selectedDay?.dateKey?.let(::formatJournalCalendarDate)
                                     ?: stringResource(R.string.journal_calendar_pick_day)
                             } else stringResource(R.string.journal_list_title),
                             style = MaterialTheme.typography.titleLarge,
                             modifier = Modifier.weight(1f)
                         )
-                        Text(
-                            if (isLoading) stringResource(R.string.home_loading)
-                            else {
-                                val count = if (showCalendar) calendarRecords.size else shown.size
-                                pluralStringResource(R.plurals.journal_count, count, count)
-                            },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = AllergyColors.Muted
-                        )
+                        if (!showCalendar) {
+                            Text(
+                                if (isLoading) stringResource(R.string.home_loading)
+                                else pluralStringResource(R.plurals.journal_count, shown.size, shown.size),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = AllergyColors.Muted
+                            )
+                        }
                     }
                 }
                 if (isLoading) {
@@ -292,7 +294,7 @@ fun JournalScreen(
                         }
                     } else {
                         items(calendarRecords, key = { it.id }) { record ->
-                            JournalRecordCard(record) { onOpenDetail(record.id) }
+                            JournalRecordCard(record, calendarStyle = true) { onOpenDetail(record.id) }
                         }
                     }
                 } else if (shown.isEmpty()) {
@@ -340,16 +342,19 @@ fun JournalScreen(
 
 @Composable
 private fun JournalViewTab(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(100.dp)
     Box(
-        modifier.height(44.dp).clip(RoundedCornerShape(16.dp))
-            .background(if (selected) AllergyColors.Primary else Color.Transparent)
-            .selectable(selected = selected, role = Role.Tab, onClick = onClick),
+        modifier.height(44.dp).clip(shape)
+            .background(if (selected) AllergyColors.Primary else Color.White)
+            .border(1.dp, if (selected) AllergyColors.Primary else AllergyColors.ControlBorder, shape)
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
             label,
             style = MaterialTheme.typography.labelLarge,
-            color = if (selected) Color.White else AllergyColors.Muted
+            color = if (selected) Color.White else AllergyColors.Ink
         )
     }
 }
@@ -363,7 +368,7 @@ private fun JournalLoading() {
 }
 
 @Composable
-private fun JournalRecordCard(record: AllergyRecord, onClick: () -> Unit) {
+private fun JournalRecordCard(record: AllergyRecord, calendarStyle: Boolean = false, onClick: () -> Unit) {
     val accent = when (record.kategoriKeluhan.substringBefore('(').trim()) {
         AllergyCategories.KULIT -> AllergyColors.JournalPink
         AllergyCategories.PENCERNAAN -> AllergyColors.JournalPeach
@@ -382,11 +387,22 @@ private fun JournalRecordCard(record: AllergyRecord, onClick: () -> Unit) {
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(record.namaMakanan, style = MaterialTheme.typography.titleMedium, color = AllergyColors.Ink)
-                Text(stringResource(R.string.journal_card_time, record.jamMakan, record.jamKeluhan),
+                Text(stringResource(if (calendarStyle) R.string.journal_calendar_card_time else R.string.journal_card_time,
+                    record.jamMakan, record.jamKeluhan),
                     style = MaterialTheme.typography.bodySmall, color = AllergyColors.Muted)
-                Surface(shape = RoundedCornerShape(12.dp), color = accent) {
-                    Text(record.kategoriKeluhan, modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                        style = MaterialTheme.typography.labelSmall, color = AllergyColors.Ink)
+                if (calendarStyle) {
+                    Text(
+                        if (record.catatanTambahan.isBlank()) record.kategoriKeluhan
+                        else stringResource(R.string.journal_calendar_card_summary,
+                            record.kategoriKeluhan, record.catatanTambahan),
+                        style = MaterialTheme.typography.bodySmall, color = AllergyColors.Ink,
+                        maxLines = 2
+                    )
+                } else {
+                    Surface(shape = RoundedCornerShape(12.dp), color = accent) {
+                        Text(record.kategoriKeluhan, modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                            style = MaterialTheme.typography.labelSmall, color = AllergyColors.Ink)
+                    }
                 }
             }
         }

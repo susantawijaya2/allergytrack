@@ -46,3 +46,10 @@ Pengujian build dan uji pada perangkat dicatat terpisah. Kode ini adalah draf im
 
 - Menolak jam makan dan jam keluhan yang bukan format 24 jam `HH:mm` atau di luar rentang waktu.
 - Menyamakan validasi langkah pertama form dengan validasi saat menyimpan catatan.
+
+## UAS - penyelarasan kalender dengan Figma (14 Desember 2026)
+
+- Memisahkan tab Daftar/Kalender dan memberi garis tepi pada setiap kotak tanggal seperti rancangan Figma.
+- Merapatkan panel kalender; tanggal mendatang tetap abu-abu dan tidak dapat dipilih.
+- Menampilkan nama hari pada judul tanggal terpilih, sambil mempertahankan navigasi bulan dan tanggal berdasarkan waktu perangkat.
+- Menata teks kartu kejadian pada kalender agar waktu dan ringkasan keluhan mengikuti hierarki rancangan.

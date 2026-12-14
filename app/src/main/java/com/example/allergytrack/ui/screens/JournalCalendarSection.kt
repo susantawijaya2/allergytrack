@@ -50,7 +50,7 @@ fun JournalCalendarSection(
     AllergyCard(Modifier.fillMaxWidth()) {
         Column(
             Modifier.fillMaxWidth().padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(month.title, style = MaterialTheme.typography.titleMedium,
@@ -68,7 +68,7 @@ fun JournalCalendarSection(
             }
             Row(Modifier.fillMaxWidth()) {
                 weekdays.forEach { weekday ->
-                    Box(Modifier.weight(1f).height(28.dp), contentAlignment = Alignment.Center) {
+                    Box(Modifier.weight(1f).height(20.dp), contentAlignment = Alignment.Center) {
                         Text(weekday, style = MaterialTheme.typography.labelSmall, color = AllergyColors.Muted)
                     }
                 }
@@ -76,21 +76,20 @@ fun JournalCalendarSection(
             month.weeks.forEach { week ->
                 Row(Modifier.fillMaxWidth()) {
                     week.forEach { cell ->
-                        Box(Modifier.weight(1f).height(50.dp), contentAlignment = Alignment.Center) {
+                        Box(Modifier.weight(1f).height(46.dp), contentAlignment = Alignment.Center) {
                             if (cell.dateKey != null) {
                                 CalendarDay(cell, month.title, selectedDateKey == cell.dateKey) {
                                     onSelectDate(cell.dateKey)
                                 }
+                            } else {
+                                Box(Modifier.fillMaxSize().padding(1.dp)
+                                    .clip(RoundedCornerShape(12.dp)).background(Color.White)
+                                    .border(1.dp, AllergyColors.ControlBorder, RoundedCornerShape(12.dp)))
                             }
                         }
                     }
                 }
             }
-            Text(
-                stringResource(R.string.journal_calendar_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = AllergyColors.Muted
-            )
         }
     }
 }
@@ -105,13 +104,13 @@ private fun CalendarArrow(
     IconButton(
         onClick = onClick,
         enabled = enabled,
-        modifier = Modifier.size(48.dp).clip(CircleShape).background(AllergyColors.SurfaceSoft)
+        modifier = Modifier.size(32.dp).clip(CircleShape)
     ) {
         Icon(
             painterResource(R.drawable.ic_journal_back),
             contentDescription = description,
             modifier = Modifier.size(20.dp).then(if (turnRight) Modifier.rotate(180f) else Modifier),
-            tint = if (enabled) AllergyColors.Ink else AllergyColors.Muted.copy(alpha = 0.45f)
+            tint = if (enabled) AllergyColors.Muted else AllergyColors.Muted.copy(alpha = 0.45f)
         )
     }
 }
@@ -126,13 +125,13 @@ private fun CalendarDay(
     val day = cell.dayOfMonth ?: return
     val dateKey = cell.dateKey ?: return
     val background = when {
-        cell.isFuture -> AllergyColors.SurfaceSoft
+        cell.isFuture -> AllergyColors.Border
         selected -> AllergyColors.Primary
         cell.isToday -> AllergyColors.PrimaryContainer
         else -> Color.White
     }
     val foreground = when {
-        cell.isFuture -> Color(0xFFA3A1AD)
+        cell.isFuture -> AllergyColors.Muted
         selected -> Color.White
         else -> AllergyColors.Ink
     }
@@ -141,17 +140,18 @@ private fun CalendarDay(
         day, monthTitle
     )
     Box(
-        Modifier.fillMaxWidth().height(48.dp)
+        Modifier.fillMaxWidth().height(46.dp)
             .clickable(enabled = !cell.isFuture, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = description }
             .testTag("journal-calendar-day-$dateKey"),
         contentAlignment = Alignment.Center
     ) {
         Column(
-            Modifier.fillMaxSize().padding(horizontal = 2.dp, vertical = 2.dp)
-                .clip(RoundedCornerShape(14.dp))
+            Modifier.fillMaxSize().padding(1.dp)
+                .clip(RoundedCornerShape(12.dp))
                 .background(background)
-                .then(if (cell.isToday && !selected) Modifier.border(1.dp, AllergyColors.Primary, RoundedCornerShape(14.dp)) else Modifier),
+                .border(1.dp, if (selected || cell.isToday) AllergyColors.Primary else AllergyColors.ControlBorder,
+                    RoundedCornerShape(12.dp)),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {

@@ -4,6 +4,7 @@ import com.example.allergytrack.model.AllergyRecord
 import com.example.allergytrack.util.buildJournalCalendarMonth
 import com.example.allergytrack.util.calendarDayKey
 import com.example.allergytrack.util.calendarMonthIndex
+import com.example.allergytrack.util.formatJournalCalendarDate
 import com.example.allergytrack.util.journalRecordDayKey
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -77,5 +78,10 @@ class JournalCalendarTest {
         val month = buildJournalCalendarMonth(calendarMonthIndex(instant, jakarta), emptyList(), instant, jakarta)
         assertTrue(month.weeks.flatten().first { it.dayOfMonth == 13 }.isToday)
         assertTrue(month.weeks.flatten().first { it.dayOfMonth == 14 }.isFuture)
+    }
+
+    @Test fun selectedDayHeadingIncludesWeekdayWithoutTheYear() {
+        assertEquals("Minggu, 6 Desember", formatJournalCalendarDate("2026-12-06"))
+        assertNull(formatJournalCalendarDate("2026-02-31"))
     }
 }
