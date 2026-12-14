@@ -53,3 +53,9 @@ Pengujian build dan uji pada perangkat dicatat terpisah. Kode ini adalah draf im
 - Merapatkan panel kalender; tanggal mendatang tetap abu-abu dan tidak dapat dipilih.
 - Menampilkan nama hari pada judul tanggal terpilih, sambil mempertahankan navigasi bulan dan tanggal berdasarkan waktu perangkat.
 - Menata teks kartu kejadian pada kalender agar waktu dan ringkasan keluhan mengikuti hierarki rancangan.
+
+## UAS - Panduan sesuai Figma (14 Desember 2026)
+
+- Menyusun ulang layar Panduan sebagai hero dan tiga kartu artikel sesuai rancangan 15.
+- Menambahkan layar artikel membuat diary dan membaca label makanan sesuai rancangan 16 dan 30.
+- Memakai empat ilustrasi yang sudah ada di file Figma; tidak membuat ilustrasi baru.

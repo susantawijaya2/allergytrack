@@ -47,6 +47,8 @@ import com.example.allergytrack.ui.screens.HomeScreen
 import com.example.allergytrack.ui.screens.JournalScreen
 import com.example.allergytrack.ui.screens.InsightsScreen
 import com.example.allergytrack.ui.screens.GuideScreen
+import com.example.allergytrack.ui.screens.GuideArticle
+import com.example.allergytrack.ui.screens.GuideArticleScreen
 import com.example.allergytrack.ui.screens.RecordDetailScreen
 import com.example.allergytrack.ui.screens.AccountScreen
 import com.example.allergytrack.ui.screens.ReminderScreen
@@ -104,6 +106,8 @@ private object Destinations {
     const val JOURNAL = "journal"
     const val INSIGHTS = "insights"
     const val GUIDE = "guide"
+    const val GUIDE_DIARY = "guide/diary"
+    const val GUIDE_LABEL = "guide/label"
     const val ACCOUNT = "account"
     const val REMINDER = "reminder"
     const val RECORD_ID = "recordId"
@@ -244,8 +248,16 @@ fun AllergyTrackApp(
                     launchSingleTop = true
                 } },
                 onJournal = { navController.navigate(Destinations.JOURNAL) { launchSingleTop = true } },
-                onInsights = { navController.navigate(Destinations.INSIGHTS) { launchSingleTop = true } }
+                onInsights = { navController.navigate(Destinations.INSIGHTS) { launchSingleTop = true } },
+                onDiaryArticle = { navController.navigate(Destinations.GUIDE_DIARY) },
+                onLabelArticle = { navController.navigate(Destinations.GUIDE_LABEL) }
             ) }
+            composable(Destinations.GUIDE_DIARY) {
+                GuideArticleScreen(GuideArticle.DIARY) { navController.popBackStack() }
+            }
+            composable(Destinations.GUIDE_LABEL) {
+                GuideArticleScreen(GuideArticle.LABEL) { navController.popBackStack() }
+            }
             composable(
                 Destinations.DETAIL,
                 arguments = listOf(navArgument(Destinations.RECORD_ID) { type = NavType.LongType })
