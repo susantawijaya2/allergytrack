@@ -69,4 +69,24 @@ class AllergyValidatorTest {
         assertFalse(invalidAccepted)
         assertEquals("Tanggal paparan tidak valid", invalid.tanggalError)
     }
+
+    @Test fun malformedClockTimesAreRejectedAndCorrectedValuesClearErrors() {
+        val now = millis("2026-12-13 12:00")
+        for (time in listOf("24:00", "09:60", "9:05", "pagi")) {
+            val (meal, mealAccepted) = AllergyValidator.validate(form("13 Des 2026").copy(jamMakan = time), now, jakarta)
+            assertFalse(mealAccepted)
+            assertEquals("Jam makan tidak valid", meal.jamMakanError)
+
+            val (symptom, symptomAccepted) = AllergyValidator.validate(form("13 Des 2026").copy(jamKeluhan = time), now, jakarta)
+            assertFalse(symptomAccepted)
+            assertEquals("Jam keluhan tidak valid", symptom.jamKeluhanError)
+        }
+        val (corrected, accepted) = AllergyValidator.validate(
+            form("13 Des 2026").copy(jamMakanError = "Jam makan tidak valid", jamKeluhanError = "Jam keluhan tidak valid"),
+            now, jakarta
+        )
+        assertTrue(accepted)
+        assertNull(corrected.jamMakanError)
+        assertNull(corrected.jamKeluhanError)
+    }
 }

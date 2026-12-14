@@ -41,3 +41,8 @@ Pengujian build dan uji pada perangkat dicatat terpisah. Kode ini adalah draf im
 
 - Menonaktifkan backup sistem dan mengecualikan data aplikasi dari cloud backup serta transfer perangkat Android.
 - Mendokumentasikan bahwa pemulihan antar-HP bergantung pada sinkronisasi Firestore; catatan offline yang belum terkirim tetap hanya ada di perangkat asal.
+
+## UAS - validasi jam catatan (14 Desember 2026)
+
+- Menolak jam makan dan jam keluhan yang bukan format 24 jam `HH:mm` atau di luar rentang waktu.
+- Menyamakan validasi langkah pertama form dengan validasi saat menyimpan catatan.

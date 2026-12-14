@@ -86,10 +86,6 @@ fun DiaryFormScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val foodRequired = stringResource(R.string.diary_form_food_required)
-    val foodShort = stringResource(R.string.diary_form_food_short)
-    val dateRequired = stringResource(R.string.diary_form_date_required)
-    val mealTimeRequired = stringResource(R.string.diary_form_meal_time_required)
     var step by rememberSaveable(isEditing) { mutableIntStateOf(1) }
     var showDatePicker by remember { mutableStateOf(false) }
     var showMealTimePicker by remember { mutableStateOf(false) }
@@ -326,14 +322,10 @@ fun DiaryFormScreen(
                         ),
                         onClick = {
                             if (step == 1) {
-                                val nameError = when {
-                                    formState.namaMakanan.isBlank() -> foodRequired
-                                    formState.namaMakanan.trim().length < 2 -> foodShort
-                                    else -> null
-                                }
-                                val dateError = if (formState.tanggalPaparan.isBlank()) dateRequired
-                                    else AllergyValidator.validate(formState).first.tanggalError
-                                val timeError = if (formState.jamMakan.isBlank()) mealTimeRequired else null
+                                val checked = AllergyValidator.validate(formState).first
+                                val nameError = checked.namaMakananError
+                                val dateError = checked.tanggalError
+                                val timeError = checked.jamMakanError
                                 onFormStateChange(formState.copy(
                                     namaMakananError = nameError,
                                     tanggalError = dateError,

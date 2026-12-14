@@ -25,8 +25,4 @@
     <string name="diary_form_choose_meal_time">Pilih jam makan</string>
     <string name="diary_form_choose_symptom_time">Pilih jam keluhan muncul</string>
     <string name="diary_form_confirm">Pilih</string>
-    <string name="diary_form_food_required">Nama makanan wajib diisi</string>
-    <string name="diary_form_food_short">Nama makanan minimal 2 karakter</string>
-    <string name="diary_form_date_required">Tanggal paparan wajib diisi</string>
-    <string name="diary_form_meal_time_required">Jam makan wajib diisi</string>
 </resources>

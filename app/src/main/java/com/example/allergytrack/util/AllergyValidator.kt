@@ -4,6 +4,7 @@ import com.example.allergytrack.model.AllergyFormState
 import java.util.TimeZone
 
 object AllergyValidator {
+    private val validTime = Regex("^(?:[01][0-9]|2[0-3]):[0-5][0-9]$")
 
     fun validate(
         state: AllergyFormState,
@@ -17,14 +18,22 @@ object AllergyValidator {
             dateKey > calendarDayKey(nowMillis, zone) -> "Tanggal paparan tidak boleh di masa depan"
             else -> null
         }
-        val jamMakanErr = if (state.jamMakan.isBlank()) "Jam makan wajib diisi" else null
+        val jamMakanErr = when {
+            state.jamMakan.isBlank() -> "Jam makan wajib diisi"
+            !validTime.matches(state.jamMakan.trim()) -> "Jam makan tidak valid"
+            else -> null
+        }
         val namaMakananErr = when {
             state.namaMakanan.isBlank() -> "Nama makanan wajib diisi"
             state.namaMakanan.trim().length < 2 -> "Nama makanan minimal 2 karakter"
             else -> null
         }
         val kategoriErr = if (state.kategoriKeluhan.isBlank()) "Kategori keluhan wajib dipilih" else null
-        val jamKeluhanErr = if (state.jamKeluhan.isBlank()) "Jam keluhan wajib diisi" else null
+        val jamKeluhanErr = when {
+            state.jamKeluhan.isBlank() -> "Jam keluhan wajib diisi"
+            !validTime.matches(state.jamKeluhan.trim()) -> "Jam keluhan tidak valid"
+            else -> null
+        }
 
         val isValid = (tanggalErr == null) &&
                 (jamMakanErr == null) &&
