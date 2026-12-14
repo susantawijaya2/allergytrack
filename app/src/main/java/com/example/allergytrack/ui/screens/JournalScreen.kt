@@ -1,6 +1,7 @@
 package com.example.allergytrack.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -58,6 +59,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -145,6 +147,8 @@ fun JournalScreen(
     }
     val activeFilterCount = (if (category == null) 0 else 1) +
         (if (period == JournalPeriod.ALL) 0 else 1) + (if (sort == JournalSort.NEWEST) 0 else 1)
+    val noRecords = !isLoading && records.isEmpty()
+    val noSearchResults = !isLoading && !showCalendar && records.isNotEmpty() && shown.isEmpty()
     AllergyScreenBackground(modifier) {
         Scaffold(
             containerColor = Color.Transparent,
@@ -167,9 +171,12 @@ fun JournalScreen(
                 item(key = "header") {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(stringResource(if (showCalendar) R.string.journal_calendar_title else R.string.journal_title),
+                            Text(if (noRecords || noSearchResults) "Jurnal kejadian"
+                                else stringResource(if (showCalendar) R.string.journal_calendar_title else R.string.journal_title),
                                 style = MaterialTheme.typography.headlineSmall, color = Color.White)
-                            Text(stringResource(if (showCalendar) R.string.journal_calendar_subtitle else R.string.journal_subtitle),
+                            Text(if (noRecords) "Catatan pertamamu dimulai di sini."
+                                else if (noSearchResults) "Cari makanan yang kamu ingat."
+                                else stringResource(if (showCalendar) R.string.journal_calendar_subtitle else R.string.journal_subtitle),
                                 style = MaterialTheme.typography.bodyMedium, color = Color.White)
                         }
                         IconButton(onClick = onAdd,
@@ -179,7 +186,7 @@ fun JournalScreen(
                         }
                     }
                 }
-                if (!showCalendar) item(key = "search") {
+                if (!showCalendar && !noRecords) item(key = "search") {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         OutlinedTextField(
                             value = search,
@@ -228,7 +235,7 @@ fun JournalScreen(
                         }
                     }
                 }
-                item(key = "view-tabs") {
+                if (!noRecords && !noSearchResults) item(key = "view-tabs") {
                     Row(
                         Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(35.dp)
@@ -255,7 +262,7 @@ fun JournalScreen(
                         )
                     }
                 }
-                item(key = "list-heading") {
+                if (!noRecords && !noSearchResults) item(key = "list-heading") {
                     Row(Modifier.fillMaxWidth().padding(top = 18.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             if (showCalendar) {
@@ -298,7 +305,13 @@ fun JournalScreen(
                         }
                     }
                 } else if (shown.isEmpty()) {
-                    item(key = "empty") { JournalEmpty(records.isEmpty(), onAdd) }
+                    item(key = "empty") {
+                        JournalEmpty(noRecords, search, onAdd, onClearSearch = {
+                            search = ""
+                            category = null
+                            periodName = JournalPeriod.ALL.name
+                        })
+                    }
                 } else {
                     shown.groupBy { it.tanggalPaparan }.forEach { (date, dayRecords) ->
                         item(key = "date-$date") {
@@ -410,31 +423,27 @@ private fun JournalRecordCard(record: AllergyRecord, calendarStyle: Boolean = fa
 }
 
 @Composable
-private fun JournalEmpty(noRecords: Boolean, onAdd: () -> Unit) {
-    AllergyCard(Modifier.fillMaxWidth()) {
-        Column(
-            Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 32.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Box(Modifier.size(90.dp).clip(CircleShape).background(AllergyColors.JournalLavender), contentAlignment = Alignment.Center) {
-                Icon(painterResource(R.drawable.ic_home_book), contentDescription = null,
-                    modifier = Modifier.size(42.dp), tint = AllergyColors.Primary)
-            }
-            Text(
-                stringResource(if (noRecords) R.string.journal_empty_title else R.string.journal_no_results),
-                style = MaterialTheme.typography.headlineSmall
-            )
-            Text(
-                stringResource(if (noRecords) R.string.journal_empty_body else R.string.journal_no_results_body),
-                style = MaterialTheme.typography.bodyMedium,
-                color = AllergyColors.Muted
-            )
-            if (noRecords) {
-                Spacer(Modifier.height(8.dp))
-                AllergyPrimaryButton(stringResource(R.string.journal_add), onClick = onAdd)
-            }
-        }
+private fun JournalEmpty(noRecords: Boolean, search: String, onAdd: () -> Unit, onClearSearch: () -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(top = if (noRecords) 36.dp else 18.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp)) {
+        Image(
+            painterResource(if (noRecords) R.drawable.illustration_reading_label
+                else R.drawable.illustration_diary_consultation),
+            contentDescription = null, contentScale = ContentScale.Fit,
+            modifier = Modifier.align(Alignment.CenterHorizontally)
+                .size(if (noRecords) 300.dp else 238.dp).clip(RoundedCornerShape(24.dp))
+        )
+        Text(if (noRecords) "Belum ada cerita\nmakanan di sini."
+            else "Belum menemukan\ncatatan yang cocok.",
+            style = MaterialTheme.typography.headlineSmall, color = AllergyColors.Ink)
+        Text(if (noRecords) "Tambahkan makanan dan keluhan yang ingin kamu ingat kembali."
+            else if (search.isNotBlank()) "Tidak ada catatan untuk “$search”. Coba kata lain atau hapus pencarian."
+            else "Tidak ada catatan untuk filter ini. Coba pilihan lain.",
+            style = MaterialTheme.typography.bodyMedium, color = AllergyColors.Muted)
+        Spacer(Modifier.height(8.dp))
+        if (noRecords) AllergyPrimaryButton("+ Catat kejadian", onAdd, Modifier.fillMaxWidth())
+        else AllergyPrimaryButton(if (search.isBlank()) "Hapus filter" else "Hapus pencarian",
+            onClearSearch, Modifier.fillMaxWidth())
     }
 }
 

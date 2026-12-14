@@ -23,6 +23,10 @@ class DiaryViewModel(private val dao: AllergyRecordDao, private val onLocalCommi
         private set
     var saveResult by mutableStateOf<SaveResult?>(null)
         private set
+    var lastSavedId by mutableStateOf<Long?>(null)
+        private set
+    var lastSavedFoodName by mutableStateOf("")
+        private set
     var editingId by mutableStateOf<Long?>(null)
         private set
     private var editingMutationId: String? = null
@@ -63,8 +67,10 @@ class DiaryViewModel(private val dao: AllergyRecordDao, private val onLocalCommi
         saveResult = null
         viewModelScope.launch {
             try {
-                dao.insert(validated.toEntity())
+                val id = dao.insert(validated.toEntity())
                 runCatching(onLocalCommit)
+                lastSavedId = id
+                lastSavedFoodName = validated.namaMakanan
                 formState = AllergyFormState()
                 saveResult = SaveResult.SAVED
             } catch (cancelled: CancellationException) {

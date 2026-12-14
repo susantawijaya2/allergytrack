@@ -77,3 +77,8 @@ Pengujian build dan uji pada perangkat dicatat terpisah. Kode ini adalah draf im
 - Menambahkan profil awal setelah login pertama, nama panggilan, dan daftar makanan yang diperhatikan sesuai rancangan 03 dan 21.
 - Menata ulang Profil sesuai rancangan 17 dan menghubungkan seluruh menu ke layar yang tersedia.
 - Menambahkan daftar makanan tersimpan dan template lokal per akun sesuai rancangan 18. Penggunaan template saat ini mengisi nama makanan.
+
+## UAS - keadaan jurnal (14 Desember 2026)
+
+- Menyesuaikan layar jurnal kosong dan pencarian tanpa hasil dengan rancangan 22 dan 25 memakai ilustrasi yang sudah ada.
+- Menambahkan layar setelah catatan tersimpan sesuai alur rancangan 26, dengan tautan ke detail catatan dan beranda.

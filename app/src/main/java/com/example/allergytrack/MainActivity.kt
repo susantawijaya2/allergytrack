@@ -63,6 +63,7 @@ import com.example.allergytrack.ui.screens.SummaryReadyScreen
 import com.example.allergytrack.ui.screens.ProfileSetupScreen
 import com.example.allergytrack.ui.screens.WatchedFoodsScreen
 import com.example.allergytrack.ui.screens.SavedFoodsScreen
+import com.example.allergytrack.ui.screens.RecordSavedScreen
 import com.example.allergytrack.ui.theme.AllergyTrackTheme
 import kotlinx.coroutines.launch
 
@@ -130,6 +131,8 @@ private object Destinations {
     const val WATCHED_FOODS = "profile/watched"
     const val SAVED_FOODS = "profile/foods"
     const val RECORD_ID = "recordId"
+    const val RECORD_SAVED = "record/saved/{$RECORD_ID}"
+    fun saved(id: Long) = "record/saved/$id"
     const val DETAIL = "detail/{$RECORD_ID}"
     const val EDIT = "edit/{$RECORD_ID}"
     fun detail(id: Long) = "detail/$id"
@@ -179,7 +182,7 @@ fun AllergyTrackApp(
     LaunchedEffect(diary.saveResult) {
         val result = diary.saveResult ?: return@LaunchedEffect
         when (result) {
-            SaveResult.SAVED -> navController.navigate(Destinations.HOME) {
+            SaveResult.SAVED -> navController.navigate(Destinations.saved(diary.lastSavedId ?: 0L)) {
                 popUpTo(Destinations.HOME) { inclusive = false }
                 launchSingleTop = true
             }
@@ -187,7 +190,7 @@ fun AllergyTrackApp(
             else -> Unit
         }
         diary.consumeSaveResult()
-        noticeScope.launch {
+        if (result != SaveResult.SAVED) noticeScope.launch {
             val message = when (result) {
                 SaveResult.SAVED -> savedMessage
                 SaveResult.UPDATED -> updatedMessage
@@ -276,6 +279,19 @@ fun AllergyTrackApp(
                         navController.navigate(Destinations.FORM)
                     },
                     onBack = { navController.popBackStack() }
+                )
+            }
+            composable(Destinations.RECORD_SAVED,
+                arguments = listOf(navArgument(Destinations.RECORD_ID) { type = NavType.LongType })) { entry ->
+                val savedId = entry.arguments?.getLong(Destinations.RECORD_ID) ?: 0L
+                RecordSavedScreen(
+                    foodName = allergyRecords.firstOrNull { it.id == savedId }?.namaMakanan
+                        ?: diary.lastSavedFoodName,
+                    onDetail = { if (savedId > 0L) navController.navigate(Destinations.detail(savedId)) },
+                    onHome = { navController.navigate(Destinations.HOME) {
+                        popUpTo(Destinations.HOME) { inclusive = false }
+                        launchSingleTop = true
+                    } }
                 )
             }
             composable(Destinations.REMINDER) {
