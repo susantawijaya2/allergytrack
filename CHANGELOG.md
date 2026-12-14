@@ -59,3 +59,9 @@ Pengujian build dan uji pada perangkat dicatat terpisah. Kode ini adalah draf im
 - Menyusun ulang layar Panduan sebagai hero dan tiga kartu artikel sesuai rancangan 15.
 - Menambahkan layar artikel membuat diary dan membaca label makanan sesuai rancangan 16 dan 30.
 - Memakai empat ilustrasi yang sudah ada di file Figma; tidak membuat ilustrasi baru.
+
+## UAS - Pengaturan dan privasi sesuai Figma (14 Desember 2026)
+
+- Menambahkan layar Pengaturan dan Data & privasi dari rancangan 19 dan 28.
+- Menghubungkan Profil ke Pengaturan, Pengaturan ke Pengingat/Data & privasi, dan tombol keluar ke alur akun yang sudah ada.
+- Memakai dua ilustrasi yang sudah ada di Figma; alur pembuatan PDF masih tahap berikutnya.

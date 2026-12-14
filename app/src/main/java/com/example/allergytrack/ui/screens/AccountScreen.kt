@@ -56,7 +56,8 @@ fun AccountScreen(
     syncStatus: String? = null,
     onSync: (() -> Unit)? = null,
     isSyncing: Boolean = false,
-    onOpenReminder: () -> Unit = {}
+    onOpenReminder: () -> Unit = {},
+    onOpenSettings: () -> Unit = {}
 ) {
     var confirmSignOut by rememberSaveable { mutableStateOf(false) }
     if (confirmSignOut) {
@@ -118,6 +119,8 @@ fun AccountScreen(
                     }
                 }
                 Spacer(Modifier.height(24.dp))
+                SecondaryMenuRow("Pengaturan aplikasi", "Pengingat dan preferensi tampilan", onOpenSettings)
+                Spacer(Modifier.height(12.dp))
                 AllergyCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(stringResource(R.string.reminder_title), style = MaterialTheme.typography.titleMedium)

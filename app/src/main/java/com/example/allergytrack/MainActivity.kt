@@ -52,6 +52,8 @@ import com.example.allergytrack.ui.screens.GuideArticleScreen
 import com.example.allergytrack.ui.screens.RecordDetailScreen
 import com.example.allergytrack.ui.screens.AccountScreen
 import com.example.allergytrack.ui.screens.ReminderScreen
+import com.example.allergytrack.ui.screens.SettingsScreen
+import com.example.allergytrack.ui.screens.PrivacyScreen
 import com.example.allergytrack.ui.theme.AllergyTrackTheme
 import kotlinx.coroutines.launch
 
@@ -110,6 +112,8 @@ private object Destinations {
     const val GUIDE_LABEL = "guide/label"
     const val ACCOUNT = "account"
     const val REMINDER = "reminder"
+    const val SETTINGS = "settings"
+    const val PRIVACY = "privacy"
     const val RECORD_ID = "recordId"
     const val DETAIL = "detail/{$RECORD_ID}"
     const val EDIT = "edit/{$RECORD_ID}"
@@ -205,10 +209,25 @@ fun AllergyTrackApp(
                     onSignOut = { if (!isSaving && !isSigningOut) onSignOut() },
                     isSigningOut = isSigningOut || isSaving,
                     syncStatus = syncStatus, onSync = onSync, isSyncing = isSyncing,
-                    onOpenReminder = { navController.navigate(Destinations.REMINDER) })
+                    onOpenReminder = { navController.navigate(Destinations.REMINDER) },
+                    onOpenSettings = { navController.navigate(Destinations.SETTINGS) })
             }
             composable(Destinations.REMINDER) {
                 ReminderScreen(uid = user.uid, onBack = { navController.popBackStack() })
+            }
+            composable(Destinations.SETTINGS) {
+                SettingsScreen(
+                    onBack = { navController.popBackStack() },
+                    onReminder = { navController.navigate(Destinations.REMINDER) },
+                    onPrivacy = { navController.navigate(Destinations.PRIVACY) },
+                    onSignOut = { if (!isSaving && !isSigningOut) onSignOut() }
+                )
+            }
+            composable(Destinations.PRIVACY) {
+                PrivacyScreen(
+                    onBack = { navController.popBackStack() },
+                    onSummary = { navController.navigate(Destinations.INSIGHTS) }
+                )
             }
             composable(Destinations.FORM) { DiaryFormScreen(
                 formState = diary.formState,
