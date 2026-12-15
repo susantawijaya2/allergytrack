@@ -8,6 +8,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.allergytrack.ui.screens.AccountScreen
 import com.example.allergytrack.ui.screens.LoginScreen
+import com.example.allergytrack.ui.screens.SettingsScreen
 import com.example.allergytrack.ui.theme.AllergyTrackTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -23,10 +24,27 @@ class AuthScreensTest {
         compose.onNodeWithText("Lanjut dengan Google").assertIsNotEnabled()
     }
 
-    @Test fun identityIsSuppliedAndSignOutRequiresConfirmation() {
-        var calls = 0
-        compose.setContent { AllergyTrackTheme { AccountScreen("Akun Uji", "uji@example.com", {}, { calls++ }) } }
+    @Test fun identityIsShownInProfile() {
+        compose.setContent {
+            AllergyTrackTheme {
+                AccountScreen(
+                    displayName = "Akun Uji", email = "uji@example.com",
+                    syncStatus = null, isSyncing = false, onSync = null,
+                    onBack = {}, onWatchedFoods = {}, onSavedFoods = {},
+                    onSettings = {}, onSummary = {}
+                )
+            }
+        }
         compose.onNodeWithText("uji@example.com").assertExists()
+    }
+
+    @Test fun signOutRequiresConfirmation() {
+        var calls = 0
+        compose.setContent {
+            AllergyTrackTheme {
+                SettingsScreen(onBack = {}, onReminder = {}, onPrivacy = {}, onSignOut = { calls++ })
+            }
+        }
         compose.onNodeWithText("Keluar dari akun").performScrollTo().performClick()
         compose.onNodeWithText("Batal").performClick()
         compose.runOnIdle { assertEquals(0, calls) }

@@ -67,7 +67,7 @@ private val reminderDays = listOf(
 )
 
 @Composable
-fun ReminderScreen(uid: String, onBack: () -> Unit) {
+fun ReminderScreen(uid: String, onBack: () -> Unit, onSaved: () -> Unit = {}) {
     val context = LocalContext.current
     val store = remember(context) { ReminderStore(context) }
     val saved = remember(uid) { store.read(uid) }
@@ -153,6 +153,7 @@ fun ReminderScreen(uid: String, onBack: () -> Unit) {
                 onClick = {
                     store.write(uid, ReminderSettings(enabled, hour, minute, daysMask))
                     ReminderScheduler.activate(context, uid)
+                    onSaved()
                     savedNotice = true
                     if (enabled && !permissionGranted && Build.VERSION.SDK_INT >= 33) {
                         requestPermission.launch(Manifest.permission.POST_NOTIFICATIONS)

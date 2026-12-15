@@ -40,6 +40,7 @@ import com.example.allergytrack.data.ProfilePreferences
 import com.example.allergytrack.auth.AuthUser
 import com.example.allergytrack.auth.FirebaseSession
 import com.example.allergytrack.reminder.ReminderScheduler
+import com.example.allergytrack.reminder.ReminderStore
 import com.example.allergytrack.ui.AccountDataGate
 import com.example.allergytrack.sync.SyncedDiary
 import com.example.allergytrack.data.toRecord
@@ -169,6 +170,7 @@ fun AllergyTrackApp(
     var nickname by rememberSaveable(user.uid) { mutableStateOf(profile.nickname) }
     var watchedFoods by rememberSaveable(user.uid) { mutableStateOf(profile.watchedFoods.toList()) }
     var savedTemplates by remember { mutableStateOf(profile.readTemplates()) }
+    var reminderSettings by remember(user.uid) { mutableStateOf(ReminderStore(context).read(user.uid)) }
     val isSaving = diary.isSaving
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -295,14 +297,16 @@ fun AllergyTrackApp(
                 )
             }
             composable(Destinations.REMINDER) {
-                ReminderScreen(uid = user.uid, onBack = { navController.popBackStack() })
+                ReminderScreen(uid = user.uid, onBack = { navController.popBackStack() },
+                    onSaved = { reminderSettings = ReminderStore(context).read(user.uid) })
             }
             composable(Destinations.SETTINGS) {
                 SettingsScreen(
                     onBack = { navController.popBackStack() },
                     onReminder = { navController.navigate(Destinations.REMINDER) },
                     onPrivacy = { navController.navigate(Destinations.PRIVACY) },
-                    onSignOut = { if (!isSaving && !isSigningOut) onSignOut() }
+                    onSignOut = { if (!isSaving && !isSigningOut) onSignOut() },
+                    reminderSettings = reminderSettings
                 )
             }
             composable(Destinations.PRIVACY) {

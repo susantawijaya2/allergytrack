@@ -12,6 +12,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.example.allergytrack.auth.AuthUser
 import com.example.allergytrack.data.AllergyRecordDao
 import com.example.allergytrack.data.AllergyRecordEntity
+import com.example.allergytrack.data.ProfilePreferences
 import com.example.allergytrack.ui.theme.AllergyTrackTheme
 import kotlinx.coroutines.flow.flowOf
 import org.junit.Before
@@ -24,6 +25,7 @@ class HomeNavigationTest {
     @get:Rule val compose = createComposeRule()
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     @Before fun openDiary() {
+        ProfilePreferences(context, "test-only").save("Test", emptySet())
         val dao = object : AllergyRecordDao {
             override fun observeAll() = flowOf(emptyList<AllergyRecordEntity>())
             override suspend fun pending() = emptyList<AllergyRecordEntity>()
