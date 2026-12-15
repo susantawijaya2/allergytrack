@@ -6,7 +6,7 @@ Prototipe awal menampilkan semua komponen pada satu layar. Data disimpan pada `m
 
 ## Alur navigasi
 
-Welcome → Login Google → Beranda. Beranda → Jurnal → Detail → Form ubah; Beranda dan Jurnal dapat membuka Form tambah. Beranda, Jurnal, Wawasan, dan Panduan terhubung melalui navigasi bawah. Profil membuka status sinkronisasi, pengingat, dan keluar akun. Setelah simpan baru, aplikasi kembali ke Beranda; setelah ubah/hapus, kembali ke detail/layar sebelumnya sesuai aksi.
+Welcome → Login Google → Siapkan profil (saat pertama kali masuk) → Beranda. Beranda → Jurnal (Daftar/Kalender) → Detail → Form ubah; Beranda dan Jurnal dapat membuka Form tambah dua langkah. Setelah catatan baru disimpan, layar Catatan tersimpan membuka Detail atau Beranda. Beranda, Jurnal, Wawasan, dan Panduan terhubung melalui navigasi bawah. Panduan membuka artikel membuat diary dan membaca label makanan. Wawasan membuka pemilihan ringkasan konsultasi → pratinjau PDF → Ringkasan siap. Profil membuka makanan yang diperhatikan, makanan tersimpan, ringkasan konsultasi, dan Pengaturan; Pengaturan membuka Pengingat serta Data & privasi dan menyediakan keluar akun dengan konfirmasi. Setelah ubah/hapus, aplikasi kembali ke layar sebelumnya sesuai aksi.
 
 ## Rancangan database
 

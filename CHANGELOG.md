@@ -82,3 +82,9 @@ Pengujian build dan uji pada perangkat dicatat terpisah. Kode ini adalah draf im
 
 - Menyesuaikan layar jurnal kosong dan pencarian tanpa hasil dengan rancangan 22 dan 25 memakai ilustrasi yang sudah ada.
 - Menambahkan layar setelah catatan tersimpan sesuai alur rancangan 26, dengan tautan ke detail catatan dan beranda.
+
+## UAS - Pengaturan dan tes Android (15 Desember 2026)
+
+- Menampilkan status dan jam pengingat sesuai setelan yang disimpan, serta meminta konfirmasi sebelum keluar akun.
+- Menyesuaikan tes Android dengan layar Profil terbaru dan alur pengaturan profil awal.
+- APK debug dan APK tes Android berhasil dibangun; 73 tes JVM lulus dan lint menghasilkan 0 error/59 warning. Tes di HP belum dilakukan.
