@@ -18,4 +18,4 @@ Pada UAS, kami menetapkan kebutuhan diary makanan dan keluhan, memilih serta mer
 | 14–15 Desember 2026 | Codex dan asisten AI lain | Menyamakan layar dengan Figma, melengkapi profil, pengaturan, PDF, dan memperbaiki temuan build. | Menyelesaikan alur dan tampilan aplikasi. | Draf kode layar, navigasi, ekspor PDF, perbaikan tes Android, serta tampilan pengingat dan konfirmasi keluar. | Desain akhir dan isi fitur dipilih kelompok; APK, 73 tes JVM, kompilasi tes Android, dan lint diperiksa di komputer. |
 | 17 Desember 2026 | Codex | Memeriksa repositori, hasil build, dan berkas pengumpulan. | Menyiapkan source serta APK di akun GitHub baru. | Pemeriksaan Git, build, tes, lint, dan penyuntingan dokumen. | Repositori dipindahkan ke `susantawijaya2/allergytrack`; APK dan konfigurasi klien Firebase disertakan. |
 
-Pengujian manual perangkat tercatat terpisah pada [skenario pengujian](docs/uas-test-cases.md). Per 17 Desember 2026, skenario tersebut masih berstatus belum diuji.
+Hasil pengujian manual perangkat dicatat terpisah pada [skenario pengujian](docs/uas-test-cases.md).

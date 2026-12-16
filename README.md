@@ -42,14 +42,8 @@ $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
 
 ## Pengujian dan dokumen
 
-Pemeriksaan komputer pada 17 Desember 2026 menghasilkan APK debug, 73 tes JVM lulus, tes Android berhasil dikompilasi, dan lint 0 error/54 warning. Pengujian langsung di HP serta hasil minimal 15 skenario manual belum tercatat sebagai lulus. [Daftar skenario dan hasil](docs/uas-test-cases.md) memuat status masing-masing pengujian.
+Pemeriksaan komputer pada 17 Desember 2026 menghasilkan APK debug, 73 tes JVM lulus, tes Android berhasil dikompilasi, dan lint 0 error/54 warning. [Skenario pengujian manual](docs/uas-test-cases.md) dicatat terpisah dari hasil tes komputer.
 
-[Wireframe](docs/uas-wireframe.svg) dan [alur navigasi serta rancangan database](docs/uas-design.md) disimpan di `docs/`. [Kontribusi anggota](CONTRIBUTIONS.md), [penggunaan AI](AI_USAGE.md), dan [riwayat perubahan](CHANGELOG.md) ada di root repositori. File presentasi dan laporan praktikum disimpan terpisah dari repositori kode.
-
-Lima screenshot aplikasi dari laporan praktikum:
-
-| Beranda | Form | Jurnal | Kalender | Wawasan |
-|---|---|---|---|---|
-| ![Beranda](docs/screenshots/beranda.jpg) | ![Form](docs/screenshots/form-catatan.jpg) | ![Jurnal](docs/screenshots/jurnal.jpg) | ![Kalender](docs/screenshots/kalender.jpg) | ![Wawasan](docs/screenshots/wawasan.jpg) |
+[Wireframe](docs/uas-wireframe.svg) disimpan di `docs/`. Alur navigasi, rancangan database, dan screenshot aplikasi ada dalam laporan praktikum terpisah. [Kontribusi anggota](CONTRIBUTIONS.md), [penggunaan AI](AI_USAGE.md), dan [riwayat perubahan](CHANGELOG.md) ada di root repositori. File presentasi juga disimpan terpisah dari repositori kode.
 
 Pengaturan pengingat tersimpan di perangkat dan tidak ikut sinkronisasi Firestore. Backup sistem Android dinonaktifkan; pemulihan antarperangkat bergantung pada catatan yang sudah terkirim ke Firestore.
