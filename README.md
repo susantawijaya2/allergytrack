@@ -42,7 +42,7 @@ $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
 
 ## Pengujian dan dokumen
 
-Pemeriksaan komputer pada 17 Desember 2026 menghasilkan APK debug, 73 tes JVM lulus, tes Android berhasil dikompilasi, dan lint 0 error/54 warning. [Skenario pengujian manual](docs/uas-test-cases.md) dicatat terpisah dari hasil tes komputer.
+Pemeriksaan komputer pada 17 Desember 2026 menghasilkan APK debug, 73 tes JVM lulus, tes Android berhasil dikompilasi, dan lint 0 error/54 warning. Kelompok melaporkan **25 dari 25 skenario pengujian manual lulus**; rinciannya ada di [berkas pengujian](docs/uas-test-cases.md).
 
 [Wireframe](docs/uas-wireframe.svg) disimpan di `docs/`. Alur navigasi, rancangan database, dan screenshot aplikasi ada dalam laporan praktikum terpisah. [Kontribusi anggota](CONTRIBUTIONS.md), [penggunaan AI](AI_USAGE.md), dan [riwayat perubahan](CHANGELOG.md) ada di root repositori. File presentasi juga disimpan terpisah dari repositori kode.
 
