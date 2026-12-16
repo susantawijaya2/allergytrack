@@ -37,4 +37,4 @@ DAO menyediakan `observeAll`, `findById`, `insert`, `update`, `deleteById`, dan 
 3. **Form:** tombol batal, judul, input tanggal/jam/makanan/kategori/keluhan/tindakan/catatan, tombol simpan/batal, pesan validasi.
 4. **Detail:** tombol kembali, seluruh atribut catatan, tombol ubah/hapus, dialog konfirmasi hapus.
 
-Wireframe awal empat layar tersedia di [uas-wireframe.svg](uas-wireframe.svg). Desain Figma berkembang setelah wireframe ini. Screenshot aplikasi pada perangkat masih perlu dibuat setelah pengujian bersama anggota kelompok.
+Wireframe awal empat layar tersedia di [uas-wireframe.svg](uas-wireframe.svg). Desain Figma berkembang setelah wireframe ini.

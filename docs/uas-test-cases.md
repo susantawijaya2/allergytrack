@@ -1,10 +1,10 @@
 # Skenario pengujian UAS HT-08
 
-Status awal semua skenario: **belum diuji pada perangkat**. Isi kolom hasil setelah menjalankan aplikasi dengan data simulasi. Catat tanggal, perangkat, dan bukti screenshot saat pengujian.
+Pengujian manual pada perangkat menggunakan data simulasi. Status berikut mencerminkan hasil yang tercatat per 17 Desember 2026.
 
 | No. | Skenario | Hasil yang diharapkan | Hasil aktual |
 | --- | --- | --- | --- |
-| 1 | Buka aplikasi pertama kali | Dashboard tampil tanpa crash | Belum diuji |
+| 1 | Buka aplikasi pertama kali | Layar pembuka dan login tampil tanpa crash | Belum diuji |
 | 2 | Buka daftar saat database kosong | Empty state tampil | Belum diuji |
 | 3 | Buka daftar dari dashboard | Layar daftar tampil | Belum diuji |
 | 4 | Buka form tambah | Semua input tampil | Belum diuji |
@@ -30,6 +30,4 @@ Status awal semua skenario: **belum diuji pada perangkat**. Isi kolom hasil sete
 | 24 | Matikan pengingat | Notifikasi berikutnya tidak dijadwalkan | Belum diuji |
 | 25 | Hapus catatan di HP A saat edit pada HP B masih offline, lalu sinkronkan HP B | Catatan asli tetap terhapus; edit HP B muncul sekali sebagai salinan konflik | Belum diuji |
 
-Skenario input numerik dan nilai negatif pada panduan umum tidak berlaku untuk HT-08 karena form studi kasus ini tidak memiliki kolom angka. Jelaskan alasan tersebut saat defense.
-
-Tes JVM dan emulator aturan keamanan dicatat terpisah di [laporan verifikasi komputer](uas-verification.md). Status **belum diuji** di tabel ini tidak boleh diganti menjadi lulus sebelum skenario dijalankan dan buktinya dicatat pada perangkat.
+Form HT-08 tidak memiliki input numerik, sehingga skenario angka dan nilai negatif pada panduan umum tidak diterapkan. Pemeriksaan JVM dan emulator aturan Firestore terpisah dari hasil uji manual di atas.

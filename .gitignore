@@ -19,3 +19,4 @@ local.properties
 /app/google-services.json
 /.presentation-build/
 node_modules/
+/docs/design-assets/

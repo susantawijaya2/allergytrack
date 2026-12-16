@@ -1,56 +1,55 @@
-# AllergyTrack (HT-08) - Proyek UAS Pemrograman Bergerak
+# AllergyTrack — HT-08
 
-AllergyTrack adalah diary paparan makanan dan keluhan yang dapat dibawa saat berbicara dengan tenaga kesehatan. Aplikasi memakai data simulasi untuk proyek kuliah. Aplikasi tidak mendiagnosis alergi, menentukan terapi, atau menggantikan pertolongan medis darurat.
+AllergyTrack adalah aplikasi Android untuk mencatat makanan yang dikonsumsi, waktu paparan, keluhan yang muncul, dan tindakan yang dicatat. Catatan dapat dibuka kembali sebagai diary saat konsultasi. Aplikasi ini menggunakan data simulasi; isinya tidak digunakan untuk diagnosis atau penentuan terapi. Pada keadaan darurat, pengguna diarahkan mencari pertolongan medis.
 
-## Identitas
+Proyek mata kuliah Pemrograman Bergerak (SSI3140), Universitas Ma Chung, dikerjakan oleh Gede Susanta Wijaya (322410006) dan Timothy Nathaniel Christopher (322410016).
 
-- Mata kuliah: Pemrograman Bergerak (SSI3140), Universitas Ma Chung.
-- Anggota: Gede Susanta Wijaya (322410006) dan Timothy Nathaniel Christopher (322410016).
-- Platform: Android, Kotlin, Jetpack Compose, Material 3, Navigation Compose, Room.
-- Pengembangan berlanjut dari source UTS pada tag `uts-v1.0` di repository yang sama.
+## Perkembangan UTS–UAS
 
-## Fitur UAS
+Versi UTS merupakan prototipe satu layar dengan data sementara. Versi UAS melanjutkan source yang sama, ditandai tag `uts-v1.0`, lalu menambahkan Navigation Compose, penyimpanan Room, CRUD, pencarian dan filter, serta ringkasan berdasarkan catatan. Login Google dan sinkronisasi Firestore ditambahkan untuk pemulihan catatan antarperangkat.
 
-| Bagian | Fungsi |
-| --- | --- |
-| Beranda | Jumlah kejadian, jumlah kategori, makanan sering dicatat, kejadian terbaru, dan akses ke form/jurnal. |
-| Jurnal | Daftar dari Room, pencarian makanan, filter/urutan, kalender, dan detail kejadian. Tanggal mendatang tidak dapat dipilih. |
-| Form dan detail | Tambah, ubah, validasi input, dan hapus setelah konfirmasi. |
-| Wawasan | Ringkasan deskriptif dari catatan lokal; bukan diagnosis. |
-| Panduan | Cara menggunakan diary, membaca label, dan mengenali keadaan darurat, dengan tautan sumber. |
-| Pengingat | Pilihan jam dan hari untuk notifikasi diary di perangkat ini. |
-| Akun dan sinkronisasi | Login Google melalui Firebase; catatan Room dipisahkan per akun dan disinkronkan ke Firestore saat ada internet. |
+## Layar dan fitur
 
-Prototipe UTS memakai satu layar dan data sementara. UAS menambahkan navigasi beberapa layar, Room v2, operasi CRUD, pencarian, ringkasan, dan antrean sinkronisasi. Room menjadi sumber data layar. Setelah akun berhasil masuk, catatan dapat dibaca dan diubah tanpa internet; perubahan menunggu koneksi untuk dikirim. **Login Google pertama kali dan pemulihan catatan di HP lain memerlukan internet.**
+| Layar | Fungsi |
+|---|---|
+| Beranda | Jumlah kejadian, kategori keluhan, makanan yang sering dicatat, dan kejadian terbaru. |
+| Jurnal | Daftar, pencarian makanan, filter, urutan, kalender, dan keadaan kosong. Tanggal mendatang tidak dapat dipilih. |
+| Catat/Ubah kejadian | Form dua langkah untuk makanan dan keluhan, validasi, simpan, serta ubah data lama. |
+| Detail kejadian | Seluruh informasi catatan, urutan waktu, ubah, dan hapus dengan konfirmasi. |
+| Wawasan | Ringkasan kejadian, kategori keluhan, dan pilihan ringkasan konsultasi dalam PDF. |
+| Panduan | Artikel singkat tentang pencatatan diary dan label makanan. |
+| Profil dan Pengaturan | Data akun, makanan tersimpan, makanan yang diperhatikan, pengingat, penyimpanan, dan privasi. |
 
-Backup data aplikasi oleh Android dinonaktifkan. Pemulihan catatan di HP lain bergantung pada catatan yang sudah berhasil tersinkron ke Firestore. Catatan offline yang belum terkirim tidak dapat dipulihkan jika perangkat asal hilang atau datanya terhapus.
+## Data dan arsitektur
 
-## Model data
+Aplikasi dibuat dengan Kotlin, Jetpack Compose, Material 3, Navigation Compose, dan Room. `AllergyRecordEntity` menyimpan ID, tanggal paparan, jam makan, nama makanan, kategori dan jam keluhan, tindakan, serta catatan tambahan. DAO menangani tambah, baca semua dan berdasarkan ID, ubah, hapus, dan antrean sinkronisasi. Data pada layar dibaca dari Room sehingga catatan tetap dapat dibuat dan dibuka saat offline.
 
-`AllergyRecordEntity` menyimpan ID, tanggal paparan, jam makan, nama makanan, kategori dan jam keluhan, tindakan, serta catatan tambahan. Kolom `cloudId`, `mutationId`, `remoteRevision`, `dirty`, dan `deleted` mendukung sinkronisasi dan penghapusan aman. DAO menyediakan pembacaan daftar/ID, tambah, ubah, hapus, serta query antrean sinkronisasi. Database lokal dipisahkan berdasarkan UID Firebase; migrasi Room v1 ke v2 mempertahankan catatan lama.
+Firebase Authentication digunakan untuk login Google. Database lokal dipisahkan menurut UID akun; WorkManager mengirim perubahan ke Cloud Firestore ketika koneksi tersedia. Login pertama dan pemulihan catatan di perangkat lain membutuhkan internet. Catatan yang belum tersinkron hanya tersedia pada perangkat asal.
 
-## Menjalankan
+## Menjalankan proyek
 
-1. Buka folder proyek ini di Android Studio dan tunggu Gradle Sync.
-2. Proyek sudah menyertakan konfigurasi klien Firebase di `app/google-services.json`. Periksa Google Sign-In dan aturan Firestore mengikuti [panduan Firebase](docs/firebase-setup.md) serta [sinkronisasi](docs/firestore-sync.md). Jika membangun APK dengan kunci penandatanganan lain, daftarkan SHA kunci tersebut di Firebase.
-3. Jalankan aplikasi pada Android API 24 atau lebih baru. Masuk melalui Google, lalu gunakan data simulasi.
-4. Untuk membangun dan memeriksa di komputer:
+1. Buka folder ini di Android Studio; minimum Android API 24.
+2. Lakukan Gradle Sync. Konfigurasi klien Firebase tersedia di `app/google-services.json` dan aturan database di `firestore.rules`.
+3. Jika APK dibangun dengan kunci penandatanganan yang berbeda, SHA kunci tersebut harus terdaftar pada aplikasi Android di Firebase agar Google Sign-In bekerja.
+4. Jalankan aplikasi melalui Android Studio, atau unduh [APK AllergyTrack](deliverables/UAS_PemrogramanBergerak_HT-08_AllergyTrack.apk).
+
+Perintah pemeriksaan komputer:
 
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
 .\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:assembleDebugAndroidTest :app:lintDebug --offline
 ```
 
-Pengingat memerlukan izin notifikasi pada Android 13 ke atas. Waktu pengiriman dapat bergeser karena kebijakan baterai. Pengaturan pengingat tersimpan di perangkat dan tidak ikut sinkronisasi Firestore.
+## Pengujian dan dokumen
 
-## Bukti dan dokumen
+Pemeriksaan komputer pada 17 Desember 2026 menghasilkan APK debug, 73 tes JVM lulus, tes Android berhasil dikompilasi, dan lint 0 error/54 warning. Pengujian langsung di HP serta hasil minimal 15 skenario manual belum tercatat sebagai lulus. [Daftar skenario dan hasil](docs/uas-test-cases.md) memuat status masing-masing pengujian.
 
-- [Unduh APK Android untuk demonstrasi](deliverables/UAS_PemrogramanBergerak_HT-08_AllergyTrack.apk). APK ini adalah build debug dari source pada repository; unduh berkasnya lalu pasang di Android.
-- [Rancangan layar, alur, dan database](docs/uas-design.md) serta [wireframe awal](docs/uas-wireframe.svg).
-- [Skenario pengujian](docs/uas-test-cases.md) dan [verifikasi komputer](docs/uas-verification.md).
-- [Presentasi UAS yang bisa diedit](docs/presentation/AllergyTrack_UAS_HT-08.pptx) (10 slide, dengan catatan pembicara).
-- [Kontribusi](CONTRIBUTIONS.md), [riwayat perubahan](CHANGELOG.md), dan [penggunaan AI](AI_USAGE.md).
+[Wireframe](docs/uas-wireframe.svg) dan [alur navigasi serta rancangan database](docs/uas-design.md) disimpan di `docs/`. [Kontribusi anggota](CONTRIBUTIONS.md), [penggunaan AI](AI_USAGE.md), dan [riwayat perubahan](CHANGELOG.md) ada di root repositori. File presentasi dan laporan praktikum disimpan terpisah dari repositori kode.
 
-Verifikasi komputer terakhir: 73 unit test JVM lulus, APK debug dan APK tes instrumentasi berhasil dibangun, serta lint 0 error/54 warning pada 17 Desember 2026. Delapan tes aturan Firestore emulator merupakan hasil pemeriksaan 13 Desember 2026. **Tes instrumentasi, login Google, sinkronisasi antar-HP, pengingat nyata, dan minimal 15 skenario pada perangkat belum dicatat sebagai lulus.** Laporan praktikum terpisah memuat tangkapan layar aplikasi; asal perangkat dan hasil uji manual perlu dipastikan oleh kelompok. Presentasi tersedia sebagai bahan latihan, tetapi demo dan defense kedua anggota belum dicatat.
+Lima screenshot aplikasi dari laporan praktikum:
 
-Gunakan hanya data simulasi. Kedua anggota perlu meninjau kode dan hasil AI serta mampu menjelaskan dan memodifikasinya saat defense.
+| Beranda | Form | Jurnal | Kalender | Wawasan |
+|---|---|---|---|---|
+| ![Beranda](docs/screenshots/beranda.jpg) | ![Form](docs/screenshots/form-catatan.jpg) | ![Jurnal](docs/screenshots/jurnal.jpg) | ![Kalender](docs/screenshots/kalender.jpg) | ![Wawasan](docs/screenshots/wawasan.jpg) |
+
+Pengaturan pengingat tersimpan di perangkat dan tidak ikut sinkronisasi Firestore. Backup sistem Android dinonaktifkan; pemulihan antarperangkat bergantung pada catatan yang sudah terkirim ke Firestore.
