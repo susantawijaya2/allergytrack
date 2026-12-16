@@ -8,7 +8,7 @@ Dokumen ini menjelaskan pembagian tugas dan bukti kontribusi individual dalam pe
 - **Kode Modul:** HT-08 (AllergyTrack)
 - **Judul Proyek:** Paparan Makanan dan Keluhan Alergi
 - **Program Studi:** Sistem Informasi — Universitas Ma Chung
-- **Tautan Repositori GitHub:** https://github.com/susantawijya/uts-mobile-ht-08-allergytrack
+- **Tautan Repositori GitHub:** https://github.com/susantawijaya2/allergytrack
 
 ---
 
@@ -29,8 +29,8 @@ Dokumen ini menjelaskan pembagian tugas dan bukti kontribusi individual dalam pe
   - Setiap anggota telah memenuhi syarat minimal 5 commit individual yang terverifikasi di GitHub.
 - **Tanggung Jawab Bersama:** Kedua anggota perlu meninjau seluruh arsitektur kode dan mempersiapkan *Defense Individual & Live Modification*.
 
-## Status kontribusi UAS per 15 Desember 2026
+## Status kontribusi UAS per 17 Desember 2026
 
-Tag `uts-v1.0` memisahkan riwayat UTS dari UAS. Audit metadata Git sampai commit `e1039a1` menunjukkan 29 commit UAS dengan konfigurasi penulis `susantawijaya` dan belum ada commit UAS dengan konfigurasi `timothynathaniel1608`. Sebagian draf kode dan dokumentasi UAS dibuat dengan bantuan Codex, sebagaimana dicatat di `AI_USAGE.md`; nama penulis Git tidak membuktikan bahwa seluruh kode ditulis atau dipahami manusia tersebut.
+Tag `uts-v1.0` memisahkan riwayat UTS dari UAS. Audit metadata Git sampai commit `1a69ac2` menunjukkan 31 commit UAS dengan konfigurasi penulis `susantawijaya` dan belum ada commit UAS dengan konfigurasi `timothynathaniel1608`. Kelompok menentukan kebutuhan, desain, dan konfigurasi Firebase; beberapa draf kode dan dokumen UAS dibuat dengan bantuan AI sebagaimana dirinci di `AI_USAGE.md`. Nama penulis Git menunjukkan akun yang membuat commit, bukan bukti bahwa seluruh isi ditulis manual oleh akun tersebut.
 
 Panduan UAS meminta minimal 20 commit bermakna selama pengembangan UAS dan minimal delapan commit terverifikasi per anggota. Jumlah commit kelompok sudah melampaui 20, tetapi kontribusi commit UAS Timothy belum memenuhi syarat. Kedua anggota perlu membuat kontribusi nyata, meninjau dan memahami implementasi, lalu mencatat tugas serta bukti commit mereka sendiri sebelum pengumpulan. Identitas penulis commit harus mencerminkan pekerjaan yang benar-benar dilakukan.

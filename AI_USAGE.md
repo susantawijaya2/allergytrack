@@ -1,12 +1,8 @@
 # Catatan Penggunaan AI - AllergyTrack (HT-08)
 
-Dokumen ini mencatat bagian proyek yang dibantu AI. Proyek UTS menjadi dasar pengembangan UAS; penggunaan AI pada masing-masing tahap dijelaskan di bawah.
+Dokumen ini mencatat **bagian yang dibantu AI**, bukan daftar seluruh pekerjaan proyek. Gede dan Timothy mengerjakan fondasi UTS sebagaimana tercatat di [CONTRIBUTIONS.md](CONTRIBUTIONS.md). Pada UAS, kelompok menentukan kebutuhan, memilih dan merevisi referensi UI, serta menyiapkan proyek Firebase melalui Console. AI membantu menyusun rancangan, draf kode beberapa fitur, tes, dokumentasi, dan pemeriksaan build pada tahap yang tercatat di bawah.
 
-Pada tahap UAS, Codex membantu menyusun draf kode dan dokumentasi. Kedua anggota bertanggung jawab meninjau, memahami, memodifikasi jika diperlukan, dan menguji hasilnya sebelum pengumpulan. Hasil pengujian perangkat dicatat setelah dilakukan.
-
----
-
-Proyek ini dikerjakan atas arahan dan keputusan kebutuhan dari anggota kelompok. AI dipakai sebagai alat bantu untuk diskusi, rancangan, penulisan draf, dan implementasi pada tahap yang tercatat di bawah. Catatan ini tidak menyatakan bahwa seluruh kode ditulis manual oleh anggota; peninjauan dan pengujian perangkat oleh kelompok dicatat hanya jika benar-benar sudah dilakukan.
+Kode hasil bantuan AI tetap menjadi tanggung jawab kelompok untuk dipahami dan diuji. Tabel ini membedakan hasil pemeriksaan komputer dari pengujian di HP; pengujian perangkat hanya dinyatakan selesai jika ada bukti pelaksanaannya.
 
 | Tanggal/waktu | Alat AI | Prompt / instruksi | Tujuan | Bagian yang digunakan | Modifikasi dan pemahaman mahasiswa |
 | --- | --- | --- | --- | --- | --- |
@@ -44,3 +40,5 @@ Proyek ini dikerjakan atas arahan dan keputusan kebutuhan dari anggota kelompok.
 | 14 Desember 2026 | Codex | Menambahkan profil awal, Profil, daftar perhatian, dan template makanan. | Melengkapi pengaturan pribadi. | Draf kode layar serta preferensi lokal per UID. | Preferensi belum ikut sinkronisasi Firestore. Build, 73 tes unit, dan lint lulus di komputer; uji HP belum dilakukan. |
 | 14 Desember 2026 | Codex | Menambahkan keadaan jurnal kosong, pencarian kosong, dan konfirmasi catatan tersimpan. | Menyelaraskan keadaan jurnal dengan Figma. | Draf kode layar dan navigasi. | Build, 73 tes unit, dan lint lulus di komputer; uji HP belum dilakukan. |
 | 15 Desember 2026 | Codex | Memperbaiki tes Android dan tampilan Pengaturan sesuai hasil audit. | Memastikan tes dapat dikompilasi dan pengingat tampil sesuai setelan. | Perbaikan kode tes, ringkasan pengingat, serta dialog konfirmasi keluar. | APK dan APK tes berhasil dibangun, 73 tes JVM lulus, lint 0 error/59 warning. Tes instrumentasi dan perangkat belum dijalankan. |
+| 15 Desember 2026 | Asisten AI lain | Memisahkan menu Penyimpanan data, Privasi, dan Tentang aplikasi. | Melengkapi informasi pada Pengaturan. | Bantuan pada kode layar Compose dan rute navigasi. | Kelompok menentukan isi dan penggunaan akhir; build komputer lulus pada 17 Desember. Tes HP untuk layar ini belum dicatat. |
+| 17 Desember 2026 | Codex | Memeriksa perubahan terbaru dan menyiapkan migrasi repositori. | Memastikan keadaan proyek sebelum dipindah ke akun baru. | Audit Git, build APK dan APK tes, 73 tes JVM, lint 0 error/54 warning, serta penyesuaian dokumen. | Riwayat bantuan AI ditulis sesuai pekerjaan yang tercatat; tes instrumentasi pada HP belum dijalankan dalam pemeriksaan ini. |

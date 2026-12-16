@@ -32,7 +32,7 @@ Backup data aplikasi oleh Android dinonaktifkan. Pemulihan catatan di HP lain be
 ## Menjalankan
 
 1. Buka folder proyek ini di Android Studio dan tunggu Gradle Sync.
-2. Konfigurasikan Firebase Android, Google Sign-In, dan Firestore mengikuti [panduan Firebase](docs/firebase-setup.md) serta [sinkronisasi](docs/firestore-sync.md). File `app/google-services.json` disimpan lokal dan diabaikan Git.
+2. Proyek sudah menyertakan konfigurasi klien Firebase di `app/google-services.json`. Periksa Google Sign-In dan aturan Firestore mengikuti [panduan Firebase](docs/firebase-setup.md) serta [sinkronisasi](docs/firestore-sync.md). Jika membangun APK dengan kunci penandatanganan lain, daftarkan SHA kunci tersebut di Firebase.
 3. Jalankan aplikasi pada Android API 24 atau lebih baru. Masuk melalui Google, lalu gunakan data simulasi.
 4. Untuk membangun dan memeriksa di komputer:
 
@@ -45,11 +45,12 @@ Pengingat memerlukan izin notifikasi pada Android 13 ke atas. Waktu pengiriman d
 
 ## Bukti dan dokumen
 
+- [Unduh APK Android untuk demonstrasi](deliverables/UAS_PemrogramanBergerak_HT-08_AllergyTrack.apk). APK ini adalah build debug dari source pada repository; unduh berkasnya lalu pasang di Android.
 - [Rancangan layar, alur, dan database](docs/uas-design.md) serta [wireframe awal](docs/uas-wireframe.svg).
 - [Skenario pengujian](docs/uas-test-cases.md) dan [verifikasi komputer](docs/uas-verification.md).
 - [Presentasi UAS yang bisa diedit](docs/presentation/AllergyTrack_UAS_HT-08.pptx) (10 slide, dengan catatan pembicara).
 - [Kontribusi](CONTRIBUTIONS.md), [riwayat perubahan](CHANGELOG.md), dan [penggunaan AI](AI_USAGE.md).
 
-Verifikasi komputer terakhir: 73 unit test JVM lulus, APK debug dan APK tes instrumentasi berhasil dibangun, serta lint 0 error/59 warning pada 15 Desember 2026. Delapan tes aturan Firestore emulator merupakan hasil pemeriksaan 13 Desember 2026. **Tes instrumentasi, login Google, sinkronisasi antar-HP, pengingat nyata, dan minimal 15 skenario pada perangkat belum dijalankan.** Lima screenshot aplikasi dari perangkat masih harus diambil. Presentasi sudah tersedia sebagai bahan latihan, tetapi demo dan defense kedua anggota belum dilakukan. APK debug bernama sesuai ketentuan tersedia secara lokal di `deliverables/UAS_PemrogramanBergerak_HT-08_AllergyTrack.apk`; folder `deliverables` diabaikan Git, sehingga APK harus diunggah terpisah saat pengumpulan.
+Verifikasi komputer terakhir: 73 unit test JVM lulus, APK debug dan APK tes instrumentasi berhasil dibangun, serta lint 0 error/54 warning pada 17 Desember 2026. Delapan tes aturan Firestore emulator merupakan hasil pemeriksaan 13 Desember 2026. **Tes instrumentasi, login Google, sinkronisasi antar-HP, pengingat nyata, dan minimal 15 skenario pada perangkat belum dicatat sebagai lulus.** Laporan praktikum terpisah memuat tangkapan layar aplikasi; asal perangkat dan hasil uji manual perlu dipastikan oleh kelompok. Presentasi tersedia sebagai bahan latihan, tetapi demo dan defense kedua anggota belum dicatat.
 
 Gunakan hanya data simulasi. Kedua anggota perlu meninjau kode dan hasil AI serta mampu menjelaskan dan memodifikasinya saat defense.

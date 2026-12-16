@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "611085996199",
+    "project_id": "allergytrack-10cdb",
+    "storage_bucket": "allergytrack-10cdb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:611085996199:android:5c791d191bcd53fafccb82",
+        "android_client_info": {
+          "package_name": "com.example.allergytrack"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "611085996199-j6ctr4cvnnif84cfiumt69d6o4lq3a91.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.allergytrack",
+            "certificate_hash": "7653a624162b2e3e750d58c697fa68b10d399fe5"
+          }
+        },
+        {
+          "client_id": "611085996199-gf22g8ipfi0224va81strj181618in3o.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDB5R6NZEAS0BMgPvKyQVPAy-81Rb8gn2c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "611085996199-gf22g8ipfi0224va81strj181618in3o.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

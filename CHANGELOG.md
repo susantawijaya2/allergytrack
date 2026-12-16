@@ -88,3 +88,9 @@ Pengujian build dan uji pada perangkat dicatat terpisah. Kode ini adalah draf im
 - Menampilkan status dan jam pengingat sesuai setelan yang disimpan, serta meminta konfirmasi sebelum keluar akun.
 - Menyesuaikan tes Android dengan layar Profil terbaru dan alur pengaturan profil awal.
 - APK debug dan APK tes Android berhasil dibangun; 73 tes JVM lulus dan lint menghasilkan 0 error/59 warning. Tes di HP belum dilakukan.
+
+## UAS - informasi Pengaturan dan migrasi repo (17 Desember 2026)
+
+- Memisahkan halaman Penyimpanan data, Privasi & batas penggunaan, dan Tentang AllergyTrack dari menu Pengaturan.
+- Build APK dan APK tes Android berhasil; 73 tes JVM lulus dan lint menghasilkan 0 error/54 warning. Pengujian HP pada tahap ini belum dijalankan.
+- Menyiapkan perpindahan riwayat Git ke repository akun baru tanpa mengubah penulis commit lama.
