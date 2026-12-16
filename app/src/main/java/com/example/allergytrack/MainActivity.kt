@@ -57,7 +57,9 @@ import com.example.allergytrack.ui.screens.RecordDetailScreen
 import com.example.allergytrack.ui.screens.AccountScreen
 import com.example.allergytrack.ui.screens.ReminderScreen
 import com.example.allergytrack.ui.screens.SettingsScreen
+import com.example.allergytrack.ui.screens.DataStorageScreen
 import com.example.allergytrack.ui.screens.PrivacyScreen
+import com.example.allergytrack.ui.screens.AboutScreen
 import com.example.allergytrack.ui.screens.SummarySelectionScreen
 import com.example.allergytrack.ui.screens.SummaryPreviewScreen
 import com.example.allergytrack.ui.screens.SummaryReadyScreen
@@ -124,7 +126,9 @@ private object Destinations {
     const val ACCOUNT = "account"
     const val REMINDER = "reminder"
     const val SETTINGS = "settings"
+    const val STORAGE = "storage"
     const val PRIVACY = "privacy"
+    const val ABOUT = "about"
     const val SUMMARY = "summary"
     const val SUMMARY_PREVIEW = "summary/preview"
     const val SUMMARY_READY = "summary/ready"
@@ -304,16 +308,24 @@ fun AllergyTrackApp(
                 SettingsScreen(
                     onBack = { navController.popBackStack() },
                     onReminder = { navController.navigate(Destinations.REMINDER) },
+                    onStorage = { navController.navigate(Destinations.STORAGE) },
                     onPrivacy = { navController.navigate(Destinations.PRIVACY) },
+                    onAbout = { navController.navigate(Destinations.ABOUT) },
                     onSignOut = { if (!isSaving && !isSigningOut) onSignOut() },
                     reminderSettings = reminderSettings
                 )
             }
-            composable(Destinations.PRIVACY) {
-                PrivacyScreen(
+            composable(Destinations.STORAGE) {
+                DataStorageScreen(
                     onBack = { navController.popBackStack() },
                     onSummary = { navController.navigate(Destinations.SUMMARY) }
                 )
+            }
+            composable(Destinations.PRIVACY) {
+                PrivacyScreen(onBack = { navController.popBackStack() })
+            }
+            composable(Destinations.ABOUT) {
+                AboutScreen(onBack = { navController.popBackStack() })
             }
             composable(Destinations.SUMMARY) {
                 SummarySelectionScreen(allergyRecords,
